@@ -931,7 +931,7 @@
     {
       "slug": "ling-3-0-tiny",
       "name": "Ling 3.0 Tiny",
-      "status": "auto",
+      "status": "unavailable",
       "openrouter_id": "inclusionai/ling-3.0-tiny",
       "hf_id": "inclusionAI/Ling-3.0-tiny",
       "org": "inclusionai",
@@ -939,7 +939,10 @@
       "active_params_b": null,
       "arch": null,
       "ollama": null,
-      "added": "2026-11-05"
+      "added": "2026-11-05",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-11-30"
     },
     {
       "slug": "ling-3-0-tiny-q4-mac",
@@ -967,6 +970,23 @@
       "license": "mit",
       "added": "2026-10-13",
       "note": "Found by the Hugging Face scan; not on OpenRouter. Name is from the repo; check it before publishing."
+    },
+    {
+      "slug": "ling-3-2-air",
+      "name": "Ling 3.2 Air",
+      "status": "auto",
+      "openrouter_id": "inclusionai/ling-3.2-air",
+      "hf_id": "inclusionAI/Ling-3.2-air",
+      "org": "inclusionai",
+      "params_b": 127.92,
+      "active_params_b": null,
+      "arch": {
+        "layers": 42,
+        "kv_heads": 32,
+        "head_dim": 128
+      },
+      "ollama": null,
+      "added": "2026-11-30"
     },
     {
       "slug": "lingsante-3-1-air-vl",
@@ -1558,7 +1578,7 @@
     {
       "slug": "nex-n2-5-mini",
       "name": "Nex-N2.5-Mini",
-      "status": "auto",
+      "status": "unavailable",
       "openrouter_id": "nex-agi/nex-n2.5-mini",
       "hf_id": "nex-agi/Nex-N2.5-mini",
       "org": "nex-agi",
@@ -1570,7 +1590,10 @@
         "head_dim": 256
       },
       "ollama": null,
-      "added": "2026-10-11"
+      "added": "2026-10-11",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-11-30"
     },
     {
       "slug": "ornith-1-5-9b-q4-mac",
@@ -2737,6 +2760,7 @@
     "stealth/crouton-alpha": "no open weights linked",
     "stepfun/step-3.5-flash": "org 'stepfun' not on allowlist",
     "stepfun/step-3.7-flash": "org 'stepfun' not on allowlist",
+    "stepfun/step-5": "no open weights linked",
     "stepfun/step-5-preview": "no open weights linked",
     "tbc/mischief-1": "output is video, not text",
     "tencent/hy-image-v3.5-preview": "output is image, not text",

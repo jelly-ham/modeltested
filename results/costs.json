@@ -1969,6 +1969,20 @@
    "at": "2026-10-12"
   }
  },
+ "ling-3-2-air": {
+  "decisions/decide-moderation-doxxing": {
+   "cost": 0.020336,
+   "ptok": 266,
+   "tok": 20203,
+   "at": "2026-11-30"
+  },
+  "decisions/decide-phishing-paypal": {
+   "cost": 0.0082055,
+   "ptok": 231,
+   "tok": 8090,
+   "at": "2026-11-30"
+  }
+ },
  "llama-3-1-8b-instruct": {
   "coding/code-hard-ini-parser": {
    "cost": 0.0002108,

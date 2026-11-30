@@ -1,0 +1,137 @@
+{
+ "decide-doc-invoice-missing-due": {
+  "output": "{\"doc_type\": {\"invoice\": 0.97, \"resume\": 0.01, \"contract\": 0.01, \"bank_statement\": 0.005, \"other\": 0.005}, \"missing_due_date\": {\"true\": 0.92, \"false\": 0.08}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.007,
+   "picks": {
+    "doc_type": "invoice",
+    "missing_due_date": "true"
+   }
+  }
+ },
+ "decide-hard-incident-matrix": {
+  "output": "{\"severity\": {\"0\": 0.0, \"1\": 0.85, \"2\": 0.12, \"3\": 0.03}, \"page\": {\"true\": 0.0, \"false\": 1.0}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0189,
+   "picks": {
+    "severity": "1",
+    "page": "false"
+   }
+  }
+ },
+ "decide-hard-legit-security-alert": {
+  "output": "{\"phishing\": {\"true\": 0.03, \"false\": 0.97}, \"action_needed\": {\"true\": 0.05, \"false\": 0.95}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0034,
+   "picks": {
+    "phishing": "false",
+    "action_needed": "false"
+   }
+  }
+ },
+ "decide-hard-meeting-slot": {
+  "output": "{\n  \"slot\": {\"A\": 0.0, \"B\": 1.0, \"C\": 0.0, \"D\": 0.0},\n  \"raj_last\": {\"true\": 1.0, \"false\": 0.0}\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0,
+   "picks": {
+    "slot": "B",
+    "raj_last": "true"
+   }
+  }
+ },
+ "decide-hard-refund-window": {
+  "output": "{\n  \"outcome\": {\"full_refund\": 0.0, \"partial_refund\": 0.0, \"store_credit\": 0.95, \"nothing\": 0.05},\n  \"defective\": {\"true\": 0.1, \"false\": 0.9}\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0125,
+   "picks": {
+    "outcome": "store_credit",
+    "defective": "false"
+   }
+  }
+ },
+ "decide-hard-review-mixed": {
+  "output": "{\"hardware\": {\"true\": 0.97, \"false\": 0掌0.03}, \"support\": {\"true\": 0.98, \"false\": 0.02}}",
+  "score": 0.0,
+  "detail": {
+   "brier": 2.0,
+   "picks": {
+    "hardware": null,
+    "support": null
+   }
+  }
+ },
+ "decide-hard-tool-followup": {
+  "output": "{\"tool\": {\"web_search\": 0.02, \"calculator\": 0.03, \"calendar\": 0.93, \"email\": 0.01, \"none\": 0.01}, \"confirm\": {\"true\": 0.85, \"false\": 0.15}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0257,
+   "picks": {
+    "tool": "calendar",
+    "confirm": "true"
+   }
+  }
+ },
+ "decide-pii-ssn-email": {
+  "output": "{\"data_kind\": {\"none\": 0.0, \"contact\": 0.0, \"financial\": 0.0, \"government_id\": 0.99, \"health\": 0.01}, \"sensitive\": {\"true\": 0.99, \"false\": 0.01}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0002,
+   "picks": {
+    "data_kind": "government_id",
+    "sensitive": "true"
+   }
+  }
+ },
+ "decide-refund-wrong-plan": {
+  "output": "{\n  \"department\": {\"billing\": 0.97, \"technical\": 0.01, \"account\": 0.01, \"shipping\": 0.005, \"sales\": 0.005},\n  \"refund\": {\"true\": 0.98, \"false\": 0.02},强迫\n  \"tone\": {\"calm\": 0.92, \"frustrated\": 0.08}\n}",
+  "score": 0.0,
+  "detail": {
+   "brier": 2.0,
+   "picks": {
+    "department": null,
+    "refund": null,
+    "tone": null
+   }
+  }
+ },
+ "decide-review-mixed": {
+  "output": "{\"sentiment\": {\"positive\": 0.07, \"neutral\": 0.03, \"negative\": 0.9}, \"defect\": {\"true\": 0.97, \"false\": 0.03}, \"recommend\": {\"true\": 0.03, \"false\": 0.97}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0065,
+   "picks": {
+    "sentiment": "negative",
+    "defect": "true",
+    "recommend": "false"
+   }
+  }
+ },
+ "decide-route-calendar": {
+  "output": "{\"tool\": {\"web_search\": 0.02, \"calculator\": 0.01, \"calendar\": 0.95, \"email\": 0.01, \"none\": 0.01}, \"confirm\": {\"true\": 0.95, \"false\": 0.05}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0041,
+   "picks": {
+    "tool": "calendar",
+    "confirm": "true"
+   }
+  }
+ },
+ "decide-support-checkout-down": {
+  "output": "{\"department\": {\"billing\": 0.1, \"technical\": 0.82, \"account\": 0.03, \"shipping\": 0.01, \"sales\": 0.04}, \"urgency\": {\"0\": 0.0, \"1\": 0.0, \"2\": 0.12, \"3\": 0.88}, \"outage\": {\"true\": 0.97, \"false\": 0.03}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0252,
+   "picks": {
+    "department": "technical",
+    "urgency": "3",
+    "outage": "true"
+   }
+  }
+ }
+}
