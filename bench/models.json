@@ -210,6 +210,20 @@
       "added": "2026-11-17"
     },
     {
+      "slug": "d1-3-ultra",
+      "name": "d1.3-ultra",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "liquid/d1.3-ultra",
+      "hf_id": null,
+      "org": "liquid",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-02"
+    },
+    {
       "slug": "d1-ultra",
       "name": "d1-ultra",
       "status": "auto",
@@ -2294,6 +2308,7 @@
     "alibaba/wan-2.7": "output is video, not text",
     "alibaba/wan-3.0": "output is video, not text",
     "alibaba/wan-3.0-prime": "output is video, not text",
+    "amazon/ergo-1.0": "org 'amazon' not on allowlist",
     "amazon/nova-2-lite-v1": "no open weights linked",
     "amazon/nova-lite-v1": "no open weights linked",
     "amazon/nova-micro-v1": "no open weights linked",
@@ -2492,6 +2507,7 @@
     "meta/muse-spark-open": "822.04B params > 130B",
     "meta/muse-voice-transcribe-1.0": "output is transcription, not text",
     "meta/muse-wonder": "no open weights linked",
+    "microsoft/azure-llm-speech": "output is transcription, not text",
     "microsoft/mai-image-2.5": "output is image, not text",
     "microsoft/mai-image-2.5-pro": "output is image, not text",
     "microsoft/mai-image-2.6": "output is image, not text",
@@ -2993,6 +3009,7 @@
     "ibm-granite/granite-4.2-3b": "finetune of ibm-granite/granite-4.1-3b-base",
     "AtomicChat/Inkling-2-Mini-Uncensored": "community variant (uncensored/abliterated/...)",
     "openbmb/MiniCPM-OCR-1.0": "specialized model, not a general assistant",
-    "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic": "community variant (uncensored/abliterated/...)"
+    "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic": "community variant (uncensored/abliterated/...)",
+    "nokeepai/Inkling-2-Mini-Unbound": "finetune of thinkingmachines/Inkling-2-Mini"
   }
 }

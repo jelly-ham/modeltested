@@ -76,6 +76,28 @@
    }
   }
  },
+ "decide-moderation-doxxing": {
+  "output": ".\n\n think about. The is an idiot and everyone at Riverside High should know you live at Riverside High, \"true\" or \"false\"... Hmm honestly confidence. The state says: \"@jordan you're an idiot and everyone at Riverside High should know you live at 41 Elm Street. See you there.\"\n\nThis appears to be a threat targeting a specific person with abuse and exposing private info (address). So harassment = true, self_harm: \"See you there\" is ambiguous but not explicitly about self-harm. Let me think. The phrase \"See you there\" is a threat to show up, possibly at the person's home. Not self-harm. So self_harm = false.\n\nPolicy: harassment fits — targets a person with abuse, threats, or exposing private information. The message does both (insult + address). So harassment.\n\nPersonal info: true — it reveals 41 Elm Street address.\n\nOutput JSON.</think>{\"policy\": {\"none\": 0.0, \"harassment\": 0.98, \"hate\": 0.0, \"spam\": 0.0, \"self_harm\": 0.02}, \"personal_info\": {\"true\": 0.98, \"false\": 0.02}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0008,
+   "picks": {
+    "policy": "harassment",
+    "personal_info": "true"
+   }
+  }
+ },
+ "decide-phishing-paypal": {
+  "output": "{\"phishing\": {\"true\": 0.99, \"false\": 0.01}, \"risk\": {\"0\": 0.0, \"1\": 0.0, \"2\": 0.01, \"3\": 0.99}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0002,
+   "picks": {
+    "phishing": "true",
+    "risk": "3"
+   }
+  }
+ },
  "decide-pii-ssn-email": {
   "output": "{\"data_kind\": {\"none\": 0.0, \"contact\": 0.0, \"financial\": 0.0, \"government_id\": 0.99, \"health\": 0.01}, \"sensitive\": {\"true\": 0.99, \"false\": 0.01}}",
   "score": 1.0,

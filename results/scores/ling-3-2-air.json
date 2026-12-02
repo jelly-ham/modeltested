@@ -2,6 +2,29 @@
  "model": "ling-3-2-air",
  "runner_version": 1,
  "items": {
+  "coding/code-business-day": {
+   "h": "6edd0827fd3a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "tok": 813,
+   "ptok": 172,
+   "cost": 0.000899,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
+  "coding/code-cron-matches": {
+   "h": "3d42429ae11d",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 263,
+   "cost": 0.0328995,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "coding/code-dedupe-emails": {
    "h": "286981be824d",
    "v": "priv",
@@ -35,6 +58,18 @@
    "cost": 0.0328745,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "coding/code-hard-bool-expr": {
+   "h": "a84a25915d0e",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 316,
+   "cost": 0.032926,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "coding/code-hard-csv-parser": {
    "h": "78842db66786",
@@ -95,6 +130,18 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "coding/code-hard-next-cron": {
+   "h": "dd8445a3ed3c",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 288,
+   "cost": 0.032912,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "coding/code-hard-normalize-path": {
    "h": "78e2f4f44780",
    "v": "priv",
@@ -128,6 +175,18 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "coding/code-inventory": {
+   "h": "50c4fef1ef24",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 284,
+   "cost": 0.03291,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "coding/code-mask-secrets": {
    "h": "0b802cf0137a",
    "v": "priv",
@@ -139,6 +198,29 @@
    "cost": 0.0329,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "coding/code-money-split": {
+   "h": "aa121a0efaa6",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 178,
+   "cost": 0.032857,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
+  "coding/code-paginate": {
+   "h": "6d0e58ddd5b7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "tok": 6467,
+   "ptok": 232,
+   "cost": 0.006583,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "coding/code-parse-duration": {
    "h": "7d2f96c9a827",
@@ -162,6 +244,17 @@
    "cost": 0.0328715,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "coding/code-search-index": {
+   "h": "3fc4c534a420",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "tok": 6285,
+   "ptok": 219,
+   "cost": 0.0063945,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "coding/code-slugify": {
    "h": "ff09da2f4a43",
@@ -232,6 +325,29 @@
    "cost": 0.032882,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "coding/code-topo-sort": {
+   "h": "3abb90497cc4",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "tok": 4426,
+   "ptok": 178,
+   "cost": 0.004515,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
+  "coding/code-wrap-text": {
+   "h": "b079bee015b9",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 229,
+   "cost": 0.0328825,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "decisions/decide-churn-threat": {
    "h": "d6335aa9dc79",
@@ -353,6 +469,18 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "decisions/decide-hard-auto-renewal": {
+   "h": "3e087ffec063",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.0064,
+   "tok": 477,
+   "ptok": 373,
+   "cost": 0.0006635,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "decisions/decide-hard-bec-reply-to": {
    "h": "2032b702a0a5",
    "v": "priv",
@@ -389,6 +517,19 @@
    "cost": 0.0004305,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "decisions/decide-hard-expense-cap": {
+   "h": "aebb0f5d72e8",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "brier": 2.0,
+   "tok": 32768,
+   "ptok": 353,
+   "cost": 0.0329445,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "decisions/decide-hard-fraud-rules": {
    "h": "a0592e88c7ec",
@@ -449,6 +590,18 @@
    "cost": 0.0002505,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "decisions/decide-hard-loan-dti": {
+   "h": "56f7d4035132",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.0025,
+   "tok": 324,
+   "ptok": 353,
+   "cost": 0.0005005,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "decisions/decide-hard-meeting-slot": {
    "h": "834e757cd044",
@@ -523,6 +676,18 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "decisions/decide-hard-sla-timezones": {
+   "h": "04ec9f2dab61",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.0,
+   "tok": 859,
+   "ptok": 396,
+   "cost": 0.001057,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "decisions/decide-hard-tool-followup": {
    "h": "4824d643da57",
    "v": "publ",
@@ -547,6 +712,18 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "decisions/decide-incident-payments": {
+   "h": "2536c0ad4a10",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.1846,
+   "tok": 875,
+   "ptok": 258,
+   "cost": 0.001004,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "decisions/decide-intent-upgrade": {
    "h": "d9a0553519c7",
    "v": "priv",
@@ -570,6 +747,30 @@
    "cost": 0.000302,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "decisions/decide-loan-dti": {
+   "h": "7b196804131f",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.0,
+   "tok": 147,
+   "ptok": 306,
+   "cost": 0.0003,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
+  "decisions/decide-moderation-doxxing": {
+   "h": "5301594c3843",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.0008,
+   "tok": 309,
+   "ptok": 266,
+   "cost": 0.000442,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "decisions/decide-negated-billing": {
    "h": "07fe2078d376",
@@ -619,6 +820,18 @@
    "cost": 0.000493,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "decisions/decide-phishing-paypal": {
+   "h": "3483ab984a02",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Featherless",
+   "brier": 0.0002,
+   "tok": 2463,
+   "ptok": 231,
+   "cost": 0.0025785,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "decisions/decide-pii-card": {
    "h": "a5f51b6888c1",
@@ -691,6 +904,18 @@
    "cost": 0.000295,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "decisions/decide-review-sarcasm": {
+   "h": "c54f7879f164",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "brier": 2.0,
+   "tok": 5576,
+   "ptok": 193,
+   "cost": 0.0056725,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "decisions/decide-route-calculator": {
    "h": "fecbfc72964a",
@@ -917,6 +1142,18 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "extract/extract-insurance-eob": {
+   "h": "e116049aa384",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 524,
+   "cost": 0.03303,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "extract/extract-inventory-reorder": {
    "h": "67392cb27d86",
    "v": "priv",
@@ -939,6 +1176,17 @@
    "mt": 32768,
    "at": "2026-11-30"
   },
+  "extract/extract-lease-amendment": {
+   "h": "9d0a9ed11a7c",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Featherless",
+   "tok": 2470,
+   "ptok": 577,
+   "cost": 0.0027585,
+   "mt": 32768,
+   "at": "2026-12-02"
+  },
   "extract/extract-meeting-actions": {
    "h": "0d64413c903c",
    "v": "priv",
@@ -949,6 +1197,17 @@
    "cost": 0.001866,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "extract/extract-offer-comparison": {
+   "h": "3f8df5d67fa0",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "tok": 24190,
+   "ptok": 524,
+   "cost": 0.024452,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "extract/extract-paystub": {
    "h": "8080cef4eb78",
@@ -994,6 +1253,17 @@
    "cost": 0.0330305,
    "mt": 32768,
    "at": "2026-11-30"
+  },
+  "extract/extract-subscription-renewal": {
+   "h": "dcb8138bce39",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Featherless",
+   "tok": 16383,
+   "ptok": 489,
+   "cost": 0.0166275,
+   "mt": 32768,
+   "at": "2026-12-02"
   },
   "extract/extract-ticket-sla": {
    "h": "cbe5fabaef6e",

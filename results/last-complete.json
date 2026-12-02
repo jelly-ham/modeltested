@@ -1429,6 +1429,60 @@
    "decisions": 0.11
   }
  },
+ "ling-3-2-air": {
+  "slug": "ling-3-2-air",
+  "name": "Ling 3.2 Air",
+  "org": "inclusionai",
+  "openrouter_id": "inclusionai/ling-3.2-air",
+  "hf_id": "inclusionAI/Ling-3.2-air",
+  "params_b": 127.92,
+  "active_params_b": null,
+  "ollama": null,
+  "license": null,
+  "added": "2026-11-30",
+  "kind": null,
+  "status": "auto",
+  "base": null,
+  "quant": null,
+  "overall": 50.1,
+  "hard": 52.8,
+  "suites": {
+   "coding": {
+    "score": 53.3,
+    "public": 85.7,
+    "private": 43.5,
+    "done": 30,
+    "total": 30
+   },
+   "decisions": {
+    "score": 75.9,
+    "public": 85.7,
+    "private": 72.6,
+    "done": 56,
+    "total": 56,
+    "calibration": 76.0,
+    "hard": 68.4
+   },
+   "extract": {
+    "score": 47.0,
+    "public": 78.3,
+    "private": 38.7,
+    "done": 24,
+    "total": 24
+   }
+  },
+  "providers": [
+   "Featherless"
+  ],
+  "truncated": {
+   "n": 27,
+   "of": 54
+  },
+  "cost": {
+   "tasks": 19.43,
+   "decisions": 3.07
+  }
+ },
  "lingsante-3-1-air-vl": {
   "slug": "lingsante-3-1-air-vl",
   "name": "LingSante 3.1 Air VL",
