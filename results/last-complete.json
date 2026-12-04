@@ -3995,6 +3995,62 @@
    "decisions": 0.12
   }
  },
+ "qwen4-35b-a3b": {
+  "slug": "qwen4-35b-a3b",
+  "name": "Qwen4 35B A3B",
+  "org": "qwen",
+  "openrouter_id": "qwen/qwen4-35b-a3b",
+  "hf_id": "Qwen/Qwen4-35B-A3B",
+  "params_b": 56.82,
+  "active_params_b": 3.0,
+  "ollama": null,
+  "license": null,
+  "added": "2026-12-04",
+  "kind": null,
+  "status": "auto",
+  "base": null,
+  "quant": null,
+  "overall": 89.7,
+  "hard": 77.8,
+  "suites": {
+   "coding": {
+    "score": 80.0,
+    "public": 85.7,
+    "private": 78.3,
+    "done": 30,
+    "total": 30
+   },
+   "decisions": {
+    "score": 97.3,
+    "public": 96.4,
+    "private": 97.6,
+    "done": 56,
+    "total": 56,
+    "calibration": 97.9,
+    "hard": 97.4
+   },
+   "extract": {
+    "score": 99.4,
+    "public": 99.2,
+    "private": 99.5,
+    "done": 24,
+    "total": 24
+   }
+  },
+  "providers": [
+   "PrimeIntellect",
+   "Morph",
+   "Venice"
+  ],
+  "truncated": {
+   "n": 0,
+   "of": 54
+  },
+  "cost": {
+   "tasks": 1.25,
+   "decisions": 0.1
+  }
+ },
  "reka-edge": {
   "slug": "reka-edge",
   "name": "Reka Edge",

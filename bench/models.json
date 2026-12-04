@@ -2138,6 +2138,23 @@
       "added": "2026-10-10"
     },
     {
+      "slug": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "status": "auto",
+      "openrouter_id": "qwen/qwen4-35b-a3b",
+      "hf_id": "Qwen/Qwen4-35B-A3B",
+      "org": "qwen",
+      "params_b": 56.82,
+      "active_params_b": 3.0,
+      "arch": {
+        "layers": 40,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-04"
+    },
+    {
       "slug": "reflex",
       "name": "Reflex",
       "status": "auto",
@@ -2314,6 +2331,7 @@
     "amazon/nova-micro-v1": "no open weights linked",
     "amazon/nova-premier-v1": "no open weights linked",
     "amazon/nova-pro-v1": "no open weights linked",
+    "amazon/rerank-v1": "output is rerank, not text",
     "amazon/titan-embed-image-v1": "output is embeddings, not text",
     "amazon/titan-embed-text-v1": "output is embeddings, not text",
     "amazon/titan-embed-text-v2": "output is embeddings, not text",
@@ -2343,6 +2361,7 @@
     "baai/bge-large-en-v1.5": "output is embeddings, not text",
     "baai/bge-m3": "output is embeddings, not text",
     "baidu/ernie-light-dt-1.0-intl": "no open weights linked",
+    "black-forest-labs/flux-3-1-image": "output is image, not text",
     "black-forest-labs/flux-3-image": "output is image, not text",
     "black-forest-labs/flux-3-image-klein": "output is image, not text",
     "black-forest-labs/flux-3-video": "output is video, not text",
@@ -2381,6 +2400,9 @@
     "cohere/command-r7b-12-2024": "no open weights linked",
     "cohere/embed-5-fast": "output is embeddings, not text",
     "cohere/embed-5-pro": "output is embeddings, not text",
+    "cohere/embed-english-v3.0": "output is embeddings, not text",
+    "cohere/embed-multilingual-v3.0": "output is embeddings, not text",
+    "cohere/embed-v4": "output is embeddings, not text",
     "cohere/rerank-4-fast": "output is rerank, not text",
     "cohere/rerank-4-pro": "output is rerank, not text",
     "cohere/rerank-5-fast": "output is rerank, not text",
@@ -2518,6 +2540,7 @@
     "microsoft/mai-image-2.7-flash": "output is image, not text",
     "microsoft/mai-transcribe-1.5": "output is transcription, not text",
     "microsoft/mai-transcribe-2": "output is transcription, not text",
+    "microsoft/mai-transcribe-2.5": "output is transcription, not text",
     "microsoft/mai-voice-2": "output is speech, not text",
     "microsoft/mai-voice-2-flash": "output is speech, not text",
     "microsoft/mai-voice-2.1": "output is speech, not text",
@@ -2536,6 +2559,7 @@
     "minimax/minimax-m2.7": "228.69B params > 40B",
     "minimax/minimax-m3": "427.04B params > 40B",
     "minimax/minimax-m3.1-flash": "220.49B params > 130B",
+    "minimax/minimax-m4": "no open weights linked",
     "minimax/speech-2.8-hd": "output is speech, not text",
     "minimax/speech-2.8-turbo": "output is speech, not text",
     "mistralai/codestral-2508": "no open weights linked",
@@ -2733,6 +2757,7 @@
     "qwen/qwen3.8-omni-flash": "no open weights linked",
     "qwen/qwen4-max": "no open weights linked",
     "radixark/daisyrose-27b": "org 'radixark' not on allowlist",
+    "recraft/recraft-v2": "output is image, not text",
     "recraft/recraft-v3": "output is image, not text",
     "recraft/recraft-v4": "output is image, not text",
     "recraft/recraft-v4-pro": "output is image, not text",
@@ -3015,6 +3040,7 @@
     "AtomicChat/Inkling-2-Mini-Uncensored": "community variant (uncensored/abliterated/...)",
     "openbmb/MiniCPM-OCR-1.0": "specialized model, not a general assistant",
     "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic": "community variant (uncensored/abliterated/...)",
-    "nokeepai/Inkling-2-Mini-Unbound": "finetune of thinkingmachines/Inkling-2-Mini"
+    "nokeepai/Inkling-2-Mini-Unbound": "finetune of thinkingmachines/Inkling-2-Mini",
+    "zai-org/GLM-5.3-BF16": "753.33B params > 130B"
   }
 }

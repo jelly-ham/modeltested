@@ -691,5 +691,14 @@
   "overall": 50.1,
   "rank": 43,
   "of": 73
+ },
+ {
+  "date": "2026-12-04",
+  "slug": "qwen4-35b-a3b",
+  "name": "Qwen4 35B A3B",
+  "event": "added",
+  "overall": 89.7,
+  "rank": 10,
+  "of": 74
  }
 ]

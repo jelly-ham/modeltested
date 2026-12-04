@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "suites": [
   {
    "id": "coding",
@@ -842,6 +842,87 @@
    "rank": 9
   },
   {
+   "slug": "qwen4-35b-a3b",
+   "name": "Qwen4 35B A3B",
+   "org": "qwen",
+   "openrouter_id": "qwen/qwen4-35b-a3b",
+   "hf_id": "Qwen/Qwen4-35B-A3B",
+   "params_b": 56.82,
+   "active_params_b": 3.0,
+   "ollama": null,
+   "license": null,
+   "added": "2026-12-04",
+   "kind": null,
+   "status": "auto",
+   "base": null,
+   "quant": null,
+   "overall": 89.7,
+   "hard": 77.8,
+   "suites": {
+    "coding": {
+     "score": 80.0,
+     "public": 85.7,
+     "private": 78.3,
+     "done": 30,
+     "total": 30
+    },
+    "decisions": {
+     "score": 97.3,
+     "public": 96.4,
+     "private": 97.6,
+     "done": 56,
+     "total": 56,
+     "calibration": 97.9,
+     "hard": 97.4
+    },
+    "extract": {
+     "score": 99.4,
+     "public": 99.2,
+     "private": 99.5,
+     "done": 24,
+     "total": 24
+    }
+   },
+   "providers": [
+    "PrimeIntellect",
+    "Morph",
+    "Venice"
+   ],
+   "memory": {
+    "context": 8192,
+    "kv_cache_gb": 0.67,
+    "need_gb": {
+     "Q4_K_M": 35.7,
+     "Q5_K_M": 41.7,
+     "Q6_K": 48.1,
+     "Q8_0": 61.6
+    },
+    "best_quant_by_tier": {
+     "gpu-8": null,
+     "gpu-12": null,
+     "gpu-16": null,
+     "gpu-24": null,
+     "gpu-32": null,
+     "mac-16": null,
+     "mac-24": null,
+     "mac-32": null,
+     "mac-48": "Q4_K_M",
+     "mac-64": "Q5_K_M",
+     "mac-96": "Q8_0",
+     "mac-128": "Q8_0"
+    }
+   },
+   "truncated": {
+    "n": 0,
+    "of": 54
+   },
+   "cost": {
+    "tasks": 1.25,
+    "decisions": 0.1
+   },
+   "rank": 10
+  },
+  {
    "slug": "gpt-oss-20b",
    "name": "gpt-oss-20b",
    "org": "openai",
@@ -918,7 +999,7 @@
     "tasks": 0.27,
     "decisions": 0.05
    },
-   "rank": 10
+   "rank": 11
   },
   {
    "slug": "qwen3-5-27b",
@@ -1000,7 +1081,7 @@
     "tasks": null,
     "decisions": 5.92
    },
-   "rank": 11
+   "rank": 12
   },
   {
    "slug": "qwen3-8-27b",
@@ -1088,7 +1169,7 @@
     "tasks": null,
     "decisions": 1.54
    },
-   "rank": 12
+   "rank": 13
   },
   {
    "slug": "qwen3-5-35b-a3b",
@@ -1170,7 +1251,7 @@
     "tasks": null,
     "decisions": 3.92
    },
-   "rank": 13
+   "rank": 14
   },
   {
    "slug": "qwen3-6-35b-a3b",
@@ -1254,7 +1335,7 @@
     "tasks": null,
     "decisions": 2.0
    },
-   "rank": 14
+   "rank": 15
   },
   {
    "slug": "nemotron-3-super-120b-a12b",
@@ -1333,7 +1414,7 @@
     "tasks": 2.66,
     "decisions": 0.22
    },
-   "rank": 15
+   "rank": 16
   },
   {
    "slug": "lingsante-3-1-air-vl",
@@ -1412,7 +1493,7 @@
     "tasks": 1.72,
     "decisions": 0.1
    },
-   "rank": 16
+   "rank": 17
   },
   {
    "slug": "laguna-xs-2-1",
@@ -1491,7 +1572,7 @@
     "tasks": 1.05,
     "decisions": 0.08
    },
-   "rank": 17
+   "rank": 18
   },
   {
    "slug": "ternary-bonsai-2-27b",
@@ -1567,7 +1648,7 @@
     "tasks": 5.14,
     "decisions": 0.38
    },
-   "rank": 18
+   "rank": 19
   },
   {
    "slug": "nemotron-3-nano-30b-a3b",
@@ -1646,7 +1727,7 @@
     "tasks": 1.02,
     "decisions": 0.21
    },
-   "rank": 19
+   "rank": 20
   },
   {
    "slug": "gemma-4-31b-it",
@@ -1729,7 +1810,7 @@
     "tasks": 0.4,
     "decisions": 0.12
    },
-   "rank": 20
+   "rank": 21
   },
   {
    "slug": "granite-4-2-8b",
@@ -1809,7 +1890,7 @@
     "tasks": 3.85,
     "decisions": 0.6
    },
-   "rank": 21
+   "rank": 22
   },
   {
    "slug": "qwen3-30b-a3b",
@@ -1888,7 +1969,7 @@
     "tasks": 2.94,
     "decisions": 0.39
    },
-   "rank": 22
+   "rank": 23
   },
   {
    "slug": "qwen3-vl-30b-a3b-thinking",
@@ -1967,7 +2048,7 @@
     "tasks": null,
     "decisions": 0.94
    },
-   "rank": 23
+   "rank": 24
   },
   {
    "slug": "glm-4-5-air",
@@ -2048,7 +2129,7 @@
     "tasks": 7.62,
     "decisions": 0.86
    },
-   "rank": 24
+   "rank": 25
   },
   {
    "slug": "glm-4-6v",
@@ -2128,7 +2209,7 @@
     "tasks": 5.11,
     "decisions": 0.49
    },
-   "rank": 25
+   "rank": 26
   },
   {
    "slug": "qwen3-14b",
@@ -2207,7 +2288,7 @@
     "tasks": 1.36,
     "decisions": 0.16
    },
-   "rank": 26
+   "rank": 27
   },
   {
    "slug": "glm-4-7-flash",
@@ -2287,7 +2368,7 @@
     "tasks": 2.93,
     "decisions": 0.53
    },
-   "rank": 27
+   "rank": 28
   },
   {
    "slug": "qwen3-5-9b",
@@ -2369,7 +2450,7 @@
     "tasks": null,
     "decisions": 0.58
    },
-   "rank": 28
+   "rank": 29
   },
   {
    "slug": "gemma-4-26b-a4b-it",
@@ -2456,7 +2537,7 @@
     "tasks": 0.15,
     "decisions": 0.05
    },
-   "rank": 29
+   "rank": 30
   },
   {
    "slug": "qwen3-32b",
@@ -2537,7 +2618,7 @@
     "tasks": 7.16,
     "decisions": 0.5
    },
-   "rank": 30
+   "rank": 31
   },
   {
    "slug": "laguna-s-2-1",
@@ -2616,7 +2697,7 @@
     "tasks": 0.43,
     "decisions": 0.03
    },
-   "rank": 31
+   "rank": 32
   },
   {
    "slug": "ornith-1-5-9b-q4-mac",
@@ -2689,7 +2770,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 32
+   "rank": 33
   },
   {
    "slug": "lfm-2-5-24b-a2b",
@@ -2769,7 +2850,7 @@
     "tasks": 4.4,
     "decisions": 1.69
    },
-   "rank": 33
+   "rank": 34
   },
   {
    "slug": "ling-3-0-tiny",
@@ -2848,7 +2929,7 @@
     "tasks": 0.86,
     "decisions": 0.11
    },
-   "rank": 34
+   "rank": 35
   },
   {
    "slug": "nemotron-3-5-lightning",
@@ -2928,7 +3009,7 @@
     "tasks": 1.26,
     "decisions": 0.16
    },
-   "rank": 35
+   "rank": 36
   },
   {
    "slug": "nex-n2-5-mini",
@@ -3007,7 +3088,7 @@
     "tasks": 1.2,
     "decisions": 0.02
    },
-   "rank": 36
+   "rank": 37
   },
   {
    "slug": "qwen3-coder-next",
@@ -3086,7 +3167,7 @@
     "tasks": 0.42,
     "decisions": 0.09
    },
-   "rank": 37
+   "rank": 38
   },
   {
    "slug": "qwen3-next-80b-a3b-instruct",
@@ -3165,7 +3246,7 @@
     "tasks": 0.52,
     "decisions": 0.11
    },
-   "rank": 38
+   "rank": 39
   },
   {
    "slug": "devstral-2512",
@@ -3244,7 +3325,7 @@
     "tasks": 0.73,
     "decisions": 0.24
    },
-   "rank": 39
+   "rank": 40
   },
   {
    "slug": "hunyuan-a13b-instruct",
@@ -3323,7 +3404,7 @@
     "tasks": 3.69,
     "decisions": 0.29
    },
-   "rank": 40
+   "rank": 41
   },
   {
    "slug": "qwen3-coder-30b-a3b-instruct",
@@ -3402,7 +3483,7 @@
     "tasks": null,
     "decisions": 0.04
    },
-   "rank": 41
+   "rank": 42
   },
   {
    "slug": "mistral-small-2603",
@@ -3481,7 +3562,7 @@
     "tasks": 0.25,
     "decisions": 0.08
    },
-   "rank": 42
+   "rank": 43
   },
   {
    "slug": "ling-3-2-air",
@@ -3560,7 +3641,7 @@
     "tasks": 19.43,
     "decisions": 3.07
    },
-   "rank": 43
+   "rank": 44
   },
   {
    "slug": "qwen-2-5-72b-instruct",
@@ -3639,7 +3720,7 @@
     "tasks": 0.22,
     "decisions": 0.12
    },
-   "rank": 44
+   "rank": 45
   },
   {
    "slug": "qwen3-vl-30b-a3b-instruct",
@@ -3720,7 +3801,7 @@
     "tasks": null,
     "decisions": 0.11
    },
-   "rank": 45
+   "rank": 46
   },
   {
    "slug": "llama-3-3-70b-instruct",
@@ -3800,7 +3881,7 @@
     "tasks": 0.35,
     "decisions": 0.16
    },
-   "rank": 46
+   "rank": 47
   },
   {
    "slug": "command-a",
@@ -3879,7 +3960,7 @@
     "tasks": 4.22,
     "decisions": 1.41
    },
-   "rank": 47
+   "rank": 48
   },
   {
    "slug": "ministral-14b-2512",
@@ -3958,7 +4039,7 @@
     "tasks": 0.15,
     "decisions": 0.07
    },
-   "rank": 48
+   "rank": 49
   },
   {
    "slug": "mistral-small-3-2-24b-instruct",
@@ -4039,7 +4120,7 @@
     "tasks": 0.13,
     "decisions": 0.05
    },
-   "rank": 49
+   "rank": 50
   },
   {
    "slug": "mistral-small-24b-instruct-2501",
@@ -4118,7 +4199,7 @@
     "tasks": 0.05,
     "decisions": 0.03
    },
-   "rank": 50
+   "rank": 51
   },
   {
    "slug": "gemma-3-27b-it",
@@ -4201,7 +4282,7 @@
     "tasks": 0.17,
     "decisions": 0.06
    },
-   "rank": 51
+   "rank": 52
   },
   {
    "slug": "qwen3-30b-a3b-instruct-2507",
@@ -4281,7 +4362,7 @@
     "tasks": 0.15,
     "decisions": 0.05
    },
-   "rank": 52
+   "rank": 53
   },
   {
    "slug": "qwen3-vl-8b-instruct",
@@ -4360,7 +4441,7 @@
     "tasks": null,
     "decisions": 0.12
    },
-   "rank": 53
+   "rank": 54
   },
   {
    "slug": "llama-3-1-70b-instruct",
@@ -4439,7 +4520,7 @@
     "tasks": 0.25,
     "decisions": 0.13
    },
-   "rank": 54
+   "rank": 55
   },
   {
    "slug": "ministral-8b-2512",
@@ -4518,7 +4599,7 @@
     "tasks": 0.11,
     "decisions": 0.06
    },
-   "rank": 55
+   "rank": 56
   },
   {
    "slug": "gemma-3-12b-it",
@@ -4597,7 +4678,7 @@
     "tasks": 0.07,
     "decisions": 0.03
    },
-   "rank": 56
+   "rank": 57
   },
   {
    "slug": "llama-4-scout",
@@ -4676,7 +4757,7 @@
     "tasks": 0.26,
     "decisions": 0.09
    },
-   "rank": 57
+   "rank": 58
   },
   {
    "slug": "qwen3-next-80b-a3b-thinking",
@@ -4755,7 +4836,7 @@
     "tasks": 28.19,
     "decisions": 13.04
    },
-   "rank": 58
+   "rank": 59
   },
   {
    "slug": "lfm-3-1-7b",
@@ -4835,7 +4916,7 @@
     "tasks": 1.55,
     "decisions": 0.56
    },
-   "rank": 59
+   "rank": 60
   },
   {
    "slug": "phi-4",
@@ -4914,7 +4995,7 @@
     "tasks": 0.08,
     "decisions": 0.03
    },
-   "rank": 60
+   "rank": 61
   },
   {
    "slug": "qwen-2-5-7b-instruct",
@@ -4993,7 +5074,7 @@
     "tasks": 0.09,
     "decisions": 0.04
    },
-   "rank": 61
+   "rank": 62
   },
   {
    "slug": "gemma-2-27b-it",
@@ -5072,7 +5153,7 @@
     "tasks": 0.43,
     "decisions": 0.24
    },
-   "rank": 62
+   "rank": 63
   },
   {
    "slug": "llama-3-3-8b-q4-mac",
@@ -5145,7 +5226,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 63
+   "rank": 64
   },
   {
    "slug": "mistral-nemo",
@@ -5227,7 +5308,7 @@
     "tasks": 0.01,
     "decisions": 0.01
    },
-   "rank": 64
+   "rank": 65
   },
   {
    "slug": "granite-4-0-h-micro-mac",
@@ -5300,7 +5381,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 65
+   "rank": 66
   },
   {
    "slug": "ministral-3b-2512",
@@ -5379,7 +5460,7 @@
     "tasks": 0.07,
     "decisions": 0.04
    },
-   "rank": 66
+   "rank": 67
   },
   {
    "slug": "llama-3-1-8b-instruct",
@@ -5460,7 +5541,7 @@
     "tasks": 0.15,
     "decisions": 0.08
    },
-   "rank": 67
+   "rank": 68
   },
   {
    "slug": "gemma-3-4b-it",
@@ -5539,7 +5620,7 @@
     "tasks": null,
     "decisions": 0.02
    },
-   "rank": 68
+   "rank": 69
   },
   {
    "slug": "qwen2-5-vl-72b-instruct",
@@ -5618,7 +5699,7 @@
     "tasks": 0.37,
     "decisions": 0.25
    },
-   "rank": 69
+   "rank": 70
   },
   {
    "slug": "reka-edge",
@@ -5697,7 +5778,7 @@
     "tasks": 0.05,
     "decisions": 0.03
    },
-   "rank": 70
+   "rank": 71
   },
   {
    "slug": "llama-3-2-3b-instruct",
@@ -5776,7 +5857,7 @@
     "tasks": 0.14,
     "decisions": 0.04
    },
-   "rank": 71
+   "rank": 72
   },
   {
    "slug": "llama-3-2-1b-q4-mac",
@@ -5849,7 +5930,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 72
+   "rank": 73
   },
   {
    "slug": "reka-flash-3",
@@ -5928,7 +6009,7 @@
     "tasks": 3.49,
     "decisions": 2.54
    },
-   "rank": 73
+   "rank": 74
   }
  ],
  "pending": [],
@@ -6488,6 +6569,26 @@
    "rank": 14
   },
   {
+   "slug": "qwen4-35b-a3b",
+   "name": "Qwen4 35B A3B",
+   "org": "qwen",
+   "kind": "local",
+   "params_b": 56.82,
+   "open_weights": true,
+   "license": null,
+   "accuracy": 97.3,
+   "calibration": 97.9,
+   "hard": 97.4,
+   "openrouter_id": "qwen/qwen4-35b-a3b",
+   "hf_id": "Qwen/Qwen4-35B-A3B",
+   "public": 96.4,
+   "private": 97.6,
+   "tested_on": "openrouter",
+   "added": "2026-12-04",
+   "cost_per_1k": 0.1,
+   "rank": 15
+  },
+  {
    "slug": "qwen3-5-9b",
    "name": "Qwen3.5-9B",
    "org": "qwen",
@@ -6505,7 +6606,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.58,
-   "rank": 15
+   "rank": 16
   },
   {
    "slug": "ternary-bonsai-2-27b",
@@ -6525,7 +6626,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.38,
-   "rank": 16
+   "rank": 17
   },
   {
    "slug": "qwen3-32b",
@@ -6545,7 +6646,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.5,
-   "rank": 17
+   "rank": 18
   },
   {
    "slug": "d1-3-ultra",
@@ -6565,7 +6666,7 @@
    "tested_on": "openrouter",
    "added": "2026-12-02",
    "cost_per_1k": 0.01,
-   "rank": 18
+   "rank": 19
   },
   {
    "slug": "ling-3-0-flash-vl",
@@ -6585,7 +6686,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.02,
-   "rank": 19
+   "rank": 20
   },
   {
    "slug": "span-02",
@@ -6605,7 +6706,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-16",
    "cost_per_1k": 0.0,
-   "rank": 20
+   "rank": 21
   },
   {
    "slug": "qwen3-vl-30b-a3b-thinking",
@@ -6625,7 +6726,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.94,
-   "rank": 21
+   "rank": 22
   },
   {
    "slug": "bison-1",
@@ -6645,7 +6746,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-21",
    "cost_per_1k": 0.03,
-   "rank": 22
+   "rank": 23
   },
   {
    "slug": "gemini-decision-1",
@@ -6665,7 +6766,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-12",
    "cost_per_1k": 0.03,
-   "rank": 23
+   "rank": 24
   },
   {
    "slug": "ornith-1-5-9b-q4-mac",
@@ -6685,7 +6786,7 @@
    "tested_on": "mac",
    "added": "2026-10-13",
    "cost_per_1k": null,
-   "rank": 24
+   "rank": 25
   },
   {
    "slug": "d1-2-ultra",
@@ -6705,7 +6806,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-17",
    "cost_per_1k": 0.01,
-   "rank": 25
+   "rank": 26
   },
   {
    "slug": "solar-decide",
@@ -6725,7 +6826,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.05,
-   "rank": 26
+   "rank": 27
   },
   {
    "slug": "qwen3-30b-a3b",
@@ -6745,7 +6846,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.39,
-   "rank": 27
+   "rank": 28
   },
   {
    "slug": "heygen-decision-1-turbo",
@@ -6765,7 +6866,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-13",
    "cost_per_1k": 0.05,
-   "rank": 28
+   "rank": 29
   },
   {
    "slug": "qwen3-14b",
@@ -6785,7 +6886,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.16,
-   "rank": 29
+   "rank": 30
   },
   {
    "slug": "nex-n2-5-mini",
@@ -6805,7 +6906,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.02,
-   "rank": 30
+   "rank": 31
   },
   {
    "slug": "gpt-oss-20b",
@@ -6825,7 +6926,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.05,
-   "rank": 31
+   "rank": 32
   },
   {
    "slug": "groundhog-1",
@@ -6845,7 +6946,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-21",
    "cost_per_1k": 0.01,
-   "rank": 32
+   "rank": 33
   },
   {
    "slug": "microsoft-decision-1-1",
@@ -6865,7 +6966,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-18",
    "cost_per_1k": 0.01,
-   "rank": 33
+   "rank": 34
   },
   {
    "slug": "glm-4-6v",
@@ -6885,7 +6986,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.49,
-   "rank": 34
+   "rank": 35
   },
   {
    "slug": "drex-max",
@@ -6905,7 +7006,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-22",
    "cost_per_1k": 0.02,
-   "rank": 35
+   "rank": 36
   },
   {
    "slug": "mercury-decide",
@@ -6925,7 +7026,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.0,
-   "rank": 36
+   "rank": 37
   },
   {
    "slug": "nemotron-3-super-120b-a12b",
@@ -6945,7 +7046,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.22,
-   "rank": 37
+   "rank": 38
   },
   {
    "slug": "nemotron-3-nano-30b-a3b",
@@ -6965,7 +7066,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.21,
-   "rank": 38
+   "rank": 39
   },
   {
    "slug": "heygen-decision-1",
@@ -6985,7 +7086,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-13",
    "cost_per_1k": 0.08,
-   "rank": 39
+   "rank": 40
   },
   {
    "slug": "jev-1-14",
@@ -7005,7 +7106,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-15",
    "cost_per_1k": 0.02,
-   "rank": 40
+   "rank": 41
   },
   {
    "slug": "gemma-4-31b-it",
@@ -7025,7 +7126,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.12,
-   "rank": 41
+   "rank": 42
   },
   {
    "slug": "granite-4-2-8b",
@@ -7045,7 +7146,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.6,
-   "rank": 42
+   "rank": 43
   },
   {
    "slug": "mammoth-1",
@@ -7065,7 +7166,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-29",
    "cost_per_1k": 0.03,
-   "rank": 43
+   "rank": 44
   },
   {
    "slug": "d1-2",
@@ -7085,7 +7186,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-17",
    "cost_per_1k": 0.0,
-   "rank": 44
+   "rank": 45
   },
   {
    "slug": "drex-max-finance",
@@ -7105,7 +7206,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-10",
    "cost_per_1k": 0.01,
-   "rank": 45
+   "rank": 46
   },
   {
    "slug": "reflex",
@@ -7125,7 +7226,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-04",
    "cost_per_1k": 0.02,
-   "rank": 46
+   "rank": 47
   },
   {
    "slug": "jev-1-13",
@@ -7145,7 +7246,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.02,
-   "rank": 47
+   "rank": 48
   },
   {
    "slug": "lfm-2-5-24b-a2b",
@@ -7165,7 +7266,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-14",
    "cost_per_1k": 1.69,
-   "rank": 48
+   "rank": 49
   },
   {
    "slug": "drex-v1-5",
@@ -7185,7 +7286,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.01,
-   "rank": 49
+   "rank": 50
   },
   {
    "slug": "devstral-2512",
@@ -7205,7 +7306,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.24,
-   "rank": 50
+   "rank": 51
   },
   {
    "slug": "gemma-4-26b-a4b-it",
@@ -7225,7 +7326,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.05,
-   "rank": 51
+   "rank": 52
   },
   {
    "slug": "pplx-decider-v1-2",
@@ -7245,7 +7346,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-17",
    "cost_per_1k": 0.0,
-   "rank": 52
+   "rank": 53
   },
   {
    "slug": "pplx-decider-v1-1-27b",
@@ -7265,7 +7366,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.01,
-   "rank": 53
+   "rank": 54
   },
   {
    "slug": "elephant-1",
@@ -7285,7 +7386,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-29",
    "cost_per_1k": 0.01,
-   "rank": 54
+   "rank": 55
   },
   {
    "slug": "decisions-fast",
@@ -7305,7 +7406,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-14",
    "cost_per_1k": 1.0,
-   "rank": 55
+   "rank": 56
   },
   {
    "slug": "pplx-decider-flash-v1-2",
@@ -7325,7 +7426,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-17",
    "cost_per_1k": 0.0,
-   "rank": 56
+   "rank": 57
   },
   {
    "slug": "glm-4-5-air",
@@ -7345,7 +7446,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.86,
-   "rank": 57
+   "rank": 58
   },
   {
    "slug": "d1-ultra",
@@ -7365,7 +7466,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-16",
    "cost_per_1k": 0.01,
-   "rank": 58
+   "rank": 59
   },
   {
    "slug": "microsoft-decision-1",
@@ -7385,7 +7486,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.01,
-   "rank": 59
+   "rank": 60
   },
   {
    "slug": "lfm-3-1-7b",
@@ -7405,7 +7506,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-07",
    "cost_per_1k": 0.56,
-   "rank": 60
+   "rank": 61
   },
   {
    "slug": "gpt-6-luna-decisions",
@@ -7425,7 +7526,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.04,
-   "rank": 61
+   "rank": 62
   },
   {
    "slug": "qwen2-5-vl-72b-instruct",
@@ -7445,7 +7546,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.25,
-   "rank": 62
+   "rank": 63
   },
   {
    "slug": "d1-1",
@@ -7465,7 +7566,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-28",
    "cost_per_1k": 0.0,
-   "rank": 63
+   "rank": 64
   },
   {
    "slug": "gemma-3-27b-it",
@@ -7485,7 +7586,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.06,
-   "rank": 64
+   "rank": 65
   },
   {
    "slug": "qwen-2-5-72b-instruct",
@@ -7505,7 +7606,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.12,
-   "rank": 65
+   "rank": 66
   },
   {
    "slug": "drex-v2-0",
@@ -7525,7 +7626,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-13",
    "cost_per_1k": 0.01,
-   "rank": 66
+   "rank": 67
   },
   {
    "slug": "clef",
@@ -7545,7 +7646,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.09,
-   "rank": 67
+   "rank": 68
   },
   {
    "slug": "command-a",
@@ -7565,7 +7666,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 1.41,
-   "rank": 68
+   "rank": 69
   },
   {
    "slug": "classify-1",
@@ -7585,7 +7686,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-13",
    "cost_per_1k": 0.03,
-   "rank": 69
+   "rank": 70
   },
   {
    "slug": "d1",
@@ -7605,7 +7706,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.01,
-   "rank": 70
+   "rank": 71
   },
   {
    "slug": "solar-decide-flash",
@@ -7625,7 +7726,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.05,
-   "rank": 71
+   "rank": 72
   },
   {
    "slug": "llama-3-3-70b-instruct",
@@ -7645,7 +7746,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.16,
-   "rank": 72
+   "rank": 73
   },
   {
    "slug": "ministral-14b-2512",
@@ -7665,7 +7766,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.07,
-   "rank": 73
+   "rank": 74
   },
   {
    "slug": "tev1-4b-experimental",
@@ -7685,7 +7786,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.02,
-   "rank": 74
+   "rank": 75
   },
   {
    "slug": "clef-flash",
@@ -7705,7 +7806,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.01,
-   "rank": 75
+   "rank": 76
   },
   {
    "slug": "mistral-small-24b-instruct-2501",
@@ -7725,7 +7826,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.03,
-   "rank": 76
+   "rank": 77
   },
   {
    "slug": "glm-4-7-flash",
@@ -7745,7 +7846,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.53,
-   "rank": 77
+   "rank": 78
   },
   {
    "slug": "kev-4b",
@@ -7765,7 +7866,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.01,
-   "rank": 78
+   "rank": 79
   },
   {
    "slug": "llama-3-1-70b-instruct",
@@ -7785,7 +7886,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.13,
-   "rank": 79
+   "rank": 80
   },
   {
    "slug": "qwen3-30b-a3b-instruct-2507",
@@ -7805,7 +7906,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.05,
-   "rank": 80
+   "rank": 81
   },
   {
    "slug": "ministral-8b-2512",
@@ -7825,7 +7926,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.06,
-   "rank": 81
+   "rank": 82
   },
   {
    "slug": "qwen3-next-80b-a3b-instruct",
@@ -7845,7 +7946,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.11,
-   "rank": 82
+   "rank": 83
   },
   {
    "slug": "gemma-3-12b-it",
@@ -7865,7 +7966,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.03,
-   "rank": 83
+   "rank": 84
   },
   {
    "slug": "clef-omni",
@@ -7885,7 +7986,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.05,
-   "rank": 84
+   "rank": 85
   },
   {
    "slug": "mistral-small-3-2-24b-instruct",
@@ -7905,7 +8006,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.05,
-   "rank": 85
+   "rank": 86
   },
   {
    "slug": "laguna-s-2-1",
@@ -7925,7 +8026,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.03,
-   "rank": 86
+   "rank": 87
   },
   {
    "slug": "mistral-small-2603",
@@ -7945,7 +8046,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.08,
-   "rank": 87
+   "rank": 88
   },
   {
    "slug": "qwen3-coder-30b-a3b-instruct",
@@ -7965,7 +8066,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.04,
-   "rank": 88
+   "rank": 89
   },
   {
    "slug": "llama-4-scout",
@@ -7985,7 +8086,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.09,
-   "rank": 89
+   "rank": 90
   },
   {
    "slug": "joey-1",
@@ -8005,7 +8106,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-30",
    "cost_per_1k": 0.0,
-   "rank": 90
+   "rank": 91
   },
   {
    "slug": "nemotron-3-5-lightning",
@@ -8025,7 +8126,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.16,
-   "rank": 91
+   "rank": 92
   },
   {
    "slug": "qwen3-coder-next",
@@ -8045,7 +8146,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.09,
-   "rank": 92
+   "rank": 93
   },
   {
    "slug": "gemma-2-27b-it",
@@ -8065,7 +8166,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.24,
-   "rank": 93
+   "rank": 94
   },
   {
    "slug": "qwen3-vl-8b-instruct",
@@ -8085,7 +8186,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.12,
-   "rank": 94
+   "rank": 95
   },
   {
    "slug": "mistral-nemo",
@@ -8105,7 +8206,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.01,
-   "rank": 95
+   "rank": 96
   },
   {
    "slug": "ling-3-2-air",
@@ -8125,7 +8226,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-30",
    "cost_per_1k": 3.07,
-   "rank": 96
+   "rank": 97
   },
   {
    "slug": "phi-4",
@@ -8145,7 +8246,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.03,
-   "rank": 97
+   "rank": 98
   },
   {
    "slug": "qwen3-vl-30b-a3b-instruct",
@@ -8165,7 +8266,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.11,
-   "rank": 98
+   "rank": 99
   },
   {
    "slug": "hunyuan-a13b-instruct",
@@ -8185,7 +8286,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.29,
-   "rank": 99
+   "rank": 100
   },
   {
    "slug": "ling-3-0-tiny",
@@ -8205,7 +8306,7 @@
    "tested_on": "openrouter",
    "added": "2026-11-05",
    "cost_per_1k": 0.11,
-   "rank": 100
+   "rank": 101
   },
   {
    "slug": "ministral-3b-2512",
@@ -8225,7 +8326,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.04,
-   "rank": 101
+   "rank": 102
   },
   {
    "slug": "qwen-2-5-7b-instruct",
@@ -8245,7 +8346,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.04,
-   "rank": 102
+   "rank": 103
   },
   {
    "slug": "llama-3-1-8b-instruct",
@@ -8265,7 +8366,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.08,
-   "rank": 103
+   "rank": 104
   },
   {
    "slug": "gemma-3-4b-it",
@@ -8285,7 +8386,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.02,
-   "rank": 104
+   "rank": 105
   },
   {
    "slug": "llama-3-3-8b-q4-mac",
@@ -8305,7 +8406,7 @@
    "tested_on": "mac",
    "added": "2026-10-11",
    "cost_per_1k": null,
-   "rank": 105
+   "rank": 106
   },
   {
    "slug": "clm-v0-1-8b",
@@ -8325,7 +8426,7 @@
    "tested_on": "mac",
    "added": "2026-10-11",
    "cost_per_1k": null,
-   "rank": 106
+   "rank": 107
   },
   {
    "slug": "llama-3-2-3b-instruct",
@@ -8345,7 +8446,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-10",
    "cost_per_1k": 0.04,
-   "rank": 107
+   "rank": 108
   },
   {
    "slug": "qwen3-next-80b-a3b-thinking",
@@ -8365,7 +8466,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 13.04,
-   "rank": 108
+   "rank": 109
   },
   {
    "slug": "granite-4-0-h-micro-mac",
@@ -8385,7 +8486,7 @@
    "tested_on": "mac",
    "added": "2026-10-11",
    "cost_per_1k": null,
-   "rank": 109
+   "rank": 110
   },
   {
    "slug": "reka-edge",
@@ -8405,7 +8506,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 0.03,
-   "rank": 110
+   "rank": 111
   },
   {
    "slug": "llama-3-2-1b-q4-mac",
@@ -8425,7 +8526,7 @@
    "tested_on": "mac",
    "added": "2026-10-11",
    "cost_per_1k": null,
-   "rank": 111
+   "rank": 112
   },
   {
    "slug": "reka-flash-3",
@@ -8445,7 +8546,7 @@
    "tested_on": "openrouter",
    "added": "2026-10-11",
    "cost_per_1k": 2.54,
-   "rank": 112
+   "rank": 113
   }
  ],
  "decisions_unsupported": [
@@ -8465,6 +8566,15 @@
  "n_hard": 18,
  "n_hard_decisions": 19,
  "changelog": [
+  {
+   "date": "2026-12-04",
+   "slug": "qwen4-35b-a3b",
+   "name": "Qwen4 35B A3B",
+   "event": "added",
+   "overall": 89.7,
+   "rank": 10,
+   "of": 74
+  },
   {
    "date": "2026-12-02",
    "slug": "ling-3-2-air",
@@ -8904,15 +9014,6 @@
    "event": "added",
    "overall": 96.8,
    "rank": 3,
-   "of": 31
-  },
-  {
-   "date": "2026-10-10",
-   "slug": "glm-4-7-flash",
-   "name": "GLM 4.7 Flash",
-   "event": "added",
-   "overall": 94.7,
-   "rank": 4,
    "of": 31
   }
  ]
