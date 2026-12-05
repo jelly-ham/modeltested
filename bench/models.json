@@ -2341,6 +2341,9 @@
     "anthropic/claude-fable-5.2": "no open weights linked",
     "anthropic/claude-haiku-4.5": "no open weights linked",
     "anthropic/claude-haiku-5.5": "no open weights linked",
+    "anthropic/claude-mythos-5": "no open weights linked",
+    "anthropic/claude-mythos-5.1": "no open weights linked",
+    "anthropic/claude-mythos-5.2": "no open weights linked",
     "anthropic/claude-opus-4.1": "no open weights linked",
     "anthropic/claude-opus-4.5": "no open weights linked",
     "anthropic/claude-opus-4.6": "no open weights linked",
@@ -2655,6 +2658,7 @@
     "openai/gpt-5.4-pro": "no open weights linked",
     "openai/gpt-5.5": "no open weights linked",
     "openai/gpt-5.5-pro": "no open weights linked",
+    "openai/gpt-5.6-cyber": "no open weights linked",
     "openai/gpt-5.6-luna": "no open weights linked",
     "openai/gpt-5.6-luna-pro": "no open weights linked",
     "openai/gpt-5.6-sol": "no open weights linked",
@@ -2803,6 +2807,7 @@
     "sourceful/riverflow-v2.6-pro": "output is image, not text",
     "speechify/simba-3.5": "output is speech, not text",
     "stealth/crouton-alpha": "no open weights linked",
+    "stealth/tinsel-alpha": "no open weights linked",
     "stepfun/step-3.5-flash": "org 'stepfun' not on allowlist",
     "stepfun/step-3.7-flash": "org 'stepfun' not on allowlist",
     "stepfun/step-5": "no open weights linked",
@@ -3041,6 +3046,7 @@
     "openbmb/MiniCPM-OCR-1.0": "specialized model, not a general assistant",
     "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic": "community variant (uncensored/abliterated/...)",
     "nokeepai/Inkling-2-Mini-Unbound": "finetune of thinkingmachines/Inkling-2-Mini",
-    "zai-org/GLM-5.3-BF16": "753.33B params > 130B"
+    "zai-org/GLM-5.3-BF16": "753.33B params > 130B",
+    "OpenUncensored/Qwen4-35B-A3B-Uncensored": "community variant (uncensored/abliterated/...)"
   }
 }
