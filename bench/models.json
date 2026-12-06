@@ -254,7 +254,7 @@
     {
       "slug": "devstral-2512",
       "name": "Devstral 2 2512",
-      "status": "auto",
+      "status": "unavailable",
       "openrouter_id": "mistralai/devstral-2512",
       "hf_id": "mistralai/Devstral-2-123B-Instruct-2512",
       "org": "mistralai",
@@ -266,7 +266,10 @@
         "head_dim": 128
       },
       "ollama": null,
-      "added": "2026-10-11"
+      "added": "2026-10-11",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-06"
     },
     {
       "slug": "drex-max",
@@ -3047,6 +3050,7 @@
     "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic": "community variant (uncensored/abliterated/...)",
     "nokeepai/Inkling-2-Mini-Unbound": "finetune of thinkingmachines/Inkling-2-Mini",
     "zai-org/GLM-5.3-BF16": "753.33B params > 130B",
-    "OpenUncensored/Qwen4-35B-A3B-Uncensored": "community variant (uncensored/abliterated/...)"
+    "OpenUncensored/Qwen4-35B-A3B-Uncensored": "community variant (uncensored/abliterated/...)",
+    "unsloth/Qwen4-35B-A3B-GGUF": "re-upload by a quantizer, not an original release"
   }
 }

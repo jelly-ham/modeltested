@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "suites": [
   {
    "id": "coding",
@@ -3260,7 +3260,7 @@
    "license": null,
    "added": "2026-10-11",
    "kind": null,
-   "status": "auto",
+   "status": "unavailable",
    "base": null,
    "quant": null,
    "overall": 53.2,
