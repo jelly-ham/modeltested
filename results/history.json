@@ -700,5 +700,41 @@
   "overall": 89.7,
   "rank": 10,
   "of": 74
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "qwen3-6-27b-tee",
+  "name": "Qwen3.6 27B (TEE)",
+  "event": "added",
+  "overall": 93.2,
+  "rank": 7,
+  "of": 78
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "qwen3-5-27b-tee",
+  "name": "Qwen3.5-27B (TEE)",
+  "event": "added",
+  "overall": 91.2,
+  "rank": 11,
+  "of": 78
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "gemma-4-31b-it-tee",
+  "name": "Gemma 4 31B (TEE)",
+  "event": "added",
+  "overall": 72.7,
+  "rank": 29,
+  "of": 78
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "gemma-4-26b-a4b-it-tee",
+  "name": "Gemma 4 26B A4B  (TEE)",
+  "event": "added",
+  "overall": 66.5,
+  "rank": 34,
+  "of": 78
  }
 ]

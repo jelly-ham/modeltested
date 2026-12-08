@@ -1,0 +1,61 @@
+{
+ "model": "qwen4-35b-a3b-tee",
+ "runner_version": 1,
+ "items": {
+  "coding/code-hard-ini-parser": {
+   "h": "6a135218f939",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 21143,
+   "ptok": 426,
+   "cost": 0.0061481,
+   "mt": 32768,
+   "at": "2026-12-08"
+  },
+  "coding/code-hard-ttl-lru": {
+   "h": "5dc6bf962b41",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2475,
+   "ptok": 337,
+   "cost": 0.0007309,
+   "mt": 32768,
+   "at": "2026-12-08"
+  },
+  "coding/code-parse-duration": {
+   "h": "7d2f96c9a827",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 5990,
+   "ptok": 230,
+   "cost": 0.0017461,
+   "mt": 32768,
+   "at": "2026-12-08"
+  },
+  "coding/code-summarize-ranges": {
+   "h": "5fc14f626f2b",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 536,
+   "ptok": 177,
+   "cost": 0.0001623,
+   "mt": 32768,
+   "at": "2026-12-08"
+  },
+  "coding/code-top-customers": {
+   "h": "61620e14b107",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 5198,
+   "ptok": 228,
+   "cost": 0.0015163,
+   "mt": 32768,
+   "at": "2026-12-08"
+  }
+ }
+}

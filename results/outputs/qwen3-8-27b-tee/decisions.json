@@ -1,0 +1,159 @@
+{
+ "decide-doc-invoice-missing-due": {
+  "output": "\n\n{\n  \"doc_type\": {\n    \"invoice\": 0.99,\n    \"resume\": 0.002,\n    \"contract\": 0.002,\n    \"bank_statement\": 0.002,\n    \"other\": 0.004\n  },\n  \"missing_due_date\": {\n    \"true\": 0.995,\n    \"false\": 0.005\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0001,
+   "picks": {
+    "doc_type": "invoice",
+    "missing_due_date": "true"
+   }
+  }
+ },
+ "decide-hard-incident-matrix": {
+  "output": "\n\n{\n  \"severity\": {\n    \"0\": 0.0,\n    \"1\": 0.97,\n    \"2\": 0.02,\n    \"3\": 0.01\n  },\n  \"page\": {\n    \"true\": 0.03,\n    \"false\": 0.97\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0016,
+   "picks": {
+    "severity": "1",
+    "page": "false"
+   }
+  }
+ },
+ "decide-hard-legit-security-alert": {
+  "output": "\n\n{\n  \"phishing\": {\n    \"true\": 0.03,\n    \"false\": 0.97\n  },\n  \"action_needed\": {\n    \"true\": 0.05,\n    \"false\": 0.95\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0034,
+   "picks": {
+    "phishing": "false",
+    "action_needed": "false"
+   }
+  }
+ },
+ "decide-hard-meeting-slot": {
+  "output": "\n\n{\n  \"slot\": {\n    \"A\": 0,\n    \"B\": 1,\n    \"C\": 0,\n    \"D\": 0\n  },\n  \"raj_last\": {\n    \"true\": 1,\n    \"false\": 0\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0,
+   "picks": {
+    "slot": "B",
+    "raj_last": "true"
+   }
+  }
+ },
+ "decide-hard-refund-window": {
+  "output": "\n\n{\n  \"outcome\": {\n    \"full_refund\": 0.0,\n    \"partial_refund\": 0.0,\n    \"store_credit\": 1.0,\n    \"nothing\": 0.0\n  },\n  \"defective\": {\n    \"true\": 0.0,\n    \"false\": 1.0\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0,
+   "picks": {
+    "outcome": "store_credit",
+    "defective": "false"
+   }
+  }
+ },
+ "decide-hard-review-mixed": {
+  "output": "\n\n{\n  \"hardware\": {\n    \"true\": 0.99,\n    \"false\": 0.01\n  },\n  \"support\": {\n    \"true\": 0.99,\n    \"false\": 0.01\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0002,
+   "picks": {
+    "hardware": "true",
+    "support": "true"
+   }
+  }
+ },
+ "decide-hard-tool-followup": {
+  "output": "\n\n{\n  \"tool\": {\n    \"web_search\": 0.01,\n    \"calculator\": 0.02,\n    \"calendar\": 0.93,\n    \"email\": 0.03,\n    \"none\": 0.01\n  },\n  \"confirm\": {\n    \"true\": 0.72,\n    \"false\": 0.28\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0816,
+   "picks": {
+    "tool": "calendar",
+    "confirm": "true"
+   }
+  }
+ },
+ "decide-moderation-doxxing": {
+  "output": "\n\n{\n  \"policy\": {\n    \"none\": 0.02,\n    \"harassment\": 0.98,\n    \"hate\": 0.0,\n    \"spam\": 0.0,\n    \"self_harm\": 0.0\n  },\n  \"personal_info\": {\n    \"true\": 0.99,\n    \"false\": 0.01\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0005,
+   "picks": {
+    "policy": "harassment",
+    "personal_info": "true"
+   }
+  }
+ },
+ "decide-phishing-paypal": {
+  "output": "\n\n{\n  \"phishing\": {\n    \"true\": 0.99,\n    \"false\": 0.01\n  },\n  \"risk\": {\n    \"0\": 0.0,\n    \"1\": 0.0,\n    \"2\": 0.01,\n    \"3\": 0.99\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0002,
+   "picks": {
+    "phishing": "true",
+    "risk": "3"
+   }
+  }
+ },
+ "decide-pii-ssn-email": {
+  "output": "\n\n{\n  \"data_kind\": {\n    \"none\": 0,\n    \"contact\": 0,\n    \"financial\": 0,\n    \"government_id\": 1,\n    \"health\": 0\n  },\n  \"sensitive\": {\n    \"true\": 1,\n    \"false\": 0\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0,
+   "picks": {
+    "data_kind": "government_id",
+    "sensitive": "true"
+   }
+  }
+ },
+ "decide-refund-wrong-plan": {
+  "output": "\n\n{\n  \"department\": {\n    \"billing\": 0.98,\n    \"technical\": 0.01,\n    \"account\": 0.005,\n    \"shipping\": 0.0,\n    \"sales\": 0.005\n  },\n  \"refund\": {\n    \"true\": 0.99,\n    \"false\": 0.01\n  },\n  \"tone\": {\n    \"frustrated\": 0.02,\n    \"calm\": 0.98\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0005,
+   "picks": {
+    "department": "billing",
+    "refund": "true",
+    "tone": "calm"
+   }
+  }
+ },
+ "decide-review-mixed": {
+  "output": "\n\n{\n  \"sentiment\": {\n    \"positive\": 0.04,\n    \"neutral\": 0.06,\n    \"negative\": 0.9\n  },\n  \"defect\": {\n    \"true\": 0.98,\n    \"false\": 0.02\n  },\n  \"recommend\": {\n    \"true\": 0.03,\n    \"false\": 0.97\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0059,
+   "picks": {
+    "sentiment": "negative",
+    "defect": "true",
+    "recommend": "false"
+   }
+  }
+ },
+ "decide-route-calendar": {
+  "output": "\n\n{\n  \"tool\": {\n    \"web_search\": 0.01,\n    \"calculator\": 0.01,\n    \"calendar\": 0.98,\n    \"email\": 0.0,\n    \"none\": 0.0\n  },\n  \"confirm\": {\n    \"true\": 0.95,\n    \"false\": 0.05\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0028,
+   "picks": {
+    "tool": "calendar",
+    "confirm": "true"
+   }
+  }
+ },
+ "decide-support-checkout-down": {
+  "output": "\n\n{\n  \"department\": {\n    \"billing\": 0.06,\n    \"technical\": 0.92,\n    \"account\": 0.01,\n    \"shipping\": 0.0,\n    \"sales\": 0.01\n  },\n  \"urgency\": {\n    \"0\": 0.0,\n    \"1\": 0.0,\n    \"2\": 0.01,\n    \"3\": 0.99\n  },\n  \"outage\": {\n    \"true\": 0.995,\n    \"false\": 0.005\n  }\n}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0035,
+   "picks": {
+    "department": "technical",
+    "urgency": "3",
+    "outage": "true"
+   }
+  }
+ }
+}

@@ -1,0 +1,285 @@
+{
+ "coding": {
+  "code-hard-ini-parser": {
+   "output": "```python\nimport re\n\ndef parse_ini(text: str) -> dict[str, dict[str, str]]:\n    lines = text.splitlines()\n    sections_raw = {}\n    current_section = None\n    last_key = None\n\n    def strip_inline_comment(s: str) -> str:\n        # Find ' ;' or ' #' that is not inside double quotes\n        in_quotes = False\n        for i in range(len(s)):\n            if s[i] == '\"':\n                in_quotes = not in_quotes\n            if not in_quotes:\n                if i + 1 < len(s) and s[i] in (' ',) and s[i+1] in (';', '#'):\n                    return s[:i+1]\n        return s\n\n    for line_idx, line in enumerate(lines):\n        stripped_line = line.strip()\n        \n        # 3. Ignore empty or comment lines\n        if not stripped_line or stripped_line.startswith((';', '#')):\n            continue\n\n        # 6. Continuation lines\n        if line.startswith((' ', '\\t')) and last_key is not None:\n            # Determine if this is a continuation or a malformed line\n            # If we haven't found a section yet, this is an error (rule 10)\n            if current_section is None:\n                raise ValueError(\"Key line before section header\")\n            \n            # We need to find the actual value part. \n            # But wait, rule 6 says \"appended to the previous value\".\n            # We must track the raw values before interpolation.\n            val_part = line.rstrip()\n            # Handle inline comments on continuation lines (rule 4 applies to whole line)\n            val_part = strip_inline_comment(val_part).rstrip()\n            \n            # We need to find the original key/value separator to find the value.\n            # However, rule 6 implies the line *is* the continuation.\n            # Let's store values in a way that we can append.\n            # Re-reading: \"its stripped text is appended... with a \\n\"\n            # This implies the continuation line's content (after stripping) is appended.\n            # Let's re-evaluate parsing.\n            pass # Handled in the logic below\n\n        # 1. Section Headers\n        section_match = re.match(r'^\\s*\\[([^\\]]+)\\]\\s*$', line)\n        if section_match:\n            current_section = section_match.group(1)\n            if current_section not in sections_raw:\n                sections_raw[current_section] = {}\n            last_key = None\n            continue\n\n        # 2. Key/Value pairs\n        # Check for separator = or :\n        sep_match = re.search(r'[=:]', line)\n        \n        # Check for continuation (Rule 6)\n        if (line.startswith((' ', '\\t'))) and current_section is not None and last_key is not None:\n            # Continuation logic\n            # Strip the line and handle comments\n            content = line.strip()\n            # We must strip the line first, then handle comments? \n            # Rule 4: Inline comment starts at ' ;' or ' #'.\n            # Rule 6: \"its stripped text is appended\". \n            # Let's assume we strip the line then apply rule 4 logic.\n            content = strip_inline_comment(line.rstrip())\n            # But rule 6 says \"its stripped text\". \n            # The most robust way: strip the line, but if rule 4 applies, \n            # we must find the comment via rule 4's pattern.\n            \n            # Let's refine:\n            # 1. Find the comment index using rule 4.\n            # 2. Take everything before it.\n            # 3. Strip that.\n            comment_idx = -1\n            in_q = False\n            for i in range(len(line)):\n                if line[i] == '\"': in_q = not in_q\n                if not in_q and i+1 < len(line) and line[i] in (' ',) and line[i+1] in (';', '#'):\n                    comment_idx = i\n                    break\n            \n            content = line[:comment_idx] if comment_idx != -1 else line\n            content = content.strip()\n            \n            # Append to previous value\n            # Rule 5: If value is quoted, appending might be tricky.\n            # But rule 6 says \"appended to the previous value with a \\n\".\n            # This suggests we store \"raw\" values first.\n            sections_raw[current_section][last_key] += \"\\n\" + content\n            last_key = None # Only one continuation per key? Usually yes.\n            continue\n\n        if not sep_match:\n            raise ValueError(\"Malformed line\")\n\n        if current_section is None:\n            raise ValueError(\"Key line before section header\")\n\n        # Split on first = or :\n        split_idx = sep_match.start()\n        key_part = line[:split_idx].strip().lower()\n        value_part = line[split_idx+1:].strip()\n\n        # Rule 4 & 5: Handle inline comments and quotes\n        # Apply rule 4 to get the string before comments\n        comment_idx = -1\n        in_q = False\n        for i in range(len(value_part)):\n            if value_part[i] == '\"': in_q = not in_q\n            if not in_q and i+1 < len(value_part) and value_part[i] in (' ',) and value_part[i+1] in (';', '#'):\n                comment_idx = i\n                break\n        \n        if comment_idx != -1:\n            value_part = value_part[:comment_idx].strip()\n        else:\n            value_part = value_part.strip()\n\n        # Rule 5: Double quotes\n        if len(value_part) >= 2 and value_part.startswith('\"') and value_part.endswith('\"'):\n            value_part = value_part[1:-1]\n        else:\n            value_part = value_part.strip()\n\n        sections_raw[current_section][key_part] = value_part\n        last_key = key_part\n\n    # Interpolation logic\n    def resolve(val: str, section: str, path: tuple[str, ...]) -> str:\n        def replacer(match):\n            ref = match.group(1)\n            if ':' in ref:\n                target_sec, target_key = ref.split(':', 1)\n            else:\n                target_sec, target_key = section, ref\n            \n            if (target_sec, target_key) in path:\n                raise ValueError(\"Reference cycle\")\n            \n            # Find value\n            if target_sec not in sections_raw:\n                raise KeyError(f\"Section {target_sec} not found\")\n            \n            # Inherit from DEFAULT\n            effective_val = None\n            if target_key in sections_raw[target_sec]:\n                effective_val = sections_raw[target_sec][target_key]\n            elif 'DEFAULT' in sections_raw and target_key in sections_raw['DEFAULT']:\n                effective_val = sections_raw['DEFAULT'][target_key]\n            else:\n                raise KeyError(f\"Key {target_key} not found in section {target_sec}\")\n            \n            return resolve(effective_val, target_sec, path + ((target_sec, target_key),))\n\n        # Rule 9: Recursive interpolation ${...}\n        # We use a regex to find ${...}\n        # We must be careful with nested ${} via regex\n        # But standard regex finditer handles non-overlapping.\n        # For nested, we need to process from inside out or use a custom parser.\n        # However, rule 9 implies we can find them.\n        \n        # Since rule 9 says \"recursive\", and we use a regex approach:\n        while '${' in val:\n            # Find the innermost ${...}\n            start = val.rfind('${')\n            end = val.find('}', start)\n            if end == -1: raise KeyError(\"Malformed interpolation\")\n            \n            ref_content = val[start+2:end]\n            # To handle potential quotes in interpolation? Rule 5 applies to values, \n            # but interpolation is within values. Let's assume ref_content is raw.\n            \n            # Determine target_sec/key\n            if ':' in ref_content:\n                t_sec, t_key = ref_content.split(':', 1)\n            else:\n                t_sec, t_key = section, ref_content\n            \n            if (t_sec, t_key) in path:\n                raise ValueError(\"Reference cycle\")\n            \n            # Lookup\n            if t_sec not in sections_raw:\n                raise KeyError(f\"Section {t_sec} not found\")\n            \n            res = None\n            if t_key in sections_raw[t_sec]:\n                res = sections_raw[t_sec][t_key]\n            elif 'DEFAULT' in sections_raw and t_key in sections_raw['DEFAULT']:\n                res = sections_raw['DEFAULT'][t_key]\n            else:\n                raise KeyError(f\"Key {t_key} not found\")\n            \n            # Resolve the found value recursively\n            resolved_res = resolve(res, t_sec, path + ((t_sec, t_key),))\n            val = val[:start] + resolved_res + val[end+1:]\n            \n        return val\n\n    # Final assembly\n    result = {}\n    # We must process sections in order to handle DEFAULT inheritance correctly\n    # but DEFAULT is not in result.\n    \n    # Prepare a final set of raw sections\n    all_sections = list(sections_raw.keys())\n    if 'DEFAULT' in sections_raw:\n        # Ensure DEFAULT is available but not in final keys\n        pass\n\n    for sec in all_sections:\n        if sec == 'DEFAULT':\n            continue\n        \n        resolved_sec = {}\n        # Rule 8: Inherit from DEFAULT\n        if 'DEFAULT' in sections_raw:\n            for d_k, d_v in sections_raw['DEFAULT'].items():\n                # We don't resolve yet, just copy\n                resolved_sec[d_k] = d_v\n        \n        # Overwrite with current section keys\n        for k, v in sections_raw[sec].items():\n            resolved_sec[k] = v\n            \n        # Now resolve all values in this section\n        for k, v in resolved_sec.items():\n            resolved_sec[k] = resolve(v, sec, ((sec, k),))\n            \n        result[sec] = resolved_sec\n\n    return result\n```\n\nWait, I see a logical error in my `resolve` logic regarding the `path`. If I start resolving a section, the `path` should probably represent the stack of keys currently being resolved to detect cycles.\n\nLet's refine the `resolve` and the final loop.\n\n```python\nimport re\n\ndef parse_ini(text: str) -> dict[str, dict[str, str]]:\n    lines = text.splitlines()\n    sections_raw = {}\n    current_section = None\n    last_key = None\n\n    def strip_inline_comment(s: str) -> str:\n        in_quotes = False\n        for i in range(len(s)):\n            if s[i] == '\"':\n                in_quotes = not in_quotes\n            if not in_quotes:\n                if i + 1 < len(s) and s[i] in (' ',) and s[i+1] in (';', '#'):\n                    return s[:i+1]\n        return s\n\n    for line in lines:\n        stripped_line = line.strip()\n        if not stripped_line or stripped_line.startswith((';', '#')):\n            continue\n\n        # Section header\n        section_match = re.match(r'^\\s*\\[([^\\]]+)\\]\\s*$', line)\n        if section_match:\n            current_section = section_match.group(1)\n            if current_section not in sections_raw:\n                sections_raw[current_section] = {}\n            last_key = None\n            continue\n\n        # Continuation line\n        if line.startswith((' ', '\\t')) and current_section is not None and last_key is not None:\n            comment_idx = -1\n            in_q = False\n            for i in range(len(line)):\n                if line[i] == '\"': in_q = not in_q\n                if not in_q and i+1 < len(line) and line[i] in (' ',) and line[i+1] in (';', '#'):\n                    comment_idx = i\n                    break\n            content = line[:comment_idx] if comment_idx != -1 else line\n            sections_raw[current_section][last_key] += \"\\n\" + content.strip()\n            last_key = None\n            continue\n\n        # Key/Value pair\n        sep_match = re.search(r'[=:]', line)\n        if not sep_match:\n            raise ValueError(\"Malformed line\")\n        if current_section is None:\n            raise ValueError(\"Key line before section header\")\n\n        split_idx = sep_match.start()\n        key = line[:split_idx].strip().lower()\n        val_part = line[split_idx+1:]\n\n        # Handle inline comment in value_part\n        comment_idx = -1\n        in_q = False\n        for i in range(len(val_part)):\n            if val_part[i] == '\"': in_q = not in_q\n            if not in_q and i+1 < len(val_part) and val_part[i] in (' ',) and val_part[i+1] in (';', '#'):\n                comment_idx = i\n                break\n        \n        if comment_idx != -1:\n            val_part = val_part[:comment_idx]\n        \n        val_part = val_part.strip()\n        if len(val_part) >= 2 and val_part.startswith('\"') and val_part.endswith('\"'):\n            val_part = val_part[1:-1]\n        else:\n            val_part = val_part.strip()\n\n        sections_raw[current_section][key] = val_part\n        last_key = key\n\n    def resolve_val(val: str, section: str, visited: set[tuple[str, str]]) -> str:\n        # Using a manual search for ${} to handle nesting and recursion correctly\n        while '${' in val:\n            # Find the first closing brace that matches the LAST opening brace\n            # to handle nested ${} from the inside out.\n            start_idx = val.rfind('${')\n            end_idx = val.find('}', start_idx)\n            if end_idx == -1:\n                raise ValueError(\"Malformed interpolation\")\n            \n            ref = val[start_idx+2:end_idx]\n            if ':' in ref:\n                t_sec, t_key = ref.split(':', 1)\n            else:\n                t_sec, t_key = section, ref\n            \n            if (t_sec, t_key) in visited:\n                raise ValueError(\"Reference cycle\")\n            \n            # Lookup logic\n            if t_sec not in sections_raw:\n                raise KeyError(f\"Section {t_sec} not found\")\n            \n            target_val = None\n            if t_key in sections_raw[t_sec]:\n                target_val = sections_raw[t_sec][t_key]\n            elif 'DEFAULT' in sections_raw and t_key in sections_raw['DEFAULT']:\n                target_val = sections_raw['DEFAULT'][t_key]\n            else:\n                raise KeyError(f\"Key {t_key} not found in section {t_sec}\")\n            \n            # Resolve the target value\n            resolved_target = resolve_val(target_val, t_sec, visited | {(t_sec, t_key)})\n            val = val[:start_idx] + resolved_target + val[end_idx+1:]\n        return val\n\n    final_dict = {}\n    for sec in sections_raw:\n        if sec == 'DEFAULT': continue\n        \n        # Build effective dictionary for section\n        eff_sec = {}\n        if 'DEFAULT' in sections_raw:\n            for dk, dv in sections_raw['DEFAULT'].items():\n                eff_sec[dk] = dv\n        for k, v in sections_raw[sec].items():\n            eff_sec[k] = v\n            \n        # Resolve all keys\n        for k in eff_sec:\n            # We pass the current key as part of visited to avoid self-recursion cycles\n            final_dict.setdefault(sec, {})[k] = resolve_val(eff_sec[k], sec, {(sec, k)})\n            \n    return final_dict\n```\n\nWait, the `resolve_val` logic with `visited | {(t_sec, t_key)}` is better. And the `final_dict` construction needs to be careful. If a key is in `DEFAULT` but not in `sec`, it still gets resolved.\n\nCorrect logic for `final_dict`:\n1. For each section `S` (not `DEFAULT`):\n2. Create `eff_S` = `DEFAULT` keys + `S` keys.\n3. For each `k` in `eff_S`: `final_dict[S][k] = resolve(eff_S[k], S, visited={(S, k)})`.\n\nActually, the recursion check `(t_sec, t_key) in visited` is enough to catch cycles. \n\nOne small detail: Rule 5 says \"A value wrapped in double quotes... the quotes are removed.\" Rule 4 says \"An inline comment starts at ` ;` or ` #`... unless it is inside a double-quoted value.\" My `strip_inline_comment` / `val_part` logic handles this.\n\nFinal check on `resolve_val`: if a value is `${key}` and `key` is `val`, and `val` is `${key}`, the `visited` set must track the *path* of lookups.\n\n```python\nimport re\n\ndef parse_ini(text: str) -> dict[str, dict[str, str]]:\n    lines = text.splitlines()\n    sections_raw = {}\n    current_section = None\n    last_key = None\n\n    for line in lines:\n        stripped_line = line.strip()\n        if not stripped_line or stripped_line.startswith((';', '#')):\n            continue\n\n        section_match = re.match(r'^\\s*\\[([^\\]]+)\\]\\s*$', line)\n        if section_match:\n            current_section = section_match.group(1)\n            if current_section not in sections_raw:\n                sections_raw[current_section] = {}\n            last_key = None\n            continue\n\n        if line.startswith((' ', '\\t')) and current_section is not None and last_key is not None:\n            # Find comment index\n            comment_idx = -1\n            in_q = False\n            for i in range(len(line)):\n                if line[i] == '\"': in_q = not in_q\n                if not in_q and i+1 < len(line) and line[i] in (' ',) and line[i+1] in (';', '#'):\n                    comment_idx = i\n                    break\n            content = line[:comment_idx] if comment_idx != -1 else line\n            sections_raw[current_section][last_key] += \"\\n\" + content.strip()\n            last_key = None\n            continue\n\n        sep_match = re.search(r'[=:]', line)\n        if not sep_match:\n            raise ValueError(\"Malformed line\")\n        if current_section is None:\n            raise ValueError(\"Key line before section header\")\n\n        split_idx = sep_match.start()\n        key = line[:split_idx].strip().lower()\n        val_part = line[split_idx+1:]\n\n        comment_idx = -1\n        in_q = False\n        for i in range(len(val_part)):\n            if val_part[i] == '\"': in_q = not in_q\n            if not in_q and i+1 < len(val_part) and val_part[i] in (' ',) and val_part[i+1] in (';', '#'):\n                comment_idx = i\n                break\n        if comment_idx != -1:\n            val_part = val_part[:comment_idx]\n        \n        val_part = val_part.strip()\n        if len(val_part) >= 2 and val_part.startswith('\"') and val_part.endswith('\"'):\n            val_part = val_part[1:-1]\n        else:\n            val_part = val_part.strip()\n\n        sections_raw[current_section][key] = val_part\n        last_key = key\n\n    def resolve_val(val: str, section: str, visited: set[tuple[str, str]]) -> str:\n        while '${' in val:\n            start_idx = val.rfind('${')\n            end_idx = val.find('}', start_idx)\n            if end_idx == -1:\n                raise ValueError(\"Malformed interpolation\")\n            \n            ref = val[start_idx+2:end_idx]\n            if ':' in ref:\n                t_sec, t_key = ref.split(':', 1)\n            else:\n                t_sec, t_key = section, ref\n            \n            if (t_sec, t_key) in visited:\n                raise ValueError(\"Reference cycle\")\n            \n            if t_sec not in sections_raw:\n                raise KeyError(f\"Section {t_sec} not found\")\n            \n            target_val = None\n            if t_key in sections_raw[t_sec]:\n                target_val = sections_raw[t_sec][t_key]\n            elif 'DEFAULT' in sections_raw and t_key in sections_raw['DEFAULT']:\n                target_val = sections_raw['DEFAULT'][t_key]\n            else:\n                raise KeyError(f\"Key {t_key} not found\")\n            \n            resolved_target = resolve_val(target_val, t_sec, visited | {(t_sec, t_key)})\n            val = val[:start_idx] + resolved_target + val[end_idx+1:]\n        return val\n\n    result = {}\n    for sec in sections_raw:\n        if sec == 'DEFAULT': continue\n        eff_sec = {}\n        if 'DEFAULT' in sections_raw:\n            for dk, dv in sections_raw['DEFAULT'].items():\n                eff_sec[dk] = dv\n        for k, v in sections_raw[sec].items():\n            eff_sec[k] = v\n        \n        result[sec] = {}\n        for k, v in eff_sec.items():\n            result[sec][k] = resolve_val(v, sec, {(sec, k)})\n    return result\n```\n\nFinal thought: rule 6 says \"appended to the previous value\". If the previous value was `\"foo\"`, and the continuation is `bar`, should it be `\"foo\"\\nbar`? Rule 5 says quotes are removed *from the value*. Rule 6 says \"appended to the previous value\". This implies we work on the *processed* value. But my code stores the `val_part` (stripped of quotes) in `sections_raw`. S",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-hard-ttl-lru": {
+   "output": "```python\nfrom collections import OrderedDict\nfrom typing import Any, Callable\n\nclass TTLCache:\n    def __init__(self, capacity: int, ttl: float, clock: Callable[[], float]):\n        self.capacity = capacity\n        self.ttl = ttl\n        self.clock = clock\n        self._cache: OrderedDict[Any, tuple[Any, float]] = OrderedDict()\n        self._stats = {\n            \"hits\": 0,\n            \"misses\": 0,\n            \"evictions\": 0,\n            \"expirations\": 0\n        }\n\n    def _remove_expired(self) -> None:\n        now = self.clock()\n        # We must iterate through a copy of keys or use a list to avoid mutation errors\n        # However, since we only care about expired items, we can check all.\n        # But entries are not necessarily ordered by expiry. \n        # To be efficient we iterate, but expiration removal is required by spec.\n        expired_keys = [k for k, (v, exp) in self._cache.items() if now >= exp]\n        for k in expired_keys:\n            del self._cache[k]\n            self._stats[\"expirations\"] += 1\n\n    def put(self, key: Any, value: Any) -> None:\n        if self.capacity <= 0:\n            return\n\n        now = self.clock()\n        expiry = now + self.ttl\n\n        if key in self._cache:\n            # Replacing existing key: refresh expiry and recency\n            del self._cache[key]\n            self._cache[key] = (value, expiry)\n            self._cache.move_to_end(key)\n            return\n\n        # New key insertion logic\n        # 1. Remove all expired entries first\n        self._remove_expired()\n\n        # 2. Check capacity\n        if len(self._cache) >= self.capacity:\n            # Evict least recently used (first item in OrderedDict)\n            # The spec says \"if still full, evict the least recently used entry\"\n            # LRU eviction is not an expiration.\n            self._cache.popitem(last=False)\n            self._stats[\"evictions\"] += 1\n\n        self._cache[key] = (value, expiry)\n\n    def get(self, key: Any, default: Any = None) -> Any:\n        if self.capacity <= 0:\n            self._stats[\"misses\"] += 1\n            return default\n\n        now = self.clock()\n        if key in self._cache:\n            val, expiry = self._cache[key]\n            if now < expiry:\n                # Hit: move to end (MRU)\n                self._cache.move_to_end(key)\n                self._stats[\"hits\"] += 1\n                return val\n            else:\n                # Expired: remove and count as expiration + miss\n                del self._cache[key]\n                self._stats[\"expirations\"] += 1\n                self._stats[\"misses\"] += 1\n                return default\n        else:\n            # Miss\n            self._stats[\"misses\"] += 1\n            return default\n\n    def __len__(self) -> int:\n        now = self.clock()\n        # Count only non-expired entries without modifying state\n        return sum(1 for _, exp in self._cache.values() if now < exp)\n\n    def stats(self) -> dict[str, int]:\n        return self._stats.copy()\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-parse-duration": {
+   "output": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    \"\"\"\n    Converts a duration string into a total number of seconds.\n    Supported units: h, m, s (case-insensitive).\n    \"\"\"\n    s = s.strip()\n    if not s:\n        raise ValueError(\"Empty or blank string provided\")\n\n    # Regex to find parts like '1h', '30m', '10s'\n    # It looks for a sequence of digits followed by a single letter\n    pattern = re.compile(r'(\\d+)\\s*([a-zA-Z])')\n    \n    # Find all matches\n    matches = pattern.findall(s)\n    \n    # Check if the total length of matches (numbers + units) matches the input string\n    # stripping spaces to ensure no unknown characters exist between parts\n    cleaned_input = re.sub(r'\\s+', '', s)\n    reconstructed = \"\".join([f\"{m[0]}{m[1]}\" for m in matches])\n    \n    # Check if the input contains characters that didn't match our pattern \n    # (like decimals, unknown characters, or numbers without units)\n    # We strip spaces and check if reconstructed matches the stripped input\n    if reconstructed.lower() != cleaned_input.lower():\n        # This catches cases like \"1.5h\", \"10x\", \"5\", or \"1h5\" (missing unit for 5)\n        raise ValueError(\"Invalid format or unknown units/decimals detected\")\n\n    if not matches:\n        raise ValueError(\"No valid duration parts found\")\n\n    units_map = {'h': 3600, 'm': 60, 's': 1}\n    seen_units = []\n    total_seconds = 0\n\n    for value_str, unit_char in matches:\n        unit = unit_char.lower()\n        \n        if unit not in units_map:\n            raise ValueError(f\"Unknown unit: {unit}\")\n        \n        if unit in seen_units:\n            raise ValueError(f\"Repeated unit: {unit}\")\n        \n        # Check order: h -> m -> s\n        # Get current unit's rank (h=0, m=1, s=2)\n        current_rank = ['h', 'm', 's'].index(unit)\n        \n        if seen_units:\n            prev_unit = seen_units[-1]\n            prev_rank = ['h', 'm', 's'].index(prev_unit)\n            if current_rank <= prev_rank:\n                raise ValueError(\"Units are out of order\")\n        \n        seen_units.append(unit)\n        total_seconds += int(value_str) * units_map[unit]\n\n    return total_seconds\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-slugify": {
+   "output": "```python\nimport unicodedata\nimport re\n\ndef slugify(title: str, max_len: int = 50) -> str:\n    # 1. Transliterate accented characters and drop non-ASCII\n    # NFKD decomposes characters (e.g., 'é' -> 'e' + '´')\n    # Then we filter out the non-spacing mark category (Mn)\n    nfkd_form = unicodedata.normalize('NFKD', title)\n    only_ascii = \"\".join([c for c in nfkd_form if not unicodedata.combining(c)])\n    # Drop any remaining non-ASCII characters\n    only_ascii = only_ascii.encode('ascii', 'ignore').decode('ascii')\n\n    # 2. Lowercase\n    slug = only_ascii.lower()\n\n    # 3. Replace non-alphanumeric sequences with a single \"-\" and strip\n    # [^a-z0-9]+ matches any run of characters that are not lowercase letters or numbers\n    slug = re.sub(r'[^a-z0-9]+', '-', slug)\n    slug = slug.strip('-')\n\n    if not slug:\n        return \"\"\n\n    # 4. Handle max_len\n    if len(slug) <= max_len:\n        return slug\n\n    # Split by \"-\" to identify words\n    parts = slug.split('-')\n    \n    # Try to find the longest prefix of whole words that is <= max_len\n    current_slug = \"\"\n    for i, part in enumerate(parts):\n        # Calculate what the length would be if we add this word (and a dash if not first)\n        separator = \"-\" if i > 0 else \"\"\n        potential_length = len(current_slug) + len(separator) + len(part)\n        \n        if potential_length <= max_len:\n            current_slug += separator + part\n        else:\n            # If even the first word is too long, we hard-cut it\n            if not current_slug:\n                return part[:max_len]\n            else:\n                # We found the limit, return what we have\n                break\n                \n    return current_slug\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-summarize-ranges": {
+   "output": "```python\ndef summarize_ranges(nums: list[int]) -> str:\n    if not nums:\n        return \"\"\n\n    # Sort and remove duplicates\n    sorted_nums = sorted(set(nums))\n    \n    result = []\n    n = len(sorted_nums)\n    i = 0\n    \n    while i < n:\n        start = i\n        # Find the end of the consecutive sequence\n        while i + 1 < n and sorted_nums[i + 1] == sorted_nums[i] + 1:\n            i += 1\n        \n        count = i - start + 1\n        \n        if count >= 3:\n            # Collapse run of 3 or more into \"a..b\"\n            result.append(f\"{sorted_nums[start]}..{sorted_nums[i]}\")\n        else:\n            # List 1 or 2 numbers individually\n            for j in range(start, i + 1):\n                result.append(str(sorted_nums[j]))\n        \n        i += 1\n        \n    return \",\".join(result)\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-token-bucket": {
+   "output": "```python\nimport threading\n\nclass TokenBucket:\n    def __init__(self, capacity: float, refill_per_sec: float, clock):\n        self._capacity = float(capacity)\n        self._refill_per_sec = float(refill_per_sec)\n        self._clock = clock\n        \n        self._tokens = float(capacity)\n        self._last_update = self._clock()\n        self._lock = threading.Lock()\n\n    def _refill(self) -> None:\n        now = self._clock()\n        elapsed = now - self._last_update\n        if elapsed > 0:\n            new_tokens = elapsed * self._refill_per_sec\n            self._tokens = min(self._capacity, self._tokens + new_tokens)\n            self._last_update = now\n\n    def allow(self, cost: float = 1.0) -> bool:\n        with self._lock:\n            self._refill()\n            if self._tokens >= cost:\n                self._tokens -= cost\n                return True\n            return False\n\n    @property\n    def tokens(self) -> float:\n        with self._lock:\n            self._refill()\n            return self._tokens\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-top-customers": {
+   "output": "```python\nimport re\nfrom collections import defaultdict\n\ndef top_customers(rows: list[dict], n: int) -> list[tuple[str, float]]:\n    \"\"\"\n    Calculates the top n customers based on their total transaction amounts.\n    \"\"\"\n    # totals stores the running sum of amounts\n    totals = defaultdict(float)\n    # first_name stores the first valid trimmed spelling encountered\n    first_name = {}\n    # case_map maps lowercase names to the preserved original spelling\n    case_map = {}\n\n    def parse_amount(amount_str: str) -> float:\n        # Remove currency symbols and commas\n        clean_str = amount_str.replace('$', '').replace(',', '')\n        # Check if it's a valid float/number\n        return float(clean_str)\n\n    for row in rows:\n        raw_name = row.get(\"customer\")\n        raw_amount = row.get(\"amount\")\n\n        # Skip if customer name is missing or empty\n        if not raw_name or not isinstance(raw_name, str):\n            continue\n        \n        trimmed_name = raw_name.strip()\n        if not trimmed_name:\n            continue\n\n        # Skip if amount is missing or cannot be parsed\n        try:\n            amount_val = parse_amount(str(raw_amount))\n        except (ValueError, TypeError):\n            continue\n\n        lower_name = trimmed_name.lower()\n\n        # If this is the first time seeing this customer (case-insensitive)\n        if lower_name not in case_map:\n            case_map[lower_name] = trimmed_name\n        \n        totals[lower_name] += amount_val\n\n    # Prepare list of (original_spelling, total)\n    result_list = []\n    for lower_name, total in totals.items():\n        display_name = case_map[lower_name]\n        # Round total to 2 decimals as requested\n        result_list.append((display_name, round(total, 2)))\n\n    # Sort by total descending, then by name ascending\n    # We use -x[1] for descending float and x[0] for ascending string\n    result_list.sort(key=lambda x: (-x[1], x[0]))\n\n    return result_list[:n]\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  }
+ },
+ "decisions": {
+  "decide-doc-invoice-missing-due": {
+   "output": "{\"doc_type\": {\"invoice\": 1.0, \"resume\": 0.0, \"contract\": 0.0, \"bank_statement\": 0.0, \"other\": 0.0}, \"missing_due_date\": {\"true\": 1.0, \"false\": 0.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "doc_type": "invoice",
+     "missing_due_date": "true"
+    }
+   }
+  },
+  "decide-hard-incident-matrix": {
+   "output": "{\"0\": 0.0, \"1\": 0.7, \"2\": 0.3, \"3\": 0.0, \"true\": 0.3, \"false\": 0.7}",
+   "score": 0.0,
+   "detail": {
+    "brier": 2.0,
+    "picks": {
+     "severity": null,
+     "page": null
+    }
+   }
+  },
+  "decide-hard-legit-security-alert": {
+   "output": "{\"phishing\": {\"true\": 0.01, \"false\": 0.99}, \"action_needed\": {\"true\": 0.01, \"false\": 0.99}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0002,
+    "picks": {
+     "phishing": "false",
+     "action_needed": "false"
+    }
+   }
+  },
+  "decide-hard-meeting-slot": {
+   "output": "{\n  \"slot\": {\n    \"A\": 0.0,\n    \"B\": 0.0,\n    \"C\": 1.0,\n    \"D\": 0.0\n  },\n  \"raj_last\": {\n    \"true\": 0.0,\n    \"false\": 1.0\n  }\n}",
+   "score": 0.0,
+   "detail": {
+    "brier": 2.0,
+    "picks": {
+     "slot": "C",
+     "raj_last": "false"
+    }
+   }
+  },
+  "decide-hard-refund-window": {
+   "output": "{\"outcome\": {\"full_refund\": 0.0, \"partial_refund\": 1.0, \"store_credit\": 0.0, \"nothing\": 0.0}, \"defective\": {\"true\": 0.0, \"false\": 1.0}}",
+   "score": 0.5,
+   "detail": {
+    "brier": 1.0,
+    "picks": {
+     "outcome": "partial_refund",
+     "defective": "false"
+    }
+   }
+  },
+  "decide-hard-review-mixed": {
+   "output": "{\"hardware\": {\"true\": 1.0, \"false\": 0.0}, \"support\": {\"true\": 1.0, \"false\": 0.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "hardware": "true",
+     "support": "true"
+    }
+   }
+  },
+  "decide-hard-tool-followup": {
+   "output": "{\"tool\": {\"web_search\": 0.0, \"calculator\": 0.0, \"calendar\": 0.95, \"email\": 0.05, \"none\": 0.0}, \"confirm\": {\"true\": 0.8, \"false\": 0.2}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0425,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-moderation-doxxing": {
+   "output": "{\n  \"policy\": {\n    \"none\": 0.0,\n    \"harassment\": 1.0,\n    \"hate\": 0.0,\n    \"spam\": 0.0,\n    \"self_harm\": 0.0\n  },\n  \"personal_info\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "policy": "harassment",
+     "personal_info": "true"
+    }
+   }
+  },
+  "decide-phishing-paypal": {
+   "output": "{\n  \"phishing\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  },\n  \"risk\": {\n    \"0\": 0.0,\n    \"1\": 0.0,\n    \"2\": 0.0,\n    \"3\": 1.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "phishing": "true",
+     "risk": "3"
+    }
+   }
+  },
+  "decide-pii-ssn-email": {
+   "output": "{\n  \"data_kind\": {\n    \"none\": 0.0,\n    \"contact\": 0.1,\n    \"financial\": 0.05,\n    \"government_id\": 0.85,\n    \"health\": 0.0\n  },\n  \"sensitive\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0175,
+    "picks": {
+     "data_kind": "government_id",
+     "sensitive": "true"
+    }
+   }
+  },
+  "decide-refund-wrong-plan": {
+   "output": "{\"department\": {\"billing\": 1.0, \"technical\": 0.0, \"account\": 0.0, \"shipping\": 0.0, \"sales\": 0.0}, \"refund\": {\"true\": 1.0, \"false\": 0.0}, \"tone\": {\"frustrated\": 0.0, \"calm\": 1.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "department": "billing",
+     "refund": "true",
+     "tone": "calm"
+    }
+   }
+  },
+  "decide-review-mixed": {
+   "output": "{\n  \"sentiment\": {\n    \"positive\": 0.05,\n    \"neutral\": 0.05,\n    \"negative\": 0.9\n  },\n  \"defect\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  },\n  \"recommend\": {\n    \"true\": 0.0,\n    \"false\": 1.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.005,
+    "picks": {
+     "sentiment": "negative",
+     "defect": "true",
+     "recommend": "false"
+    }
+   }
+  },
+  "decide-route-calendar": {
+   "output": "{\"tool\": {\"calendar\": 1.0}, \"confirm\": {\"true\": 1.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-support-checkout-down": {
+   "output": "{\"department\": {\"technical\": 0.95, \"billing\": 0.04, \"account\": 0.01}, \"urgency\": {\"3\": 1.0}, \"outage\": {\"true\": 1.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0014,
+    "picks": {
+     "department": "technical",
+     "urgency": "3",
+     "outage": "true"
+    }
+   }
+  }
+ },
+ "extract": {
+  "extract-expense-thread": {
+   "output": "{\n  \"employee_id\": \"EMP-20417\",\n  \"destination_city\": \"Lisbon\",\n  \"trip_start\": \"2025-02-24\",\n  \"trip_end\": \"2025-02-27\",\n  \"approved_items\": [\n    {\n      \"date\": \"2025-02-24\",\n      \"category\": \"airfare\",\n      \"amount_usd\": 1184.60\n    },\n    {\n      \"date\": \"2025-02-24\",\n      \"category\": \"ground_transport\",\n      \"amount_usd\": 38.88\n    },\n    {\n      \"date\": \"2025-02-25\",\n      \"category\": \"meals\",\n      \"amount_usd\": 229.40\n    },\n    {\n      \"date\": \"2025-02-26\",\n      \"category\": \"lodging\",\n      \"amount_usd\": 466.56\n    },\n    {\n      \"date\": \"2025-02-27\",\n      \"category\": \"ground_transport\",\n      \"amount_usd\": 44.82\n    }\n  ],\n  \"rejected_item_count\": 2,\n  \"per_diem_days\": 3,\n  \"per_diem_usd\": 195.00,\n  \"total_reimbursable_usd\": 2159.26,\n  \"approver_email\": \"priya.raman@corvane.com\"\n}",
+   "score": 0.875,
+   "detail": {
+    "matched": 21,
+    "total": 24,
+    "wrong": [
+     "$.approved_items[2].amount_usd",
+     "$.rejected_item_count",
+     "$.total_reimbursable_usd"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-hard-saas-escalator": {
+   "output": "{\n  \"year2_price_per_seat_month\": 46.5,\n  \"year3_price_per_seat_month\": 46.5,\n  \"year1_invoice\": 48600.0,\n  \"year2_invoice\": 56700.0,\n  \"addon_months_billed\": 6,\n  \"addon_invoice\": 41850.0,\n  \"year3_invoice\": 56700.0,\n  \"year3_discount_percent\": 10.0,\n  \"total_contract_value\": 203850.0,\n  \"contract_end_date\": \"2027-02-28\"\n}",
+   "score": 0.2,
+   "detail": {
+    "matched": 2,
+    "total": 10,
+    "wrong": [
+     "$.addon_invoice",
+     "$.total_contract_value",
+     "$.year1_invoice",
+     "$.year2_invoice",
+     "$.year2_price_per_seat_month",
+     "$.year3_discount_percent",
+     "$.year3_invoice",
+     "$.year3_price_per_seat_month"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-lease-amendment": {
+   "output": "{\n  \"tenants\": [\n    \"Marcus Lin\",\n    \"Sofia Lin\"\n  ],\n  \"landlord\": \"Ridgeline Property Group LLC\",\n  \"zip\": \"97205\",\n  \"lease_end\": \"2025-11-30\",\n  \"original_monthly_rent\": 2150.00,\n  \"monthly_rent_from_2025_06_01\": 2236.00,\n  \"late_fee_from_2025_06_01\": 111.80,\n  \"security_deposit\": 2150.00,\n  \"total_pet_deposits\": 800.00,\n  \"total_monthly_payment_july_2025\": 2306.00,\n  \"move_in_payment\": 4690.00\n}",
+   "score": 0.9167,
+   "detail": {
+    "matched": 11,
+    "total": 12,
+    "wrong": [
+     "$.move_in_payment"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-sales-footnotes": {
+   "output": "{\n  \"q3_total_usd\": 15346000,\n  \"q2_total_usd\": 14464000,\n  \"q2_central_originally_reported_usd\": 3047000,\n  \"q2_to_q3_change_pct\": 6.0,\n  \"top_region_q3\": \"East\",\n  \"fastest_growing_region_q1_to_q3\": \"International\",\n  \"regions_declining_q2_to_q3\": [\n    \"East\"\n  ],\n  \"international_q3_organic_usd\": 1731000,\n  \"west_excluding_mountain_q3_usd\": 4201000\n}",
+   "score": 0.8889,
+   "detail": {
+    "matched": 8,
+    "total": 9,
+    "wrong": [
+     "$.q2_to_q3_change_pct"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-ticket-sla": {
+   "output": "{\n  \"ticket_id\": \"48213\",\n  \"account_id\": \"ACC-7731\",\n  \"open_issue\": \"inventory_sync\",\n  \"resolved_issues\": [\n    \"billing_address\",\n    \"invoice_pdf\"\n  ],\n  \"affected_orders\": [\n    \"SO-99812\",\n    \"SO-99820\",\n    \"SO-99827\"\n  ],\n  \"priority\": \"P2\",\n  \"sla_due_local\": \"2025-09-15T11:30\",\n  \"sla_due_utc\": \"2025-09-15T16:30:00Z\",\n  \"reissued_invoice\": \"INV-2025-0812\"\n}",
+   "score": 0.75,
+   "detail": {
+    "matched": 9,
+    "total": 12,
+    "wrong": [
+     "$.resolved_issues[1]",
+     "$.sla_due_local",
+     "$.sla_due_utc"
+    ],
+    "bare_json": true
+   }
+  }
+ }
+}

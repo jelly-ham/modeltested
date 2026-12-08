@@ -448,6 +448,23 @@
       "added": "2026-10-10"
     },
     {
+      "slug": "gemma-4-26b-a4b-it-tee",
+      "name": "Gemma 4 26B A4B  (TEE)",
+      "status": "auto",
+      "openrouter_id": "google/gemma-4-26b-a4b-it:tee",
+      "hf_id": "google/gemma-4-26B-A4B-it",
+      "org": "google",
+      "params_b": 25.81,
+      "active_params_b": 4.0,
+      "arch": {
+        "layers": 30,
+        "kv_heads": 8,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-08"
+    },
+    {
       "slug": "gemma-4-31b-it",
       "name": "Gemma 4 31B",
       "status": "active",
@@ -463,6 +480,23 @@
       },
       "ollama": null,
       "added": "2026-10-10"
+    },
+    {
+      "slug": "gemma-4-31b-it-tee",
+      "name": "Gemma 4 31B (TEE)",
+      "status": "auto",
+      "openrouter_id": "google/gemma-4-31b-it:tee",
+      "hf_id": "google/gemma-4-31B-it",
+      "org": "google",
+      "params_b": 31.27,
+      "active_params_b": null,
+      "arch": {
+        "layers": 60,
+        "kv_heads": 16,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-08"
     },
     {
       "slug": "glm-4-5-air",
@@ -732,6 +766,23 @@
       },
       "ollama": null,
       "added": "2026-11-21"
+    },
+    {
+      "slug": "inkling-2-mini-tee",
+      "name": "Inkling 2 Mini (TEE)",
+      "status": "auto",
+      "openrouter_id": "thinkingmachines/inkling-2-mini:tee",
+      "hf_id": "thinkingmachines/Inkling-2-Mini",
+      "org": "thinkingmachines",
+      "params_b": 26.39,
+      "active_params_b": null,
+      "arch": {
+        "layers": 24,
+        "kv_heads": 8,
+        "head_dim": 128
+      },
+      "ollama": null,
+      "added": "2026-12-08"
     },
     {
       "slug": "jev-1-13",
@@ -1904,6 +1955,23 @@
       "added": "2026-10-10"
     },
     {
+      "slug": "qwen3-5-27b-tee",
+      "name": "Qwen3.5-27B (TEE)",
+      "status": "auto",
+      "openrouter_id": "qwen/qwen3.5-27b:tee",
+      "hf_id": "Qwen/Qwen3.5-27B",
+      "org": "qwen",
+      "params_b": 27.78,
+      "active_params_b": null,
+      "arch": {
+        "layers": 64,
+        "kv_heads": 4,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-08"
+    },
+    {
       "slug": "qwen3-5-35b-a3b",
       "name": "Qwen3.5-35B-A3B",
       "status": "active",
@@ -1982,6 +2050,23 @@
       "added": "2026-10-10"
     },
     {
+      "slug": "qwen3-6-27b-tee",
+      "name": "Qwen3.6 27B (TEE)",
+      "status": "auto",
+      "openrouter_id": "qwen/qwen3.6-27b:tee",
+      "hf_id": "Qwen/Qwen3.6-27B",
+      "org": "qwen",
+      "params_b": 27.78,
+      "active_params_b": null,
+      "arch": {
+        "layers": 64,
+        "kv_heads": 4,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-08"
+    },
+    {
       "slug": "qwen3-6-35b-a3b",
       "name": "Qwen3.6 35B A3B",
       "status": "active",
@@ -2014,6 +2099,23 @@
       },
       "ollama": null,
       "added": "2026-10-10"
+    },
+    {
+      "slug": "qwen3-8-27b-tee",
+      "name": "Qwen3.8 27B (TEE)",
+      "status": "auto",
+      "openrouter_id": "qwen/qwen3.8-27b:tee",
+      "hf_id": "Qwen/Qwen3.8-27B",
+      "org": "qwen",
+      "params_b": 27.78,
+      "active_params_b": null,
+      "arch": {
+        "layers": 64,
+        "kv_heads": 4,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-08"
     },
     {
       "slug": "qwen3-coder-30b-a3b-instruct",
@@ -2156,6 +2258,23 @@
       },
       "ollama": null,
       "added": "2026-12-04"
+    },
+    {
+      "slug": "qwen4-35b-a3b-tee",
+      "name": "Qwen4 35B A3B (TEE)",
+      "status": "auto",
+      "openrouter_id": "qwen/qwen4-35b-a3b:tee",
+      "hf_id": "Qwen/Qwen4-35B-A3B",
+      "org": "qwen",
+      "params_b": 56.82,
+      "active_params_b": 3.0,
+      "arch": {
+        "layers": 40,
+        "kv_heads": 2,
+        "head_dim": 256
+      },
+      "ollama": null,
+      "added": "2026-12-08"
     },
     {
       "slug": "reflex",
@@ -2324,11 +2443,14 @@
     "aion-labs/aion-rp-llama-3.1-8b": "no open weights linked",
     "alibaba/happyhorse-1.0": "output is video, not text",
     "alibaba/happyhorse-1.1": "output is video, not text",
+    "alibaba/happywan": "output is video, not text",
+    "alibaba/happywan-prime": "output is video, not text",
     "alibaba/wan-2.6": "output is video, not text",
     "alibaba/wan-2.7": "output is video, not text",
     "alibaba/wan-3.0": "output is video, not text",
     "alibaba/wan-3.0-prime": "output is video, not text",
     "amazon/ergo-1.0": "org 'amazon' not on allowlist",
+    "amazon/ergo-1.0:tee": "org 'amazon' not on allowlist",
     "amazon/nova-2-lite-v1": "no open weights linked",
     "amazon/nova-lite-v1": "no open weights linked",
     "amazon/nova-micro-v1": "no open weights linked",
@@ -2361,6 +2483,7 @@
     "anthropic/claude-sonnet-5.5": "no open weights linked",
     "arcee-ai/trinity-large-thinking": "398.64B params > 40B",
     "assemblyai/assemblyai-tts-1": "output is speech, not text",
+    "assemblyai/assemblyai-tts-1-1": "output is speech, not text",
     "assemblyai/universal-3-5-pro": "output is transcription, not text",
     "assemblyai/universal-3-6-pro": "output is transcription, not text",
     "baai/bge-base-en-v1.5": "output is embeddings, not text",
@@ -2415,6 +2538,8 @@
     "cohere/rerank-5-fast": "output is rerank, not text",
     "cohere/rerank-5-pro": "output is rerank, not text",
     "cohere/rerank-v3.5": "output is rerank, not text",
+    "cohere/transcribe-2": "output is transcription, not text",
+    "cohere/transcribe-2-nano": "output is transcription, not text",
     "deepgram/aura-2": "output is speech, not text",
     "deepgram/flux-tts": "output is speech, not text",
     "deepgram/nova-3": "output is transcription, not text",
@@ -2488,6 +2613,7 @@
     "google/gemini-embedding-2": "output is embeddings, not text",
     "google/gemini-embedding-2-preview": "output is embeddings, not text",
     "google/gemini-nano-banana-2.1": "no open weights linked",
+    "google/gemini-nano-banana-3": "no open weights linked",
     "google/gemini-omni-1.1-flash": "no open weights linked",
     "google/gemini-omni-1.2-flash": "no open weights linked",
     "google/lyria-3-clip-preview": "no open weights linked",
@@ -2731,7 +2857,10 @@
     "perplexity/sonar-reasoning-pro": "no open weights linked",
     "qwen/qwen-audio-3.0-tts-flash": "output is speech, not text",
     "qwen/qwen-audio-3.0-tts-plus": "output is speech, not text",
+    "qwen/qwen-audio-3.1-asr-flash": "output is transcription, not text",
+    "qwen/qwen-audio-3.1-asr-flash-filetrans": "output is transcription, not text",
     "qwen/qwen-audio-3.1-tts-flash": "output is speech, not text",
+    "qwen/qwen-audio-3.1-tts-next": "output is speech, not text",
     "qwen/qwen-audio-3.1-tts-plus": "output is speech, not text",
     "qwen/qwen-image-2.1-pro": "output is image, not text",
     "qwen/qwen-image-2.1-turbo": "output is image, not text",
@@ -2885,6 +3014,7 @@
     "z-ai/glm-5": "753.86B params > 40B",
     "z-ai/glm-5-turbo": "no open weights linked",
     "z-ai/glm-5.1": "753.86B params > 40B",
+    "z-ai/glm-5.1:tee": "753.86B params > 130B",
     "z-ai/glm-5.2": "753.33B params > 40B",
     "z-ai/glm-5.3": "753.33B params > 40B",
     "z-ai/glm-5.3-flash": "321.32B params > 40B",
