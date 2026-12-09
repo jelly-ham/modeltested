@@ -736,5 +736,23 @@
   "overall": 66.5,
   "rank": 34,
   "of": 78
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "inkling-2-mini-tee",
+  "name": "Inkling 2 Mini (TEE)",
+  "event": "added",
+  "overall": 94.8,
+  "rank": 5,
+  "of": 80
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "qwen3-8-27b-tee",
+  "name": "Qwen3.8 27B (TEE)",
+  "event": "added",
+  "overall": 84.0,
+  "rank": 20,
+  "of": 80
  }
 ]

@@ -1157,6 +1157,60 @@
    "decisions": 0.33
   }
  },
+ "inkling-2-mini-tee": {
+  "slug": "inkling-2-mini-tee",
+  "name": "Inkling 2 Mini (TEE)",
+  "org": "thinkingmachines",
+  "openrouter_id": "thinkingmachines/inkling-2-mini:tee",
+  "hf_id": "thinkingmachines/Inkling-2-Mini",
+  "params_b": 26.39,
+  "active_params_b": null,
+  "ollama": null,
+  "license": null,
+  "added": "2026-12-08",
+  "kind": null,
+  "status": "auto",
+  "base": null,
+  "quant": null,
+  "overall": 94.8,
+  "hard": 88.9,
+  "suites": {
+   "coding": {
+    "score": 90.0,
+    "public": 85.7,
+    "private": 91.3,
+    "done": 30,
+    "total": 30
+   },
+   "decisions": {
+    "score": 99.1,
+    "public": 100.0,
+    "private": 98.8,
+    "done": 56,
+    "total": 56,
+    "calibration": 98.1,
+    "hard": 100.0
+   },
+   "extract": {
+    "score": 99.7,
+    "public": 98.3,
+    "private": 100.0,
+    "done": 24,
+    "total": 24
+   }
+  },
+  "providers": [
+   "Chutes"
+  ],
+  "truncated": {
+   "n": 1,
+   "of": 54
+  },
+  "cost": {
+   "tasks": 0.62,
+   "decisions": 0.08
+  }
+ },
  "laguna-s-2-1": {
   "slug": "laguna-s-2-1",
   "name": "Laguna S 2.1",
@@ -3829,6 +3883,60 @@
   "cost": {
    "tasks": null,
    "decisions": 1.54
+  }
+ },
+ "qwen3-8-27b-tee": {
+  "slug": "qwen3-8-27b-tee",
+  "name": "Qwen3.8 27B (TEE)",
+  "org": "qwen",
+  "openrouter_id": "qwen/qwen3.8-27b:tee",
+  "hf_id": "Qwen/Qwen3.8-27B",
+  "params_b": 27.78,
+  "active_params_b": null,
+  "ollama": null,
+  "license": null,
+  "added": "2026-12-08",
+  "kind": null,
+  "status": "auto",
+  "base": null,
+  "quant": null,
+  "overall": 84.0,
+  "hard": 65.8,
+  "suites": {
+   "coding": {
+    "score": 70.0,
+    "public": 71.4,
+    "private": 69.6,
+    "done": 30,
+    "total": 30
+   },
+   "decisions": {
+    "score": 99.1,
+    "public": 100.0,
+    "private": 98.8,
+    "done": 56,
+    "total": 56,
+    "calibration": 98.9,
+    "hard": 100.0
+   },
+   "extract": {
+    "score": 98.0,
+    "public": 98.3,
+    "private": 98.0,
+    "done": 24,
+    "total": 24
+   }
+  },
+  "providers": [
+   "Chutes"
+  ],
+  "truncated": {
+   "n": 7,
+   "of": 54
+  },
+  "cost": {
+   "tasks": 15.24,
+   "decisions": 0.86
   }
  },
  "qwen3-coder-30b-a3b-instruct": {

@@ -2492,6 +2492,7 @@
     "baidu/ernie-5.5-flash-preview": "299.56B params > 130B",
     "baidu/ernie-light-dt-1.0-intl": "no open weights linked",
     "black-forest-labs/flux-3-1-image": "output is image, not text",
+    "black-forest-labs/flux-3-1-video": "output is video, not text",
     "black-forest-labs/flux-3-image": "output is image, not text",
     "black-forest-labs/flux-3-image-klein": "output is image, not text",
     "black-forest-labs/flux-3-video": "output is video, not text",
@@ -3092,6 +3093,12 @@
       "downloads_30d": 448547,
       "license": "apache-2.0",
       "seen": "2026-11-21"
+    },
+    "llm-jp/llm-jp-4-33b-thinking": {
+      "params_b": 33.22,
+      "downloads_30d": 303542,
+      "license": "apache-2.0",
+      "seen": "2026-12-09"
     }
   },
   "hf_ignored": {
@@ -3183,6 +3190,7 @@
     "nokeepai/Inkling-2-Mini-Unbound": "finetune of thinkingmachines/Inkling-2-Mini",
     "zai-org/GLM-5.3-BF16": "753.33B params > 130B",
     "OpenUncensored/Qwen4-35B-A3B-Uncensored": "community variant (uncensored/abliterated/...)",
-    "unsloth/Qwen4-35B-A3B-GGUF": "re-upload by a quantizer, not an original release"
+    "unsloth/Qwen4-35B-A3B-GGUF": "re-upload by a quantizer, not an original release",
+    "webAI-Official/TwIL-LM3": "adapter of HuggingFaceTB/SmolLM3-3B"
   }
 }

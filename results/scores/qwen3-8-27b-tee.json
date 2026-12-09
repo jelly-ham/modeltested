@@ -2,6 +2,86 @@
  "model": "qwen3-8-27b-tee",
  "runner_version": 1,
  "items": {
+  "coding/code-business-day": {
+   "h": "6edd0827fd3a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 16483,
+   "ptok": 201,
+   "cost": 0.0237424,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-cron-matches": {
+   "h": "3d42429ae11d",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "tok": 21545,
+   "ptok": 287,
+   "cost": 0.0310346,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-dedupe-emails": {
+   "h": "286981be824d",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 920,
+   "ptok": 247,
+   "cost": 0.0013332,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-diff-dicts": {
+   "h": "23e48c290b3c",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 6230,
+   "ptok": 235,
+   "cost": 0.0089792,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-evaluate-expr": {
+   "h": "9645efdf07a9",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 241,
+   "cost": 0.0471941,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-bool-expr": {
+   "h": "a84a25915d0e",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 342,
+   "cost": 0.0471975,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-csv-parser": {
+   "h": "78842db66786",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 286,
+   "cost": 0.0471956,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "coding/code-hard-ini-parser": {
    "h": "6a135218f939",
    "v": "publ",
@@ -13,6 +93,73 @@
    "cost": 0.0409755,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "coding/code-hard-json-path": {
+   "h": "4b7ca7bd11df",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "tok": 13745,
+   "ptok": 291,
+   "cost": 0.0198027,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-ledger": {
+   "h": "a48727466d95",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 12679,
+   "ptok": 348,
+   "cost": 0.0182696,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-meeting-slots": {
+   "h": "0def4e647232",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 17322,
+   "ptok": 307,
+   "cost": 0.0249541,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-next-cron": {
+   "h": "dd8445a3ed3c",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 315,
+   "cost": 0.0471966,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-normalize-path": {
+   "h": "78e2f4f44780",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 8100,
+   "ptok": 236,
+   "cost": 0.011672,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-hard-rate-limiter-log": {
+   "h": "bf48840ef5f8",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 1478,
+   "ptok": 226,
+   "cost": 0.002136,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "coding/code-hard-ttl-lru": {
    "h": "5dc6bf962b41",
@@ -26,6 +173,51 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "coding/code-inventory": {
+   "h": "50c4fef1ef24",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 17396,
+   "ptok": 307,
+   "cost": 0.0250607,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-mask-secrets": {
+   "h": "0b802cf0137a",
+   "v": "priv",
+   "score": 0.0,
+   "provider": "Chutes",
+   "truncated": true,
+   "tok": 32768,
+   "ptok": 291,
+   "cost": 0.0471958,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-money-split": {
+   "h": "aa121a0efaa6",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 3140,
+   "ptok": 208,
+   "cost": 0.0045287,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-paginate": {
+   "h": "6d0e58ddd5b7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 10432,
+   "ptok": 258,
+   "cost": 0.0150309,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "coding/code-parse-duration": {
    "h": "7d2f96c9a827",
    "v": "publ",
@@ -37,6 +229,28 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "coding/code-parse-query": {
+   "h": "c758323f80cf",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 10383,
+   "ptok": 231,
+   "cost": 0.0149594,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-search-index": {
+   "h": "3fc4c534a420",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 4292,
+   "ptok": 243,
+   "cost": 0.0061887,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "coding/code-slugify": {
    "h": "ff09da2f4a43",
    "v": "publ",
@@ -47,6 +261,28 @@
    "cost": 0.0100799,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "coding/code-sort-versions": {
+   "h": "e34aa61843e7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 31567,
+   "ptok": 246,
+   "cost": 0.0454648,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-summarize-logs": {
+   "h": "712019075476",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 26346,
+   "ptok": 303,
+   "cost": 0.0379485,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "coding/code-summarize-ranges": {
    "h": "5fc14f626f2b",
@@ -81,6 +317,100 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "coding/code-topo-sort": {
+   "h": "3abb90497cc4",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 1343,
+   "ptok": 208,
+   "cost": 0.001941,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "coding/code-wrap-text": {
+   "h": "b079bee015b9",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 20855,
+   "ptok": 258,
+   "cost": 0.03004,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-churn-threat": {
+   "h": "d6335aa9dc79",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0529,
+   "tok": 404,
+   "ptok": 220,
+   "cost": 0.0005881,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-code-review-auth": {
+   "h": "23453bb85f69",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0092,
+   "tok": 397,
+   "ptok": 224,
+   "cost": 0.0005782,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-compliance-returns": {
+   "h": "0a4dcd13b9e5",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0002,
+   "tok": 359,
+   "ptok": 299,
+   "cost": 0.000526,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-criticism-not-hate": {
+   "h": "0a90865e89ae",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0005,
+   "tok": 473,
+   "ptok": 289,
+   "cost": 0.0006909,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-doc-bank-overdrawn": {
+   "h": "8603b122a7d1",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 367,
+   "ptok": 286,
+   "cost": 0.0005371,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-doc-contract-autorenew": {
+   "h": "611b0ee529a3",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 324,
+   "ptok": 264,
+   "cost": 0.0004744,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "decisions/decide-doc-invoice-missing-due": {
    "h": "caa2741573fc",
    "v": "publ",
@@ -92,6 +422,126 @@
    "cost": 0.0003403,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "decisions/decide-doc-resume": {
+   "h": "f02928ab84f6",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0007,
+   "tok": 287,
+   "ptok": 282,
+   "cost": 0.0004217,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-duplicate-ticket": {
+   "h": "c9625a8d1dfd",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.005,
+   "tok": 229,
+   "ptok": 212,
+   "cost": 0.0003358,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-gdpr-erasure": {
+   "h": "71059f428f66",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0002,
+   "tok": 432,
+   "ptok": 281,
+   "cost": 0.0006316,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-auto-renewal": {
+   "h": "3e087ffec063",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0023,
+   "tok": 3920,
+   "ptok": 404,
+   "cost": 0.0056585,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-bec-reply-to": {
+   "h": "2032b702a0a5",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0037,
+   "tok": 542,
+   "ptok": 355,
+   "cost": 0.0007914,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-contractor-access": {
+   "h": "b7e390613d00",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 844,
+   "ptok": 349,
+   "cost": 0.0012272,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-duplicate-encoding": {
+   "h": "cb77a5971040",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0068,
+   "tok": 446,
+   "ptok": 297,
+   "cost": 0.0006523,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-expense-cap": {
+   "h": "aebb0f5d72e8",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 1664,
+   "ptok": 383,
+   "cost": 0.0024092,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-fraud-rules": {
+   "h": "a0592e88c7ec",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 448,
+   "ptok": 352,
+   "cost": 0.0006571,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-hazmat-split": {
+   "h": "965c7970b711",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 601,
+   "ptok": 350,
+   "cost": 0.0008773,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "decisions/decide-hard-incident-matrix": {
    "h": "96a270e00ef1",
@@ -105,6 +555,18 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "decisions/decide-hard-insurance-oop": {
+   "h": "992734f451ab",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0011,
+   "tok": 846,
+   "ptok": 381,
+   "cost": 0.0012312,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "decisions/decide-hard-legit-security-alert": {
    "h": "cc22949cde32",
    "v": "publ",
@@ -116,6 +578,18 @@
    "cost": 0.0004224,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "decisions/decide-hard-loan-dti": {
+   "h": "56f7d4035132",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0008,
+   "tok": 813,
+   "ptok": 380,
+   "cost": 0.0011836,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "decisions/decide-hard-meeting-slot": {
    "h": "834e757cd044",
@@ -129,6 +603,18 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "decisions/decide-hard-misleading-subject": {
+   "h": "449ecb23cd0a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0304,
+   "tok": 418,
+   "ptok": 307,
+   "cost": 0.0006124,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "decisions/decide-hard-refund-window": {
    "h": "ebd11009bb29",
    "v": "publ",
@@ -140,6 +626,18 @@
    "cost": 0.0008806,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "decisions/decide-hard-report-not-hate": {
+   "h": "f27dcdb47e4e",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0022,
+   "tok": 343,
+   "ptok": 305,
+   "cost": 0.0005043,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "decisions/decide-hard-review-mixed": {
    "h": "1f342341050d",
@@ -153,6 +651,30 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "decisions/decide-hard-semver": {
+   "h": "4bce67599f05",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0004,
+   "tok": 710,
+   "ptok": 300,
+   "cost": 0.0010326,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-hard-sla-timezones": {
+   "h": "04ec9f2dab61",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 844,
+   "ptok": 424,
+   "cost": 0.0012298,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "decisions/decide-hard-tool-followup": {
    "h": "4824d643da57",
    "v": "publ",
@@ -164,6 +686,66 @@
    "cost": 0.003486,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "decisions/decide-incident-docs": {
+   "h": "4c63e3a29e86",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0396,
+   "tok": 548,
+   "ptok": 299,
+   "cost": 0.0007982,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-incident-payments": {
+   "h": "2536c0ad4a10",
+   "v": "priv",
+   "score": 0.5,
+   "provider": "Chutes",
+   "brier": 0.8214,
+   "tok": 681,
+   "ptok": 287,
+   "cost": 0.0009893,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-intent-upgrade": {
+   "h": "d9a0553519c7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0004,
+   "tok": 325,
+   "ptok": 223,
+   "cost": 0.0004745,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-language-shipping": {
+   "h": "a620e343f0e7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 375,
+   "ptok": 295,
+   "cost": 0.0005489,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-loan-dti": {
+   "h": "7b196804131f",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 283,
+   "ptok": 327,
+   "cost": 0.0004175,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "decisions/decide-moderation-doxxing": {
    "h": "5301594c3843",
@@ -177,6 +759,54 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "decisions/decide-negated-billing": {
+   "h": "07fe2078d376",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0005,
+   "tok": 363,
+   "ptok": 249,
+   "cost": 0.0005312,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-password-reset-no-rush": {
+   "h": "41b8d2f2f1b3",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.043,
+   "tok": 624,
+   "ptok": 303,
+   "cost": 0.0009077,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-phishing-legit-newsletter": {
+   "h": "5f9846221479",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0016,
+   "tok": 855,
+   "ptok": 246,
+   "cost": 0.0012384,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-phishing-mailbox-full": {
+   "h": "888daa8ba685",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0002,
+   "tok": 373,
+   "ptok": 260,
+   "cost": 0.0005448,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "decisions/decide-phishing-paypal": {
    "h": "3483ab984a02",
    "v": "publ",
@@ -188,6 +818,42 @@
    "cost": 0.0003776,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "decisions/decide-pii-card": {
+   "h": "a5f51b6888c1",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 343,
+   "ptok": 291,
+   "cost": 0.0005027,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-pii-contact-only": {
+   "h": "78e062b32aee",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 277,
+   "ptok": 287,
+   "cost": 0.0004075,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-pii-health": {
+   "h": "2202c616180c",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0,
+   "tok": 353,
+   "ptok": 283,
+   "cost": 0.0005168,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "decisions/decide-pii-ssn-email": {
    "h": "2285b10e744d",
@@ -225,6 +891,30 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "decisions/decide-review-sarcasm": {
+   "h": "c54f7879f164",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0005,
+   "tok": 194,
+   "ptok": 225,
+   "cost": 0.0002859,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-route-calculator": {
+   "h": "fecbfc72964a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.001,
+   "tok": 337,
+   "ptok": 273,
+   "cost": 0.0004946,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "decisions/decide-route-calendar": {
    "h": "cb843c555d6c",
    "v": "publ",
@@ -236,6 +926,78 @@
    "cost": 0.0006257,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "decisions/decide-route-email": {
+   "h": "0cc2c5dfb624",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0025,
+   "tok": 682,
+   "ptok": 275,
+   "cost": 0.0009914,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-route-none": {
+   "h": "83d5627c2104",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.002,
+   "tok": 182,
+   "ptok": 225,
+   "cost": 0.0002686,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-route-search": {
+   "h": "c4689a70b581",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0002,
+   "tok": 276,
+   "ptok": 272,
+   "cost": 0.0004056,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-screening-work-auth": {
+   "h": "b2a2a46cb642",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0004,
+   "tok": 393,
+   "ptok": 258,
+   "cost": 0.0005736,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-self-harm-signal": {
+   "h": "6dedfd528895",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0625,
+   "tok": 612,
+   "ptok": 294,
+   "cost": 0.0008913,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "decisions/decide-spam-followers": {
+   "h": "91bbd39166b5",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "brier": 0.0005,
+   "tok": 359,
+   "ptok": 291,
+   "cost": 0.0005269,
+   "mt": 32768,
+   "at": "2026-12-09"
   },
   "decisions/decide-support-checkout-down": {
    "h": "5d379850ce99",
@@ -249,6 +1011,17 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "extract/extract-event-registrations": {
+   "h": "3199f1c4131a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2092,
+   "ptok": 448,
+   "cost": 0.0030266,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "extract/extract-expense-thread": {
    "h": "b5a830bf8bd2",
    "v": "publ",
@@ -260,6 +1033,61 @@
    "mt": 32768,
    "at": "2026-12-08"
   },
+  "extract/extract-hard-family-deductible": {
+   "h": "81246a09d54a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 6080,
+   "ptok": 494,
+   "cost": 0.008772,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-hard-mortgage-extra": {
+   "h": "e93b750776b8",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 8762,
+   "ptok": 366,
+   "cost": 0.0126297,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-hard-payroll-holiday": {
+   "h": "16a2289e0d2e",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 4472,
+   "ptok": 564,
+   "cost": 0.0064589,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-hard-project-schedule": {
+   "h": "e41939ede116",
+   "v": "priv",
+   "score": 0.8462,
+   "provider": "Chutes",
+   "tok": 3067,
+   "ptok": 424,
+   "cost": 0.0044309,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-hard-quarterly-results": {
+   "h": "8d4ee12aa753",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2736,
+   "ptok": 605,
+   "cost": 0.0039604,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
   "extract/extract-hard-saas-escalator": {
    "h": "95f3efe03d45",
    "v": "publ",
@@ -270,6 +1098,182 @@
    "cost": 0.0083872,
    "mt": 32768,
    "at": "2026-12-08"
+  },
+  "extract/extract-hard-three-way-match": {
+   "h": "1388e321b606",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2409,
+   "ptok": 528,
+   "cost": 0.0034869,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-hard-travel-per-diem": {
+   "h": "155ca1fed4af",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2006,
+   "ptok": 544,
+   "cost": 0.0029071,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-insurance-eob": {
+   "h": "e116049aa384",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2463,
+   "ptok": 542,
+   "cost": 0.0035651,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-inventory-reorder": {
+   "h": "67392cb27d86",
+   "v": "priv",
+   "score": 0.8571,
+   "provider": "Chutes",
+   "tok": 1897,
+   "ptok": 478,
+   "cost": 0.0027479,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-itinerary-timezones": {
+   "h": "805b94273c69",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2109,
+   "ptok": 558,
+   "cost": 0.0030559,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-lease-amendment": {
+   "h": "9d0a9ed11a7c",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2522,
+   "ptok": 594,
+   "cost": 0.0036519,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-meeting-actions": {
+   "h": "0d64413c903c",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 3113,
+   "ptok": 428,
+   "cost": 0.0044961,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-offer-comparison": {
+   "h": "3f8df5d67fa0",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2155,
+   "ptok": 544,
+   "cost": 0.0031217,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-paystub": {
+   "h": "8080cef4eb78",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 5075,
+   "ptok": 495,
+   "cost": 0.0073248,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-recipe-scaling": {
+   "h": "45ef96b3f74a",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 881,
+   "ptok": 470,
+   "cost": 0.0012846,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-sales-footnotes": {
+   "h": "daec43e801f3",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 1843,
+   "ptok": 508,
+   "cost": 0.0026712,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-shift-schedule": {
+   "h": "2d7d94844072",
+   "v": "priv",
+   "score": 0.9091,
+   "provider": "Chutes",
+   "tok": 3920,
+   "ptok": 542,
+   "cost": 0.0056632,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-subscription-renewal": {
+   "h": "dcb8138bce39",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 2993,
+   "ptok": 509,
+   "cost": 0.0043272,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-ticket-sla": {
+   "h": "cbe5fabaef6e",
+   "v": "publ",
+   "score": 0.9167,
+   "provider": "Chutes",
+   "tok": 1865,
+   "ptok": 643,
+   "cost": 0.0027075,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-transcript-gpa": {
+   "h": "dec2498fa382",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 1011,
+   "ptok": 512,
+   "cost": 0.0014721,
+   "mt": 32768,
+   "at": "2026-12-09"
+  },
+  "extract/extract-utility-bill": {
+   "h": "fd3b2eebc5e2",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 1016,
+   "ptok": 463,
+   "cost": 0.0014788,
+   "mt": 32768,
+   "at": "2026-12-09"
   }
  }
 }
