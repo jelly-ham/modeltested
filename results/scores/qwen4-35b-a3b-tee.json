@@ -145,6 +145,17 @@
    "mt": 32768,
    "at": "2026-12-09"
   },
+  "coding/code-hard-rate-limiter-log": {
+   "h": "bf48840ef5f8",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 934,
+   "ptok": 196,
+   "cost": 0.0002785,
+   "mt": 32768,
+   "at": "2026-12-10"
+  },
   "coding/code-hard-ttl-lru": {
    "h": "5dc6bf962b41",
    "v": "publ",

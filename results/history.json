@@ -754,5 +754,14 @@
   "overall": 84.0,
   "rank": 20,
   "of": 80
+ },
+ {
+  "date": "2026-12-10",
+  "slug": "qwen4-35b-a3b-tee",
+  "name": "Qwen4 35B A3B (TEE)",
+  "event": "added",
+  "overall": 96.0,
+  "rank": 3,
+  "of": 81
  }
 ]

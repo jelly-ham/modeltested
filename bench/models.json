@@ -3099,6 +3099,12 @@
       "downloads_30d": 303542,
       "license": "apache-2.0",
       "seen": "2026-12-09"
+    },
+    "google/medgemma-2-26B-A4B-it": {
+      "params_b": 25.81,
+      "downloads_30d": 315484,
+      "license": "other",
+      "seen": "2026-12-10"
     }
   },
   "hf_ignored": {
@@ -3191,6 +3197,7 @@
     "zai-org/GLM-5.3-BF16": "753.33B params > 130B",
     "OpenUncensored/Qwen4-35B-A3B-Uncensored": "community variant (uncensored/abliterated/...)",
     "unsloth/Qwen4-35B-A3B-GGUF": "re-upload by a quantizer, not an original release",
-    "webAI-Official/TwIL-LM3": "adapter of HuggingFaceTB/SmolLM3-3B"
+    "webAI-Official/TwIL-LM3": "adapter of HuggingFaceTB/SmolLM3-3B",
+    "nokeepai/Qwen4-35B-A3B-Unbound": "finetune of Qwen/Qwen4-35B-A3B"
   }
 }

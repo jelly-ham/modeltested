@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "suites": [
   {
    "id": "coding",
@@ -284,6 +284,85 @@
    "rank": 2
   },
   {
+   "slug": "qwen4-35b-a3b-tee",
+   "name": "Qwen4 35B A3B (TEE)",
+   "org": "qwen",
+   "openrouter_id": "qwen/qwen4-35b-a3b:tee",
+   "hf_id": "Qwen/Qwen4-35B-A3B",
+   "params_b": 56.82,
+   "active_params_b": 3.0,
+   "ollama": null,
+   "license": null,
+   "added": "2026-12-08",
+   "kind": null,
+   "status": "auto",
+   "base": null,
+   "quant": null,
+   "overall": 96.0,
+   "hard": 88.0,
+   "suites": {
+    "coding": {
+     "score": 93.3,
+     "public": 100.0,
+     "private": 91.3,
+     "done": 30,
+     "total": 30
+    },
+    "decisions": {
+     "score": 96.4,
+     "public": 96.4,
+     "private": 96.4,
+     "done": 56,
+     "total": 56,
+     "calibration": 96.1,
+     "hard": 97.4
+    },
+    "extract": {
+     "score": 98.8,
+     "public": 100.0,
+     "private": 98.4,
+     "done": 24,
+     "total": 24
+    }
+   },
+   "providers": [
+    "Chutes"
+   ],
+   "memory": {
+    "context": 8192,
+    "kv_cache_gb": 0.67,
+    "need_gb": {
+     "Q4_K_M": 35.7,
+     "Q5_K_M": 41.7,
+     "Q6_K": 48.1,
+     "Q8_0": 61.6
+    },
+    "best_quant_by_tier": {
+     "gpu-8": null,
+     "gpu-12": null,
+     "gpu-16": null,
+     "gpu-24": null,
+     "gpu-32": null,
+     "mac-16": null,
+     "mac-24": null,
+     "mac-32": null,
+     "mac-48": "Q4_K_M",
+     "mac-64": "Q5_K_M",
+     "mac-96": "Q8_0",
+     "mac-128": "Q8_0"
+    }
+   },
+   "truncated": {
+    "n": 0,
+    "of": 54
+   },
+   "cost": {
+    "tasks": 1.01,
+    "decisions": 0.06
+   },
+   "rank": 3
+  },
+  {
    "slug": "nemotron-3-5-super-vl",
    "name": "Nemotron 3.5 Super VL",
    "org": "nvidia",
@@ -360,7 +439,7 @@
     "tasks": 2.51,
     "decisions": 0.37
    },
-   "rank": 3
+   "rank": 4
   },
   {
    "slug": "inkling-2-mini",
@@ -440,7 +519,7 @@
     "tasks": 2.21,
     "decisions": 0.33
    },
-   "rank": 4
+   "rank": 5
   },
   {
    "slug": "inkling-2-mini-tee",
@@ -519,7 +598,7 @@
     "tasks": 0.62,
     "decisions": 0.08
    },
-   "rank": 5
+   "rank": 6
   },
   {
    "slug": "muse-glimmer-30b",
@@ -599,7 +678,7 @@
     "tasks": 4.76,
     "decisions": 1.27
    },
-   "rank": 6
+   "rank": 7
   },
   {
    "slug": "ling-3-0-flash",
@@ -678,7 +757,7 @@
     "tasks": 0.64,
     "decisions": 0.07
    },
-   "rank": 7
+   "rank": 8
   },
   {
    "slug": "qwen3-6-27b-tee",
@@ -757,7 +836,7 @@
     "tasks": 18.02,
     "decisions": 4.52
    },
-   "rank": 8
+   "rank": 9
   },
   {
    "slug": "glm-4-5v",
@@ -837,7 +916,7 @@
     "tasks": 5.35,
     "decisions": 1.38
    },
-   "rank": 9
+   "rank": 10
   },
   {
    "slug": "ling-3-0-flash-vl",
@@ -916,7 +995,7 @@
     "tasks": 0.22,
     "decisions": 0.02
    },
-   "rank": 10
+   "rank": 11
   },
   {
    "slug": "qwen3-5-122b-a10b",
@@ -997,7 +1076,7 @@
     "tasks": 20.81,
     "decisions": 5.62
    },
-   "rank": 11
+   "rank": 12
   },
   {
    "slug": "qwen3-5-27b-tee",
@@ -1076,7 +1155,7 @@
     "tasks": 8.26,
     "decisions": 6.07
    },
-   "rank": 12
+   "rank": 13
   },
   {
    "slug": "qwen4-35b-a3b",
@@ -1157,7 +1236,7 @@
     "tasks": 1.25,
     "decisions": 0.1
    },
-   "rank": 13
+   "rank": 14
   },
   {
    "slug": "gpt-oss-20b",
@@ -1236,7 +1315,7 @@
     "tasks": 0.27,
     "decisions": 0.05
    },
-   "rank": 14
+   "rank": 15
   },
   {
    "slug": "qwen3-5-27b",
@@ -1318,7 +1397,7 @@
     "tasks": null,
     "decisions": 5.92
    },
-   "rank": 15
+   "rank": 16
   },
   {
    "slug": "qwen3-8-27b",
@@ -1406,7 +1485,7 @@
     "tasks": null,
     "decisions": 1.54
    },
-   "rank": 16
+   "rank": 17
   },
   {
    "slug": "qwen3-5-35b-a3b",
@@ -1488,7 +1567,7 @@
     "tasks": null,
     "decisions": 3.92
    },
-   "rank": 17
+   "rank": 18
   },
   {
    "slug": "qwen3-6-35b-a3b",
@@ -1572,7 +1651,7 @@
     "tasks": null,
     "decisions": 2.0
    },
-   "rank": 18
+   "rank": 19
   },
   {
    "slug": "nemotron-3-super-120b-a12b",
@@ -1651,7 +1730,7 @@
     "tasks": 2.66,
     "decisions": 0.22
    },
-   "rank": 19
+   "rank": 20
   },
   {
    "slug": "qwen3-8-27b-tee",
@@ -1730,7 +1809,7 @@
     "tasks": 15.24,
     "decisions": 0.86
    },
-   "rank": 20
+   "rank": 21
   },
   {
    "slug": "lingsante-3-1-air-vl",
@@ -1809,7 +1888,7 @@
     "tasks": 1.72,
     "decisions": 0.1
    },
-   "rank": 21
+   "rank": 22
   },
   {
    "slug": "laguna-xs-2-1",
@@ -1888,7 +1967,7 @@
     "tasks": 1.05,
     "decisions": 0.08
    },
-   "rank": 22
+   "rank": 23
   },
   {
    "slug": "ternary-bonsai-2-27b",
@@ -1964,7 +2043,7 @@
     "tasks": 5.14,
     "decisions": 0.38
    },
-   "rank": 23
+   "rank": 24
   },
   {
    "slug": "nemotron-3-nano-30b-a3b",
@@ -2043,7 +2122,7 @@
     "tasks": 1.02,
     "decisions": 0.21
    },
-   "rank": 24
+   "rank": 25
   },
   {
    "slug": "gemma-4-31b-it",
@@ -2126,7 +2205,7 @@
     "tasks": 0.4,
     "decisions": 0.12
    },
-   "rank": 25
+   "rank": 26
   },
   {
    "slug": "granite-4-2-8b",
@@ -2206,7 +2285,7 @@
     "tasks": 3.85,
     "decisions": 0.6
    },
-   "rank": 26
+   "rank": 27
   },
   {
    "slug": "qwen3-30b-a3b",
@@ -2285,7 +2364,7 @@
     "tasks": 2.94,
     "decisions": 0.39
    },
-   "rank": 27
+   "rank": 28
   },
   {
    "slug": "qwen3-vl-30b-a3b-thinking",
@@ -2364,7 +2443,7 @@
     "tasks": null,
     "decisions": 0.94
    },
-   "rank": 28
+   "rank": 29
   },
   {
    "slug": "glm-4-5-air",
@@ -2445,7 +2524,7 @@
     "tasks": 7.62,
     "decisions": 0.86
    },
-   "rank": 29
+   "rank": 30
   },
   {
    "slug": "glm-4-6v",
@@ -2525,7 +2604,7 @@
     "tasks": 5.11,
     "decisions": 0.49
    },
-   "rank": 30
+   "rank": 31
   },
   {
    "slug": "gemma-4-31b-it-tee",
@@ -2604,7 +2683,7 @@
     "tasks": 0.16,
     "decisions": 0.05
    },
-   "rank": 31
+   "rank": 32
   },
   {
    "slug": "qwen3-14b",
@@ -2683,7 +2762,7 @@
     "tasks": 1.36,
     "decisions": 0.16
    },
-   "rank": 32
+   "rank": 33
   },
   {
    "slug": "glm-4-7-flash",
@@ -2763,7 +2842,7 @@
     "tasks": 2.93,
     "decisions": 0.53
    },
-   "rank": 33
+   "rank": 34
   },
   {
    "slug": "qwen3-5-9b",
@@ -2845,7 +2924,7 @@
     "tasks": null,
     "decisions": 0.58
    },
-   "rank": 34
+   "rank": 35
   },
   {
    "slug": "gemma-4-26b-a4b-it",
@@ -2932,7 +3011,7 @@
     "tasks": 0.15,
     "decisions": 0.05
    },
-   "rank": 35
+   "rank": 36
   },
   {
    "slug": "gemma-4-26b-a4b-it-tee",
@@ -3011,7 +3090,7 @@
     "tasks": 0.14,
     "decisions": 0.02
    },
-   "rank": 36
+   "rank": 37
   },
   {
    "slug": "qwen3-32b",
@@ -3092,7 +3171,7 @@
     "tasks": 7.16,
     "decisions": 0.5
    },
-   "rank": 37
+   "rank": 38
   },
   {
    "slug": "laguna-s-2-1",
@@ -3171,7 +3250,7 @@
     "tasks": 0.43,
     "decisions": 0.03
    },
-   "rank": 38
+   "rank": 39
   },
   {
    "slug": "ornith-1-5-9b-q4-mac",
@@ -3244,7 +3323,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 39
+   "rank": 40
   },
   {
    "slug": "lfm-2-5-24b-a2b",
@@ -3324,7 +3403,7 @@
     "tasks": 4.4,
     "decisions": 1.69
    },
-   "rank": 40
+   "rank": 41
   },
   {
    "slug": "ling-3-0-tiny",
@@ -3403,7 +3482,7 @@
     "tasks": 0.86,
     "decisions": 0.11
    },
-   "rank": 41
+   "rank": 42
   },
   {
    "slug": "nemotron-3-5-lightning",
@@ -3483,7 +3562,7 @@
     "tasks": 1.26,
     "decisions": 0.16
    },
-   "rank": 42
+   "rank": 43
   },
   {
    "slug": "nex-n2-5-mini",
@@ -3562,7 +3641,7 @@
     "tasks": 1.2,
     "decisions": 0.02
    },
-   "rank": 43
+   "rank": 44
   },
   {
    "slug": "qwen3-coder-next",
@@ -3641,7 +3720,7 @@
     "tasks": 0.42,
     "decisions": 0.09
    },
-   "rank": 44
+   "rank": 45
   },
   {
    "slug": "qwen3-next-80b-a3b-instruct",
@@ -3720,7 +3799,7 @@
     "tasks": 0.52,
     "decisions": 0.11
    },
-   "rank": 45
+   "rank": 46
   },
   {
    "slug": "devstral-2512",
@@ -3799,7 +3878,7 @@
     "tasks": 0.73,
     "decisions": 0.24
    },
-   "rank": 46
+   "rank": 47
   },
   {
    "slug": "hunyuan-a13b-instruct",
@@ -3878,7 +3957,7 @@
     "tasks": 3.69,
     "decisions": 0.29
    },
-   "rank": 47
+   "rank": 48
   },
   {
    "slug": "qwen3-coder-30b-a3b-instruct",
@@ -3957,7 +4036,7 @@
     "tasks": null,
     "decisions": 0.04
    },
-   "rank": 48
+   "rank": 49
   },
   {
    "slug": "mistral-small-2603",
@@ -4036,7 +4115,7 @@
     "tasks": 0.25,
     "decisions": 0.08
    },
-   "rank": 49
+   "rank": 50
   },
   {
    "slug": "ling-3-2-air",
@@ -4115,7 +4194,7 @@
     "tasks": 19.43,
     "decisions": 3.07
    },
-   "rank": 50
+   "rank": 51
   },
   {
    "slug": "qwen-2-5-72b-instruct",
@@ -4194,7 +4273,7 @@
     "tasks": 0.22,
     "decisions": 0.12
    },
-   "rank": 51
+   "rank": 52
   },
   {
    "slug": "qwen3-vl-30b-a3b-instruct",
@@ -4275,7 +4354,7 @@
     "tasks": null,
     "decisions": 0.11
    },
-   "rank": 52
+   "rank": 53
   },
   {
    "slug": "llama-3-3-70b-instruct",
@@ -4355,7 +4434,7 @@
     "tasks": 0.35,
     "decisions": 0.16
    },
-   "rank": 53
+   "rank": 54
   },
   {
    "slug": "command-a",
@@ -4434,7 +4513,7 @@
     "tasks": 4.22,
     "decisions": 1.41
    },
-   "rank": 54
+   "rank": 55
   },
   {
    "slug": "ministral-14b-2512",
@@ -4513,7 +4592,7 @@
     "tasks": 0.15,
     "decisions": 0.07
    },
-   "rank": 55
+   "rank": 56
   },
   {
    "slug": "mistral-small-3-2-24b-instruct",
@@ -4594,7 +4673,7 @@
     "tasks": 0.13,
     "decisions": 0.05
    },
-   "rank": 56
+   "rank": 57
   },
   {
    "slug": "mistral-small-24b-instruct-2501",
@@ -4673,7 +4752,7 @@
     "tasks": 0.05,
     "decisions": 0.03
    },
-   "rank": 57
+   "rank": 58
   },
   {
    "slug": "gemma-3-27b-it",
@@ -4756,7 +4835,7 @@
     "tasks": 0.17,
     "decisions": 0.06
    },
-   "rank": 58
+   "rank": 59
   },
   {
    "slug": "qwen3-30b-a3b-instruct-2507",
@@ -4836,7 +4915,7 @@
     "tasks": 0.15,
     "decisions": 0.05
    },
-   "rank": 59
+   "rank": 60
   },
   {
    "slug": "qwen3-vl-8b-instruct",
@@ -4915,7 +4994,7 @@
     "tasks": null,
     "decisions": 0.12
    },
-   "rank": 60
+   "rank": 61
   },
   {
    "slug": "llama-3-1-70b-instruct",
@@ -4994,7 +5073,7 @@
     "tasks": 0.25,
     "decisions": 0.13
    },
-   "rank": 61
+   "rank": 62
   },
   {
    "slug": "ministral-8b-2512",
@@ -5073,7 +5152,7 @@
     "tasks": 0.11,
     "decisions": 0.06
    },
-   "rank": 62
+   "rank": 63
   },
   {
    "slug": "gemma-3-12b-it",
@@ -5152,7 +5231,7 @@
     "tasks": 0.07,
     "decisions": 0.03
    },
-   "rank": 63
+   "rank": 64
   },
   {
    "slug": "llama-4-scout",
@@ -5231,7 +5310,7 @@
     "tasks": 0.26,
     "decisions": 0.09
    },
-   "rank": 64
+   "rank": 65
   },
   {
    "slug": "qwen3-next-80b-a3b-thinking",
@@ -5310,7 +5389,7 @@
     "tasks": 28.19,
     "decisions": 13.04
    },
-   "rank": 65
+   "rank": 66
   },
   {
    "slug": "lfm-3-1-7b",
@@ -5390,7 +5469,7 @@
     "tasks": 1.55,
     "decisions": 0.56
    },
-   "rank": 66
+   "rank": 67
   },
   {
    "slug": "phi-4",
@@ -5469,7 +5548,7 @@
     "tasks": 0.08,
     "decisions": 0.03
    },
-   "rank": 67
+   "rank": 68
   },
   {
    "slug": "qwen-2-5-7b-instruct",
@@ -5548,7 +5627,7 @@
     "tasks": 0.09,
     "decisions": 0.04
    },
-   "rank": 68
+   "rank": 69
   },
   {
    "slug": "gemma-2-27b-it",
@@ -5627,7 +5706,7 @@
     "tasks": 0.43,
     "decisions": 0.24
    },
-   "rank": 69
+   "rank": 70
   },
   {
    "slug": "llama-3-3-8b-q4-mac",
@@ -5700,7 +5779,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 70
+   "rank": 71
   },
   {
    "slug": "mistral-nemo",
@@ -5782,7 +5861,7 @@
     "tasks": 0.01,
     "decisions": 0.01
    },
-   "rank": 71
+   "rank": 72
   },
   {
    "slug": "granite-4-0-h-micro-mac",
@@ -5855,7 +5934,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 72
+   "rank": 73
   },
   {
    "slug": "ministral-3b-2512",
@@ -5934,7 +6013,7 @@
     "tasks": 0.07,
     "decisions": 0.04
    },
-   "rank": 73
+   "rank": 74
   },
   {
    "slug": "llama-3-1-8b-instruct",
@@ -6015,7 +6094,7 @@
     "tasks": 0.15,
     "decisions": 0.08
    },
-   "rank": 74
+   "rank": 75
   },
   {
    "slug": "gemma-3-4b-it",
@@ -6094,7 +6173,7 @@
     "tasks": null,
     "decisions": 0.02
    },
-   "rank": 75
+   "rank": 76
   },
   {
    "slug": "qwen2-5-vl-72b-instruct",
@@ -6173,7 +6252,7 @@
     "tasks": 0.37,
     "decisions": 0.25
    },
-   "rank": 76
+   "rank": 77
   },
   {
    "slug": "reka-edge",
@@ -6252,7 +6331,7 @@
     "tasks": 0.05,
     "decisions": 0.03
    },
-   "rank": 77
+   "rank": 78
   },
   {
    "slug": "llama-3-2-3b-instruct",
@@ -6331,7 +6410,7 @@
     "tasks": 0.14,
     "decisions": 0.04
    },
-   "rank": 78
+   "rank": 79
   },
   {
    "slug": "llama-3-2-1b-q4-mac",
@@ -6404,7 +6483,7 @@
     "of": 54
    },
    "cost": null,
-   "rank": 79
+   "rank": 80
   },
   {
    "slug": "reka-flash-3",
@@ -6483,12 +6562,10 @@
     "tasks": 3.49,
     "decisions": 2.54
    },
-   "rank": 80
+   "rank": 81
   }
  ],
- "pending": [
-  "qwen4-35b-a3b-tee"
- ],
+ "pending": [],
  "local_queue": [
   "Agents A1 4B",
   "K2 Horizon 7B",
@@ -9183,6 +9260,15 @@
  "n_hard_decisions": 19,
  "changelog": [
   {
+   "date": "2026-12-10",
+   "slug": "qwen4-35b-a3b-tee",
+   "name": "Qwen4 35B A3B (TEE)",
+   "event": "added",
+   "overall": 96.0,
+   "rank": 3,
+   "of": 81
+  },
+  {
    "date": "2026-12-09",
    "slug": "inkling-2-mini-tee",
    "name": "Inkling 2 Mini (TEE)",
@@ -9622,15 +9708,6 @@
    "overall": 38.5,
    "rank": 38,
    "of": 52
-  },
-  {
-   "date": "2026-10-11",
-   "slug": "laguna-s-2-1",
-   "name": "Laguna S 2.1",
-   "event": "added",
-   "overall": 64.2,
-   "rank": 25,
-   "of": 56
   }
  ]
 }
