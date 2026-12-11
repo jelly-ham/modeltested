@@ -86,6 +86,20 @@
       "license": "Apache 2.0"
     },
     {
+      "slug": "clef-2",
+      "name": "Clef 2",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "cloudflare/clef-2",
+      "hf_id": "cloudflare/clef-2",
+      "org": "cloudflare",
+      "params_b": 56.82,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-11"
+    },
+    {
       "slug": "clef-flash",
       "name": "Clef Flash",
       "status": "auto",
@@ -198,7 +212,7 @@
     {
       "slug": "d1-2-ultra",
       "name": "d1.2-ultra",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "liquid/d1.2-ultra",
       "hf_id": null,
@@ -207,7 +221,10 @@
       "active_params_b": null,
       "arch": null,
       "ollama": null,
-      "added": "2026-11-17"
+      "added": "2026-11-17",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-11"
     },
     {
       "slug": "d1-3-ultra",
@@ -2748,6 +2765,8 @@
     "nvidia/nemotron-3-ultra-550b-a55b": "560.52B params > 40B",
     "nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b": "output is transcription, not text",
     "nvidia/nemotron-3.5-content-safety": "specialized model, not a general assistant",
+    "nvidia/nemotron-3.5-embed-1b": "output is embeddings, not text",
+    "nvidia/nemotron-3.5-rerank-8b": "output is rerank, not text",
     "nvidia/nemotron-3.5-transcribe": "output is transcription, not text",
     "nvidia/parakeet-tdt-0.6b-v3": "output is transcription, not text",
     "nvidia/switchyard": "no open weights linked",
@@ -2811,6 +2830,7 @@
     "openai/gpt-6.2-astra-pro": "no open weights linked",
     "openai/gpt-6.2-sol": "no open weights linked",
     "openai/gpt-6.2-sol-pro": "no open weights linked",
+    "openai/gpt-6.3-astra": "no open weights linked",
     "openai/gpt-audio": "no open weights linked",
     "openai/gpt-audio-mini": "no open weights linked",
     "openai/gpt-chat-latest": "no open weights linked",
@@ -3198,6 +3218,8 @@
     "OpenUncensored/Qwen4-35B-A3B-Uncensored": "community variant (uncensored/abliterated/...)",
     "unsloth/Qwen4-35B-A3B-GGUF": "re-upload by a quantizer, not an original release",
     "webAI-Official/TwIL-LM3": "adapter of HuggingFaceTB/SmolLM3-3B",
-    "nokeepai/Qwen4-35B-A3B-Unbound": "finetune of Qwen/Qwen4-35B-A3B"
+    "nokeepai/Qwen4-35B-A3B-Unbound": "finetune of Qwen/Qwen4-35B-A3B",
+    "sergiogmn/Qwen4-35B-A3B-Cyber": "finetune of Qwen/Qwen4-35B-A3B",
+    "RadixArk/Qwen4-35B-A3B-Dflash2": "adapter of Qwen/Qwen4-35B-A3B"
   }
 }
