@@ -3220,6 +3220,9 @@
     "webAI-Official/TwIL-LM3": "adapter of HuggingFaceTB/SmolLM3-3B",
     "nokeepai/Qwen4-35B-A3B-Unbound": "finetune of Qwen/Qwen4-35B-A3B",
     "sergiogmn/Qwen4-35B-A3B-Cyber": "finetune of Qwen/Qwen4-35B-A3B",
-    "RadixArk/Qwen4-35B-A3B-Dflash2": "adapter of Qwen/Qwen4-35B-A3B"
+    "RadixArk/Qwen4-35B-A3B-Dflash2": "adapter of Qwen/Qwen4-35B-A3B",
+    "SC117/Qwen4-35B-A3B-abliterated-Basalt": "community variant (uncensored/abliterated/...)",
+    "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)",
+    "LiquidAI/LFM2.5-VL-3B": "finetune of LiquidAI/LFM2.5-2.6B-Base"
   }
 }
