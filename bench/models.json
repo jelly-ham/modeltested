@@ -3223,6 +3223,7 @@
     "RadixArk/Qwen4-35B-A3B-Dflash2": "adapter of Qwen/Qwen4-35B-A3B",
     "SC117/Qwen4-35B-A3B-abliterated-Basalt": "community variant (uncensored/abliterated/...)",
     "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)",
-    "LiquidAI/LFM2.5-VL-3B": "finetune of LiquidAI/LFM2.5-2.6B-Base"
+    "LiquidAI/LFM2.5-VL-3B": "finetune of LiquidAI/LFM2.5-2.6B-Base",
+    "ccore/Inkling-2-Mini-3D-Coder": "finetune of thinkingmachines/Inkling-2-Mini"
   }
 }
