@@ -317,6 +317,20 @@
       "added": "2026-11-10"
     },
     {
+      "slug": "drex-max-v2",
+      "name": "Drex Max v2",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "nace-ai/drex-max-v2",
+      "hf_id": null,
+      "org": "nace-ai",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-15"
+    },
+    {
       "slug": "drex-v1-5",
       "name": "Drex v1.5",
       "status": "auto",
@@ -1770,6 +1784,20 @@
       "added": "2026-10-17"
     },
     {
+      "slug": "prism",
+      "name": "Prism",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "morph/prism",
+      "hf_id": null,
+      "org": "morph",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-15"
+    },
+    {
       "slug": "qwen-2-5-72b-instruct",
       "name": "Qwen2.5 72B Instruct",
       "status": "auto",
@@ -2577,6 +2605,7 @@
     "deepseek/deepseek-v4.1-flash": "763.21B params > 40B",
     "deepseek/deepseek-v4.1-flash-1017": "763.21B params > 130B",
     "deepseek/deepseek-v4.1-flash-1017:tee": "763.21B params > 130B",
+    "deepseek/deepseek-v4.1-flash-1214": "763.21B params > 130B",
     "elevenlabs/eleven-flash-v2": "output is speech, not text",
     "elevenlabs/eleven-flash-v2.5": "output is speech, not text",
     "elevenlabs/eleven-multilingual-v2": "output is speech, not text",
@@ -3224,6 +3253,8 @@
     "SC117/Qwen4-35B-A3B-abliterated-Basalt": "community variant (uncensored/abliterated/...)",
     "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)",
     "LiquidAI/LFM2.5-VL-3B": "finetune of LiquidAI/LFM2.5-2.6B-Base",
-    "ccore/Inkling-2-Mini-3D-Coder": "finetune of thinkingmachines/Inkling-2-Mini"
+    "ccore/Inkling-2-Mini-3D-Coder": "finetune of thinkingmachines/Inkling-2-Mini",
+    "ukisai/Swift-Qwen4-35B-A3B": "finetune of Qwen/Qwen4-35B-A3B",
+    "superwhisper/s1-mini": "finetune of Qwen/Qwen3-0.6B"
   }
 }

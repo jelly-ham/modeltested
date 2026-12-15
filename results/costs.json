@@ -245,6 +245,14 @@
    "at": "2026-10-12"
   }
  },
+ "drex-max-v2": {
+  "decisions/decide-review-mixed": {
+   "cost": 1.12e-05,
+   "ptok": 187,
+   "tok": 187,
+   "at": "2026-12-15"
+  }
+ },
  "drex-v1-5": {
   "decisions/decide-hard-refund-window": {
    "cost": 1.07e-05,
