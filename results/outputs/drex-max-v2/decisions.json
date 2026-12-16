@@ -121,6 +121,18 @@
    }
   }
  },
+ "decide-review-mixed": {
+  "output": "{\"sentiment\": {\"type\": \"choice\", \"choice\": \"negative\", \"probabilities\": {\"positive\": 0.014633948757974049, \"neutral\": 0.007019117865041033, \"negative\": 0.978346933376985}, \"confidence\": 0.9675204000654775}, \"defect\": {\"type\": \"noul\", \"noul\": 0.9932805285262737}, \"recommend\": {\"type\": \"noul\", \"noul\": 0.00981522897499315}}",
+  "score": 1.0,
+  "detail": {
+   "brier": 0.0003,
+   "picks": {
+    "sentiment": "negative",
+    "defect": "true",
+    "recommend": "false"
+   }
+  }
+ },
  "decide-route-calendar": {
   "output": "{\"tool\": {\"type\": \"choice\", \"choice\": \"calendar\", \"probabilities\": {\"web_search\": 0.0013692399563093925, \"calculator\": 0.005951650311763172, \"calendar\": 0.9895248972937815, \"email\": 0.0020063215604834584, \"none\": 0.001147890877662572}, \"confidence\": 0.9869061216172267}, \"confirm\": {\"type\": \"noul\", \"noul\": 0.994360659082405}}",
   "score": 1.0,

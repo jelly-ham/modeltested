@@ -343,6 +343,28 @@
    "cost": 1.11e-05,
    "at": "2026-12-15"
   },
+  "decisions/decide-intent-upgrade": {
+   "h": "d9a0553519c7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "DeepInfra",
+   "brier": 0.001,
+   "tok": 177,
+   "ptok": 146,
+   "cost": 8.8e-06,
+   "at": "2026-12-16"
+  },
+  "decisions/decide-language-shipping": {
+   "h": "a620e343f0e7",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "DeepInfra",
+   "brier": 0.0001,
+   "tok": 335,
+   "ptok": 213,
+   "cost": 1.28e-05,
+   "at": "2026-12-16"
+  },
   "decisions/decide-loan-dti": {
    "h": "7b196804131f",
    "v": "priv",
@@ -397,6 +419,17 @@
    "ptok": 159,
    "cost": 9.5e-06,
    "at": "2026-12-15"
+  },
+  "decisions/decide-phishing-mailbox-full": {
+   "h": "888daa8ba685",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "DeepInfra",
+   "brier": 0.0014,
+   "tok": 222,
+   "ptok": 173,
+   "cost": 1.04e-05,
+   "at": "2026-12-16"
   },
   "decisions/decide-phishing-paypal": {
    "h": "3483ab984a02",
@@ -463,6 +496,17 @@
    "ptok": 250,
    "cost": 1.5e-05,
    "at": "2026-12-15"
+  },
+  "decisions/decide-review-mixed": {
+   "h": "9e41737cefd0",
+   "v": "publ",
+   "score": 1.0,
+   "provider": "DeepInfra",
+   "brier": 0.0003,
+   "tok": 185,
+   "ptok": 187,
+   "cost": 1.12e-05,
+   "at": "2026-12-16"
   },
   "decisions/decide-review-sarcasm": {
    "h": "c54f7879f164",

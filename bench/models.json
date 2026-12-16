@@ -227,6 +227,20 @@
       "unavailable_since": "2026-12-11"
     },
     {
+      "slug": "d1-3",
+      "name": "d1.3",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "liquid/d1.3",
+      "hf_id": null,
+      "org": "liquid",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-16"
+    },
+    {
       "slug": "d1-3-ultra",
       "name": "d1.3-ultra",
       "status": "auto",
@@ -333,7 +347,7 @@
     {
       "slug": "drex-v1-5",
       "name": "Drex v1.5",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "nace-ai/drex-v1.5",
       "hf_id": "nace-ai/drex-v1.5",
@@ -343,12 +357,15 @@
       "arch": null,
       "ollama": null,
       "added": "2026-10-11",
-      "license": "custom license"
+      "license": "custom license",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-16"
     },
     {
       "slug": "drex-v2-0",
       "name": "Drex v2.0",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "nace-ai/drex-v2.0",
       "hf_id": null,
@@ -357,7 +374,10 @@
       "active_params_b": null,
       "arch": null,
       "ollama": null,
-      "added": "2026-10-13"
+      "added": "2026-10-13",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-16"
     },
     {
       "slug": "elephant-1",
@@ -386,6 +406,20 @@
       "arch": null,
       "ollama": null,
       "added": "2026-11-12"
+    },
+    {
+      "slug": "gemini-decision-2",
+      "name": "Gemini Decision 2",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "google/gemini-decision-2",
+      "hf_id": null,
+      "org": "google",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-16"
     },
     {
       "slug": "gemma-2-27b-it",
@@ -1013,7 +1047,7 @@
     {
       "slug": "ling-3-0-flash-vl",
       "name": "Ling 3.0 Flash VL",
-      "status": "auto",
+      "status": "unavailable",
       "openrouter_id": "inclusionai/ling-3.0-flash-vl",
       "hf_id": "inclusionAI/Ling-3.0-flash-VL",
       "org": "inclusionai",
@@ -1025,7 +1059,10 @@
         "head_dim": 128
       },
       "ollama": null,
-      "added": "2026-10-11"
+      "added": "2026-10-11",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-16"
     },
     {
       "slug": "ling-3-0-tiny",
@@ -1609,6 +1646,20 @@
       },
       "ollama": null,
       "added": "2026-10-11"
+    },
+    {
+      "slug": "nemotron-3-5-decision-8b",
+      "name": "Nemotron 3.5 Decision 8B",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "nvidia/nemotron-3.5-decision-8b",
+      "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "org": "nvidia",
+      "params_b": 8.49,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-16"
     },
     {
       "slug": "nemotron-3-5-lightning",
@@ -2623,6 +2674,7 @@
     "fish-audio/s1": "output is speech, not text",
     "fish-audio/s2-pro": "output is speech, not text",
     "fish-audio/s2.1-pro": "output is speech, not text",
+    "fish-audio/s3-pro": "output is speech, not text",
     "fish-audio/transcribe-1": "output is transcription, not text",
     "fish-audio/transcribe-1-pro": "output is transcription, not text",
     "google/chirp-3": "output is transcription, not text",
@@ -2665,6 +2717,7 @@
     "google/gemini-omni-1.2-flash": "no open weights linked",
     "google/lyria-3-clip-preview": "no open weights linked",
     "google/lyria-3-pro-preview": "no open weights linked",
+    "google/lyria-4": "no open weights linked",
     "google/veo-3.1": "output is video, not text",
     "google/veo-3.1-fast": "output is video, not text",
     "google/veo-3.1-lite": "output is video, not text",
@@ -2690,6 +2743,7 @@
     "intfloat/e5-base-v2": "output is embeddings, not text",
     "intfloat/e5-large-v2": "output is embeddings, not text",
     "intfloat/multilingual-e5-large": "output is embeddings, not text",
+    "juice/juice-1": "no open weights linked",
     "krea/k3-edit": "output is image, not text",
     "krea/krea-2-large": "output is image, not text",
     "krea/krea-2-medium": "output is image, not text",
@@ -2940,6 +2994,7 @@
     "qwen/qwen3.7-plus": "no open weights linked",
     "qwen/qwen3.8-2.4t-a95b": "2446.18B params > 40B",
     "qwen/qwen3.8-flash": "180.0B params > 40B",
+    "qwen/qwen3.8-flash-next": "180.0B params > 130B",
     "qwen/qwen3.8-max-0902": "no open weights linked",
     "qwen/qwen3.8-max-prime": "no open weights linked",
     "qwen/qwen3.8-omni-flash": "no open weights linked",
@@ -2963,6 +3018,7 @@
     "recraft/recraft-v4.1-utility": "output is image, not text",
     "recraft/recraft-v4.1-utility-pro": "output is image, not text",
     "recraft/recraft-v4.1-vector": "output is image, not text",
+    "recraft/remove-background": "output is image, not text",
     "reflection/beam-1.0-501b-a23b": "org 'reflection' not on allowlist",
     "relace/relace-apply-3": "no open weights linked",
     "relace/relace-search": "no open weights linked",
@@ -2996,6 +3052,8 @@
     "stepfun/step-3.7-flash": "org 'stepfun' not on allowlist",
     "stepfun/step-5": "no open weights linked",
     "stepfun/step-5-preview": "no open weights linked",
+    "stepfun/stepaudio-3-asr-max": "output is transcription, not text",
+    "stepfun/stepaudio-3-tts": "output is speech, not text",
     "tbc/mischief-1": "output is video, not text",
     "tencent/hy-image-v3.5-preview": "output is image, not text",
     "tencent/hy-mt2-1.8b": "specialized model, not a general assistant",
@@ -3255,6 +3313,7 @@
     "LiquidAI/LFM2.5-VL-3B": "finetune of LiquidAI/LFM2.5-2.6B-Base",
     "ccore/Inkling-2-Mini-3D-Coder": "finetune of thinkingmachines/Inkling-2-Mini",
     "ukisai/Swift-Qwen4-35B-A3B": "finetune of Qwen/Qwen4-35B-A3B",
-    "superwhisper/s1-mini": "finetune of Qwen/Qwen3-0.6B"
+    "superwhisper/s1-mini": "finetune of Qwen/Qwen3-0.6B",
+    "Cudecnik/Qwen4-35B-A3B-steering-matrix": "adapter of Qwen/Qwen4-35B-A3B"
   }
 }
