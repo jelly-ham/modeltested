@@ -2373,6 +2373,20 @@
       "added": "2026-12-08"
     },
     {
+      "slug": "raven-1",
+      "name": "Raven 1",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "langchain/raven-1",
+      "hf_id": null,
+      "org": "langchain",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-16"
+    },
+    {
       "slug": "reflex",
       "name": "Reflex",
       "status": "auto",
@@ -2757,6 +2771,7 @@
     "meta-llama/llama-4-maverick": "401.58B params > 40B",
     "meta-llama/llama-guard-4-12b": "specialized model, not a general assistant",
     "meta/muse-ember": "no open weights linked",
+    "meta/muse-ember-1.1": "no open weights linked",
     "meta/muse-image": "output is image, not text",
     "meta/muse-spark-1.1": "no open weights linked",
     "meta/muse-spark-1.2": "no open weights linked",
@@ -3314,6 +3329,8 @@
     "ccore/Inkling-2-Mini-3D-Coder": "finetune of thinkingmachines/Inkling-2-Mini",
     "ukisai/Swift-Qwen4-35B-A3B": "finetune of Qwen/Qwen4-35B-A3B",
     "superwhisper/s1-mini": "finetune of Qwen/Qwen3-0.6B",
-    "Cudecnik/Qwen4-35B-A3B-steering-matrix": "adapter of Qwen/Qwen4-35B-A3B"
+    "Cudecnik/Qwen4-35B-A3B-steering-matrix": "adapter of Qwen/Qwen4-35B-A3B",
+    "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x": "finetune of Qwen/Qwen4-35B-A3B",
+    "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled": "adapter of Qwen/Qwen4-35B-A3B"
   }
 }
