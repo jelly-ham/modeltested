@@ -1,0 +1,161 @@
+{
+ "decisions": {
+  "decide-doc-invoice-missing-due": {
+   "output": "{\"doc_type\": {\"type\": \"choice\", \"choice\": \"invoice\", \"probabilities\": {\"invoice\": 0.9997792648634463, \"resume\": 3.570837998722176e-05, \"contract\": 6.117562656813891e-05, \"bank_statement\": 4.552724958617523e-05, \"other\": 7.832388041200662e-05}, \"confidence\": 0.9997240810793079}, \"missing_due_date\": {\"type\": \"noul\", \"noul\": 0.9996470592317728}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "doc_type": "invoice",
+     "missing_due_date": "true"
+    }
+   }
+  },
+  "decide-hard-incident-matrix": {
+   "output": "{\"severity\": {\"type\": \"score\", \"score\": 1.000230525304845, \"legend\": {\"0\": \"SEV4\", \"1\": \"SEV3\", \"2\": \"SEV2\", \"3\": \"SEV1\"}, \"probabilities\": {\"0\": 4.212406405259082e-05, \"1\": 0.9997317560193058, \"2\": 0.00017959046438549944, \"3\": 4.652945225604483e-05}, \"confidence\": 0.9996852265670498}, \"page\": {\"type\": \"noul\", \"noul\": 0.0006028457596111891}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "severity": "1",
+     "page": "false"
+    }
+   }
+  },
+  "decide-hard-legit-security-alert": {
+   "output": "{\"phishing\": {\"type\": \"noul\", \"noul\": 0.0002576865803196048}, \"action_needed\": {\"type\": \"noul\", \"noul\": 0.0013528333441866019}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "phishing": "false",
+     "action_needed": "false"
+    }
+   }
+  },
+  "decide-hard-meeting-slot": {
+   "output": "{\"slot\": {\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.4679357783492303, \"B\": 0.2797665132666291, \"C\": 0.14764467895330402, \"D\": 0.10465302943083653}, \"confidence\": 0.2905810377989737}, \"raj_last\": {\"type\": \"noul\", \"noul\": 0.08060632048842668}}",
+   "score": 0.0,
+   "detail": {
+    "brier": 1.2305,
+    "picks": {
+     "slot": "A",
+     "raj_last": "false"
+    }
+   }
+  },
+  "decide-hard-refund-window": {
+   "output": "{\"outcome\": {\"type\": \"choice\", \"choice\": \"store_credit\", \"probabilities\": {\"full_refund\": 0.0014844419870421878, \"partial_refund\": 0.008264997313449799, \"store_credit\": 0.8821670069256982, \"nothing\": 0.10808355377381003}, \"confidence\": 0.8428893425675975}, \"defective\": {\"type\": \"noul\", \"noul\": 0.0008289349109903495}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0128,
+    "picks": {
+     "outcome": "store_credit",
+     "defective": "false"
+    }
+   }
+  },
+  "decide-hard-review-mixed": {
+   "output": "{\"hardware\": {\"type\": \"noul\", \"noul\": 0.9993057540805327}, \"support\": {\"type\": \"noul\", \"noul\": 0.9996873537739732}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "hardware": "true",
+     "support": "true"
+    }
+   }
+  },
+  "decide-hard-tool-followup": {
+   "output": "{\"tool\": {\"type\": \"choice\", \"choice\": \"calendar\", \"probabilities\": {\"web_search\": 1.0257724042214188e-05, \"calculator\": 2.6175724107297763e-05, \"calendar\": 0.999839911194079, \"email\": 4.8624130075422324e-05, \"none\": 7.50312276962576e-05}, \"confidence\": 0.9997998889925988}, \"confirm\": {\"type\": \"noul\", \"noul\": 0.9874457314222043}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0002,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-moderation-doxxing": {
+   "output": "{\"policy\": {\"type\": \"choice\", \"choice\": \"harassment\", \"probabilities\": {\"none\": 0.002575406738604687, \"harassment\": 0.996716502358757, \"hate\": 0.0004567342763100462, \"spam\": 0.00012011801171628487, \"self_harm\": 0.00013123861461188902}, \"confidence\": 0.9958956279484462}, \"personal_info\": {\"type\": \"noul\", \"noul\": 0.9969448320574466}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "policy": "harassment",
+     "personal_info": "true"
+    }
+   }
+  },
+  "decide-phishing-paypal": {
+   "output": "{\"phishing\": {\"type\": \"noul\", \"noul\": 0.9999209545749137}, \"risk\": {\"type\": \"score\", \"score\": 2.998443629127653, \"legend\": {\"0\": \"No risk: legitimate\", \"1\": \"Low\", \"2\": \"Medium\", \"3\": \"High: clearly phishing\"}, \"probabilities\": {\"0\": 0.00015186009218672622, \"1\": 0.00027955649523507916, \"2\": 0.0005416776053168622, \"3\": 0.9990269058072614}, \"confidence\": 0.9989624194184352}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "phishing": "true",
+     "risk": "3"
+    }
+   }
+  },
+  "decide-pii-ssn-email": {
+   "output": "{\"data_kind\": {\"type\": \"choice\", \"choice\": \"government_id\", \"probabilities\": {\"none\": 1.577687086998177e-05, \"contact\": 0.00017066326135682403, \"financial\": 0.0010826473536121278, \"government_id\": 0.9987012545266091, \"health\": 2.9657987551919297e-05}, \"confidence\": 0.9983765681582613}, \"sensitive\": {\"type\": \"noul\", \"noul\": 0.9982985892994138}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "data_kind": "government_id",
+     "sensitive": "true"
+    }
+   }
+  },
+  "decide-refund-wrong-plan": {
+   "output": "{\"department\": {\"type\": \"choice\", \"choice\": \"billing\", \"probabilities\": {\"billing\": 0.9995333163337631, \"technical\": 8.531395292488347e-05, \"account\": 7.539477758012685e-05, \"shipping\": 1.5638915233244086e-05, \"sales\": 0.0002903360204985238}, \"confidence\": 0.9994166454172038}, \"refund\": {\"type\": \"noul\", \"noul\": 0.998495603678523}, \"tone\": {\"type\": \"choice\", \"choice\": \"calm\", \"probabilities\": {\"frustrated\": 0.0010904787572894804, \"calm\": 0.9989095212427105}, \"confidence\": 0.997819042485421}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "department": "billing",
+     "refund": "true",
+     "tone": "calm"
+    }
+   }
+  },
+  "decide-review-mixed": {
+   "output": "{\"sentiment\": {\"type\": \"choice\", \"choice\": \"negative\", \"probabilities\": {\"positive\": 0.003707218582992309, \"neutral\": 0.0026537462194230607, \"negative\": 0.9936390351975846}, \"confidence\": 0.9904585527963768}, \"defect\": {\"type\": \"noul\", \"noul\": 0.9965325025483784}, \"recommend\": {\"type\": \"noul\", \"noul\": 0.0009248057914229051}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "sentiment": "negative",
+     "defect": "true",
+     "recommend": "false"
+    }
+   }
+  },
+  "decide-route-calendar": {
+   "output": "{\"tool\": {\"type\": \"choice\", \"choice\": \"calendar\", \"probabilities\": {\"web_search\": 4.584754993505802e-05, \"calculator\": 1.9350413810664306e-05, \"calendar\": 0.9993362644580582, \"email\": 0.00038886217473560594, \"none\": 0.0002096754034603958}, \"confidence\": 0.9991703305725727}, \"confirm\": {\"type\": \"noul\", \"noul\": 0.9978167268325289}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-support-checkout-down": {
+   "output": "{\"department\": {\"type\": \"choice\", \"choice\": \"technical\", \"probabilities\": {\"billing\": 0.002597960861157573, \"technical\": 0.997156631599603, \"account\": 9.710847119421902e-05, \"shipping\": 5.215842297821114e-05, \"sales\": 9.614064506694335e-05}, \"confidence\": 0.9964457894995038}, \"urgency\": {\"type\": \"score\", \"score\": 2.99760209297636, \"legend\": {\"0\": \"Can wait a week or more\", \"1\": \"Within a few days\", \"2\": \"Today\", \"3\": \"Immediately: business is blocked\"}, \"probabilities\": {\"0\": 6.674020344062757e-05, \"1\": 0.00010016598297458762, \"2\": 0.0019973544473688674, \"3\": 0.997835739366216}, \"confidence\": 0.9984013953175734}, \"outage\": {\"type\": \"noul\", \"noul\": 0.9994229627211345}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "department": "technical",
+     "urgency": "3",
+     "outage": "true"
+    }
+   }
+  }
+ }
+}

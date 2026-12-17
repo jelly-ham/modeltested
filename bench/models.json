@@ -768,6 +768,20 @@
       "added": "2026-11-21"
     },
     {
+      "slug": "guardian-1-decider",
+      "name": "Guardian 1 Decider",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "perplexity/guardian-1-decider",
+      "hf_id": null,
+      "org": "perplexity",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-17"
+    },
+    {
       "slug": "heygen-decision-1",
       "name": "HeyGen Decision",
       "status": "auto",
@@ -876,6 +890,20 @@
       "arch": null,
       "ollama": null,
       "added": "2026-10-15"
+    },
+    {
+      "slug": "jev-1-16",
+      "name": "Jev 1.16",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "typesafe/jev-1.16",
+      "hf_id": null,
+      "org": "typesafe",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-17"
     },
     {
       "slug": "joey-1",
@@ -2435,6 +2463,20 @@
       "added": "2026-10-11"
     },
     {
+      "slug": "sage2",
+      "name": "Sage 2",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "levanto/sage2",
+      "hf_id": null,
+      "org": "levanto",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-17"
+    },
+    {
       "slug": "solar-decide",
       "name": "Solar Decide",
       "status": "auto",
@@ -2773,12 +2815,14 @@
     "meta/muse-ember": "no open weights linked",
     "meta/muse-ember-1.1": "no open weights linked",
     "meta/muse-image": "output is image, not text",
+    "meta/muse-image-2": "output is image, not text",
     "meta/muse-spark-1.1": "no open weights linked",
     "meta/muse-spark-1.2": "no open weights linked",
     "meta/muse-spark-1.2-contributor": "no open weights linked",
     "meta/muse-spark-1.3": "no open weights linked",
     "meta/muse-spark-1.3-contributor": "no open weights linked",
     "meta/muse-spark-open": "822.04B params > 130B",
+    "meta/muse-video-2": "output is video, not text",
     "meta/muse-voice-transcribe-1.0": "output is transcription, not text",
     "meta/muse-wonder": "no open weights linked",
     "microsoft/azure-llm-speech": "output is transcription, not text",
@@ -3331,6 +3375,7 @@
     "superwhisper/s1-mini": "finetune of Qwen/Qwen3-0.6B",
     "Cudecnik/Qwen4-35B-A3B-steering-matrix": "adapter of Qwen/Qwen4-35B-A3B",
     "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x": "finetune of Qwen/Qwen4-35B-A3B",
-    "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled": "adapter of Qwen/Qwen4-35B-A3B"
+    "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled": "adapter of Qwen/Qwen4-35B-A3B",
+    "Qwen/Qwen3.8-Flash-Next": "180.0B params > 130B"
   }
 }
