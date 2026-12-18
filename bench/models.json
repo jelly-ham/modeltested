@@ -2713,6 +2713,7 @@
     "deepseek/deepseek-v4.1-flash-1017": "763.21B params > 130B",
     "deepseek/deepseek-v4.1-flash-1017:tee": "763.21B params > 130B",
     "deepseek/deepseek-v4.1-flash-1214": "763.21B params > 130B",
+    "deepseek/deepseek-v4.1-flash-1214:tee": "763.21B params > 130B",
     "elevenlabs/eleven-flash-v2": "output is speech, not text",
     "elevenlabs/eleven-flash-v2.5": "output is speech, not text",
     "elevenlabs/eleven-multilingual-v2": "output is speech, not text",
@@ -2858,6 +2859,8 @@
     "minimax/speech-2.8-turbo": "output is speech, not text",
     "mistralai/codestral-2508": "no open weights linked",
     "mistralai/codestral-embed-2505": "output is embeddings, not text",
+    "mistralai/mistral-5-flash": "no open weights linked",
+    "mistralai/mistral-5-nano": "no open weights linked",
     "mistralai/mistral-embed-2312": "output is embeddings, not text",
     "mistralai/mistral-large": "no open weights linked",
     "mistralai/mistral-large-2407": "no open weights linked",
@@ -3271,6 +3274,12 @@
       "downloads_30d": 315484,
       "license": "other",
       "seen": "2026-12-10"
+    },
+    "openbmb/MiniCPM5-15B-A2.5B": {
+      "params_b": 15.0,
+      "downloads_30d": 314538,
+      "license": "apache-2.0",
+      "seen": "2026-12-18"
     }
   },
   "hf_ignored": {
@@ -3376,6 +3385,7 @@
     "Cudecnik/Qwen4-35B-A3B-steering-matrix": "adapter of Qwen/Qwen4-35B-A3B",
     "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x": "finetune of Qwen/Qwen4-35B-A3B",
     "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled": "adapter of Qwen/Qwen4-35B-A3B",
-    "Qwen/Qwen3.8-Flash-Next": "180.0B params > 130B"
+    "Qwen/Qwen3.8-Flash-Next": "180.0B params > 130B",
+    "joshuaswarren/SelfForge-35B": "adapter of Qwen/Qwen4-35B-A3B"
   }
 }
