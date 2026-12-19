@@ -674,7 +674,7 @@
   "license": null,
   "added": "2026-10-11",
   "kind": null,
-  "status": "auto",
+  "status": "unavailable",
   "base": null,
   "quant": null,
   "overall": 93.1,
@@ -2506,6 +2506,60 @@
   "cost": {
    "tasks": 0.13,
    "decisions": 0.05
+  }
+ },
+ "muse-glimmer-1-5": {
+  "slug": "muse-glimmer-1-5",
+  "name": "Muse Glimmer 1.5",
+  "org": "meta",
+  "openrouter_id": "meta/muse-glimmer-1.5",
+  "hf_id": "meta-models/Muse-Glimmer-1.5-30B",
+  "params_b": 29.78,
+  "active_params_b": null,
+  "ollama": null,
+  "license": null,
+  "added": "2026-12-19",
+  "kind": null,
+  "status": "auto",
+  "base": null,
+  "quant": null,
+  "overall": 99.8,
+  "hard": 100.0,
+  "suites": {
+   "coding": {
+    "score": 100.0,
+    "public": 100.0,
+    "private": 100.0,
+    "done": 30,
+    "total": 30
+   },
+   "decisions": {
+    "score": 99.1,
+    "public": 100.0,
+    "private": 98.8,
+    "done": 56,
+    "total": 56,
+    "calibration": 99.1,
+    "hard": 100.0
+   },
+   "extract": {
+    "score": 99.7,
+    "public": 98.3,
+    "private": 100.0,
+    "done": 24,
+    "total": 24
+   }
+  },
+  "providers": [
+   "Inworld"
+  ],
+  "truncated": {
+   "n": 0,
+   "of": 54
+  },
+  "cost": {
+   "tasks": 1.8,
+   "decisions": 0.69
   }
  },
  "muse-glimmer-30b": {

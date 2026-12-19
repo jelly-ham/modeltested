@@ -42,6 +42,20 @@
       "added": "2026-11-21"
     },
     {
+      "slug": "celeris-1-1-decision",
+      "name": "Celeris 1.1 Decision",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "celeris/celeris-1.1-decision",
+      "hf_id": null,
+      "org": "celeris",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-19"
+    },
+    {
       "slug": "clairic",
       "name": "Clairic",
       "status": "auto",
@@ -583,7 +597,7 @@
     {
       "slug": "glm-4-5v",
       "name": "GLM 4.5V",
-      "status": "auto",
+      "status": "unavailable",
       "openrouter_id": "z-ai/glm-4.5v",
       "hf_id": "zai-org/GLM-4.5V",
       "org": "z-ai",
@@ -595,7 +609,10 @@
         "head_dim": 128
       },
       "ollama": null,
-      "added": "2026-10-11"
+      "added": "2026-10-11",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-19"
     },
     {
       "slug": "glm-4-6v",
@@ -1659,6 +1676,23 @@
       "arch": null
     },
     {
+      "slug": "muse-glimmer-1-5",
+      "name": "Muse Glimmer 1.5",
+      "status": "auto",
+      "openrouter_id": "meta/muse-glimmer-1.5",
+      "hf_id": "meta-models/Muse-Glimmer-1.5-30B",
+      "org": "meta",
+      "params_b": 29.78,
+      "active_params_b": null,
+      "arch": {
+        "layers": 52,
+        "kv_heads": 2,
+        "head_dim": 128
+      },
+      "ollama": null,
+      "added": "2026-12-19"
+    },
+    {
       "slug": "muse-glimmer-30b",
       "name": "Muse Glimmer 30B",
       "status": "auto",
@@ -2674,6 +2708,7 @@
     "bytedance/seedance-2.0-mini": "output is video, not text",
     "bytedance/seedance-2.5": "output is video, not text",
     "bytedance/seedance-2.5-flash": "output is video, not text",
+    "bytedance/seedance-2.6": "output is video, not text",
     "bytedance/ui-tars-1.5-7b": "org 'bytedance' not on allowlist",
     "canopylabs/orpheus-3b-0.1-ft": "output is speech, not text",
     "cognitivecomputations/dolphin-mistral-24b-venice-edition": "org 'cognitivecomputations' not on allowlist",
@@ -2768,6 +2803,7 @@
     "google/gemini-embedding-001": "output is embeddings, not text",
     "google/gemini-embedding-2": "output is embeddings, not text",
     "google/gemini-embedding-2-preview": "output is embeddings, not text",
+    "google/gemini-helium": "no open weights linked",
     "google/gemini-nano-banana-2.1": "no open weights linked",
     "google/gemini-nano-banana-3": "no open weights linked",
     "google/gemini-omni-1.1-flash": "no open weights linked",
@@ -2899,9 +2935,11 @@
     "moonshotai/kimi-k2.7-code": "1026.88B params > 40B",
     "moonshotai/kimi-k3": "2779.93B params > 40B",
     "moonshotai/kimi-k3.1-pro": "no open weights linked",
+    "moonshotai/kimi-k3:tee": "2779.93B params > 130B",
     "morph/morph-v3-fast": "no open weights linked",
     "morph/morph-v3-large": "no open weights linked",
     "motif-technologies/motif-3": "org 'motif-technologies' not on allowlist",
+    "nex-agi/nex-ic": "748.98B params > 130B",
     "nex-agi/nex-n2.5-pro": "396.8B params > 40B",
     "nex-agi/nex-n2.6": "321.32B params > 130B",
     "nousresearch/hermes-3-llama-3.1-405b": "org 'nousresearch' not on allowlist",
@@ -3021,6 +3059,7 @@
     "perplexity/sonar-pro": "no open weights linked",
     "perplexity/sonar-pro-search": "no open weights linked",
     "perplexity/sonar-reasoning-pro": "no open weights linked",
+    "prime-intellect/intellect-4": "org 'prime-intellect' not on allowlist",
     "qwen/qwen-audio-3.0-tts-flash": "output is speech, not text",
     "qwen/qwen-audio-3.0-tts-plus": "output is speech, not text",
     "qwen/qwen-audio-3.1-asr-flash": "output is transcription, not text",
@@ -3386,6 +3425,7 @@
     "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x": "finetune of Qwen/Qwen4-35B-A3B",
     "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled": "adapter of Qwen/Qwen4-35B-A3B",
     "Qwen/Qwen3.8-Flash-Next": "180.0B params > 130B",
-    "joshuaswarren/SelfForge-35B": "adapter of Qwen/Qwen4-35B-A3B"
+    "joshuaswarren/SelfForge-35B": "adapter of Qwen/Qwen4-35B-A3B",
+    "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": "community variant (uncensored/abliterated/...)"
   }
 }
