@@ -319,7 +319,7 @@
     {
       "slug": "drex-max",
       "name": "Drex Max",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "nace-ai/drex-max",
       "hf_id": null,
@@ -328,12 +328,15 @@
       "active_params_b": null,
       "arch": null,
       "ollama": null,
-      "added": "2026-10-22"
+      "added": "2026-10-22",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-20"
     },
     {
       "slug": "drex-max-finance",
       "name": "Drex Max Finance",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "nace-ai/drex-max-finance",
       "hf_id": null,
@@ -342,7 +345,10 @@
       "active_params_b": null,
       "arch": null,
       "ollama": null,
-      "added": "2026-11-10"
+      "added": "2026-11-10",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-20"
     },
     {
       "slug": "drex-max-v2",
@@ -3426,6 +3432,7 @@
     "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled": "adapter of Qwen/Qwen4-35B-A3B",
     "Qwen/Qwen3.8-Flash-Next": "180.0B params > 130B",
     "joshuaswarren/SelfForge-35B": "adapter of Qwen/Qwen4-35B-A3B",
-    "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": "community variant (uncensored/abliterated/...)"
+    "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": "community variant (uncensored/abliterated/...)",
+    "ego-ai/Gemma-4-31B-Persona-Voice": "finetune of google/gemma-4-31B-it"
   }
 }
