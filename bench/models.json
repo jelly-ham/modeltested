@@ -2589,6 +2589,20 @@
       "added": "2026-10-16"
     },
     {
+      "slug": "subq-snap-1-3",
+      "name": "SubQ Snap 1.3",
+      "status": "auto",
+      "kind": "decision",
+      "openrouter_id": "subquadratic/subq-snap-1.3",
+      "hf_id": null,
+      "org": "subquadratic",
+      "params_b": null,
+      "active_params_b": null,
+      "arch": null,
+      "ollama": null,
+      "added": "2026-12-22"
+    },
+    {
       "slug": "ternary-bonsai-2-27b",
       "name": "Ternary Bonsai 2 27B",
       "status": "auto",
@@ -2668,11 +2682,13 @@
     "anthropic/claude-opus-4.8": "no open weights linked",
     "anthropic/claude-opus-5": "no open weights linked",
     "anthropic/claude-opus-5.5": "no open weights linked",
+    "anthropic/claude-opus-5.6": "no open weights linked",
     "anthropic/claude-sonnet-4": "no open weights linked",
     "anthropic/claude-sonnet-4.5": "no open weights linked",
     "anthropic/claude-sonnet-4.6": "no open weights linked",
     "anthropic/claude-sonnet-5": "no open weights linked",
     "anthropic/claude-sonnet-5.5": "no open weights linked",
+    "anthropic/claude-sonnet-5.6": "no open weights linked",
     "arcee-ai/trinity-large-thinking": "398.64B params > 40B",
     "assemblyai/assemblyai-tts-1": "output is speech, not text",
     "assemblyai/assemblyai-tts-1-1": "output is speech, not text",
@@ -2715,6 +2731,7 @@
     "bytedance/seedance-2.5": "output is video, not text",
     "bytedance/seedance-2.5-flash": "output is video, not text",
     "bytedance/seedance-2.6": "output is video, not text",
+    "bytedance/seedance-2.6-flash": "output is video, not text",
     "bytedance/ui-tars-1.5-7b": "org 'bytedance' not on allowlist",
     "canopylabs/orpheus-3b-0.1-ft": "output is speech, not text",
     "cognitivecomputations/dolphin-mistral-24b-venice-edition": "org 'cognitivecomputations' not on allowlist",
@@ -2843,6 +2860,9 @@
     "intfloat/e5-base-v2": "output is embeddings, not text",
     "intfloat/e5-large-v2": "output is embeddings, not text",
     "intfloat/multilingual-e5-large": "output is embeddings, not text",
+    "inworld/inworld-stt-1.5": "output is transcription, not text",
+    "inworld/inworld-tts-2": "output is speech, not text",
+    "inworld/inworld-tts-2-flash": "output is speech, not text",
     "juice/juice-1": "no open weights linked",
     "krea/k3-edit": "output is image, not text",
     "krea/krea-2-large": "output is image, not text",
@@ -2917,11 +2937,14 @@
     "mistralai/voxtral-mini-3b-2507": "output is transcription, not text",
     "mistralai/voxtral-mini-transcribe": "output is transcription, not text",
     "mistralai/voxtral-mini-transcribe-3-0": "output is transcription, not text",
+    "mistralai/voxtral-mini-transcribe-3-1": "output is transcription, not text",
     "mistralai/voxtral-mini-tts-2603": "output is speech, not text",
     "mistralai/voxtral-mini-tts-3-0": "output is speech, not text",
+    "mistralai/voxtral-mini-tts-3-1": "output is speech, not text",
     "mistralai/voxtral-small-24b-2507": "specialized model, not a general assistant",
     "mistralai/voxtral-small-24b-2507-stt": "output is transcription, not text",
     "mistralai/voxtral-small-transcribe-3-0": "output is transcription, not text",
+    "mistralai/voxtral-small-transcribe-3-1": "output is transcription, not text",
     "mongodb/rerank-2.5": "output is rerank, not text",
     "mongodb/rerank-2.5-lite": "output is rerank, not text",
     "mongodb/rerank-3": "output is rerank, not text",
@@ -3019,6 +3042,7 @@
     "openai/gpt-6.1-terra-pro": "no open weights linked",
     "openai/gpt-6.2-astra": "no open weights linked",
     "openai/gpt-6.2-astra-pro": "no open weights linked",
+    "openai/gpt-6.2-cyber": "no open weights linked",
     "openai/gpt-6.2-sol": "no open weights linked",
     "openai/gpt-6.2-sol-pro": "no open weights linked",
     "openai/gpt-6.3-astra": "no open weights linked",
@@ -3163,7 +3187,9 @@
     "stepfun/step-5-preview": "no open weights linked",
     "stepfun/stepaudio-3-asr-max": "output is transcription, not text",
     "stepfun/stepaudio-3-tts": "output is speech, not text",
+    "subquadratic/subq-savant-1.5": "no open weights linked",
     "tbc/mischief-1": "output is video, not text",
+    "tbc/mischief-2": "output is video, not text",
     "tencent/hy-image-v3.5-preview": "output is image, not text",
     "tencent/hy-mt2-1.8b": "specialized model, not a general assistant",
     "tencent/hy-mt2-30b-a3b": "specialized model, not a general assistant",
@@ -3329,6 +3355,12 @@
       "downloads_30d": 314538,
       "license": "apache-2.0",
       "seen": "2026-12-18"
+    },
+    "meta-models/Muse-Glimmer-1.5-30B-INT4": {
+      "params_b": 29.92,
+      "downloads_30d": 387686,
+      "license": "apache-2.0",
+      "seen": "2026-12-22"
     }
   },
   "hf_ignored": {
@@ -3438,6 +3470,8 @@
     "joshuaswarren/SelfForge-35B": "adapter of Qwen/Qwen4-35B-A3B",
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": "community variant (uncensored/abliterated/...)",
     "ego-ai/Gemma-4-31B-Persona-Voice": "finetune of google/gemma-4-31B-it",
-    "FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2": "community variant (uncensored/abliterated/...)"
+    "FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2": "community variant (uncensored/abliterated/...)",
+    "j4n4/Vex-35B-A3B-CyberAgent": "finetune of InternScience/Agents-A1",
+    "zai-org/GLM-5.3-Flash-BF16": "321.32B params > 130B"
   }
 }
