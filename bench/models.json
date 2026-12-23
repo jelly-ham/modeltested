@@ -1081,7 +1081,7 @@
     {
       "slug": "ling-3-0-flash",
       "name": "Ling 3.0 Flash",
-      "status": "auto",
+      "status": "unavailable",
       "openrouter_id": "inclusionai/ling-3.0-flash",
       "hf_id": "inclusionAI/Ling-3.0-flash",
       "org": "inclusionai",
@@ -1093,7 +1093,10 @@
         "head_dim": 128
       },
       "ollama": null,
-      "added": "2026-10-11"
+      "added": "2026-10-11",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-23"
     },
     {
       "slug": "ling-3-0-flash-vl",
@@ -1762,7 +1765,7 @@
     {
       "slug": "nemotron-3-nano-30b-a3b",
       "name": "Nemotron 3 Nano 30B A3B",
-      "status": "active",
+      "status": "unavailable",
       "openrouter_id": "nvidia/nemotron-3-nano-30b-a3b",
       "hf_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
       "org": "nvidia",
@@ -1774,7 +1777,10 @@
         "head_dim": 128
       },
       "ollama": null,
-      "added": "2026-10-10"
+      "added": "2026-10-10",
+      "previous_status": "active",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-23"
     },
     {
       "slug": "nemotron-3-super-120b-a12b",
@@ -2627,7 +2633,7 @@
     {
       "slug": "tev1-4b-experimental",
       "name": "Tev1 4B Experimental",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "togethercomputer/tev1-4b-experimental",
       "hf_id": "togethercomputer/Tev1-4B-experimental",
@@ -2637,7 +2643,10 @@
       "arch": null,
       "ollama": null,
       "added": "2026-10-11",
-      "license": "license not stated"
+      "license": "license not stated",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-23"
     }
   ],
   "ignored": {
@@ -3155,6 +3164,8 @@
     "reflection/beam-1.0-501b-a23b": "org 'reflection' not on allowlist",
     "relace/relace-apply-3": "no open weights linked",
     "relace/relace-search": "no open weights linked",
+    "resembleai/chatterbox-multilingual": "output is speech, not text",
+    "resembleai/chatterbox-turbo": "output is speech, not text",
     "ricursiveai/ripple-65b-preview": "no open weights linked",
     "runway/aleph-2": "output is video, not text",
     "runway/gen-4.5": "output is video, not text",
@@ -3178,6 +3189,7 @@
     "sourceful/riverflow-v2.5-fast": "output is image, not text",
     "sourceful/riverflow-v2.5-pro": "output is image, not text",
     "sourceful/riverflow-v2.6-pro": "output is image, not text",
+    "sourceful/riverflow-v2.7-pro": "output is image, not text",
     "speechify/simba-3.5": "output is speech, not text",
     "stealth/crouton-alpha": "no open weights linked",
     "stealth/tinsel-alpha": "no open weights linked",
@@ -3267,6 +3279,7 @@
     "z-ai/glm-5.3-flashx-legal": "no open weights linked",
     "z-ai/glm-5.3-prime": "no open weights linked",
     "z-ai/glm-5.3:tee": "753.33B params > 130B",
+    "z-ai/glm-5.4": "753.99B params > 130B",
     "z-ai/glm-5v-turbo": "no open weights linked"
   },
   "hf_watch": {
@@ -3472,6 +3485,7 @@
     "ego-ai/Gemma-4-31B-Persona-Voice": "finetune of google/gemma-4-31B-it",
     "FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2": "community variant (uncensored/abliterated/...)",
     "j4n4/Vex-35B-A3B-CyberAgent": "finetune of InternScience/Agents-A1",
-    "zai-org/GLM-5.3-Flash-BF16": "321.32B params > 130B"
+    "zai-org/GLM-5.3-Flash-BF16": "321.32B params > 130B",
+    "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)"
   }
 }
