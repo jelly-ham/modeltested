@@ -3178,6 +3178,7 @@
     "sao10k/l3.3-euryale-70b": "org 'sao10k' not on allowlist",
     "scaledown/extract": "no open weights linked",
     "scaledown/summarize": "no open weights linked",
+    "scaledown/toolcall-fast": "no open weights linked",
     "sentence-transformers/all-minilm-l12-v2": "output is embeddings, not text",
     "sentence-transformers/all-minilm-l6-v2": "output is embeddings, not text",
     "sentence-transformers/all-mpnet-base-v2": "output is embeddings, not text",
@@ -3212,6 +3213,7 @@
     "tencent/hy4": "774.43B params > 130B",
     "tencent/hy4-flash": "no open weights linked",
     "tencent/hy4-preview": "779.96B params > 40B",
+    "tencent/hy4.1-flash": "220.26B params > 130B",
     "thedrummer/cydonia-24b-v4.1": "org 'thedrummer' not on allowlist",
     "thedrummer/skyfall-36b-v2": "org 'thedrummer' not on allowlist",
     "thedrummer/unslopnemo-12b": "org 'thedrummer' not on allowlist",
@@ -3486,6 +3488,7 @@
     "FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2": "community variant (uncensored/abliterated/...)",
     "j4n4/Vex-35B-A3B-CyberAgent": "finetune of InternScience/Agents-A1",
     "zai-org/GLM-5.3-Flash-BF16": "321.32B params > 130B",
-    "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)"
+    "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)",
+    "AtomicChat/Qwen4-35B-A3B-Uncensored-BF16": "community variant (uncensored/abliterated/...)"
   }
 }
