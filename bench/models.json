@@ -2975,6 +2975,7 @@
     "moonshotai/kimi-k3": "2779.93B params > 40B",
     "moonshotai/kimi-k3.1-pro": "no open weights linked",
     "moonshotai/kimi-k3.1-pro:tee": "2780.11B params > 130B",
+    "moonshotai/kimi-k3.2-flash": "no open weights linked",
     "moonshotai/kimi-k3:tee": "2779.93B params > 130B",
     "morph/morph-v3-fast": "no open weights linked",
     "morph/morph-v3-large": "no open weights linked",
@@ -3214,6 +3215,7 @@
     "tencent/hy4-flash": "no open weights linked",
     "tencent/hy4-preview": "779.96B params > 40B",
     "tencent/hy4.1-flash": "220.26B params > 130B",
+    "tencent/hy4.1-flash:tee": "220.26B params > 130B",
     "thedrummer/cydonia-24b-v4.1": "org 'thedrummer' not on allowlist",
     "thedrummer/skyfall-36b-v2": "org 'thedrummer' not on allowlist",
     "thedrummer/unslopnemo-12b": "org 'thedrummer' not on allowlist",
@@ -3489,6 +3491,11 @@
     "j4n4/Vex-35B-A3B-CyberAgent": "finetune of InternScience/Agents-A1",
     "zai-org/GLM-5.3-Flash-BF16": "321.32B params > 130B",
     "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)",
-    "AtomicChat/Qwen4-35B-A3B-Uncensored-BF16": "community variant (uncensored/abliterated/...)"
+    "AtomicChat/Qwen4-35B-A3B-Uncensored-BF16": "community variant (uncensored/abliterated/...)",
+    "nokeepai/Muse-Glimmer-1.5-30B-Unbound": "finetune of meta-models/Muse-Glimmer-1.5-30B",
+    "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored": "community variant (uncensored/abliterated/...)",
+    "ReadyArt/Vesper-31B-Nocturne": "finetune of google/gemma-4-31B-it",
+    "spellbreak/DeepSeek-V4.1-Flash-1214-uncensored": "community variant (uncensored/abliterated/...)",
+    "Nanbeige/Nanbeige4.3-3B": "finetune of Nanbeige/Nanbeige4.2-3B"
   }
 }
