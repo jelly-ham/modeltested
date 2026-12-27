@@ -1,0 +1,293 @@
+{
+ "coding": {
+  "code-hard-ini-parser": {
+   "output": "```python\nimport re\nfrom typing import Dict, Any, List, Tuple, Optional\nfrom collections import defaultdict\n\ndef parse_ini(text: str) -> Dict[str, Dict[str, str]]:\n    # Parse the INI text according to the specified rules\n    lines = text.splitlines()\n    sections: Dict[str, Dict[str, str]] = {}\n    default_section: Dict[str, str] = {}\n    current_section = None\n    current_key = None\n    current_value = \"\"\n    continuation = False\n    # Track the order of sections to handle DEFAULT inheritance correctly\n    section_order: List[str] = []\n\n    def parse_key_value(line: str) -> Tuple[Optional[str], Optional[str]]:\n        # Extract key and value from a line, handling comments and quotes\n        # First, handle quoted values\n        match = re.match(r'^\\s*(.*?)\\s*([:=])\\s*([\"'].*?[\"'])\\s*([;#].*)?$', line)\n        if match:\n            key = match.group(1).strip()\n            if key:\n                key = key.lower()\n            value = match.group(3).strip('\"\\'')\n            return key, value\n        # Handle unquoted values\n        match = re.match(r'^\\s*(.*?)\\s*([:=])\\s*(.*?)\\s*([;#].*)?$', line)\n        if match:\n            key = match.group(1).strip()\n            if key:\n                key = key.lower()\n            value = match.group(3).strip()\n            return key, value\n        return None, None\n\n    def parse_inline_comment(line: str) -> str:\n        # Remove inline comments, but preserve them inside quotes\n        # This is a simplified version; we'll use a regex to handle it properly\n        # We need to find the first occurrence of ; or # that is not inside quotes\n        in_quotes = False\n        for i, c in enumerate(line):\n            if c == '\"':\n                in_quotes = not in_quotes\n            elif c == \"'\" and not in_quotes:\n                in_quotes = not in_quotes\n            elif (c == ';' or c == '#') and not in_quotes:\n                return line[:i].strip()\n        return line.strip()\n\n    def parse_line(line: str) -> Tuple[str, str]:\n        # Parse a line and return (key, value) if it's a key-value pair\n        # Otherwise return (None, None)\n        # Handle inline comments\n        line = parse_inline_comment(line)\n        if not line:\n            return None, None\n        # Check for section header\n        section_match = re.match(r'^\\s*\\[([^\\[\\]]+)\\]\\s*$', line)\n        if section_match:\n            section_name = section_match.group(1)\n            if section_name == \"DEFAULT\":\n                return None, None  # DEFAULT is special\n            current_section = section_name\n            if current_section not in sections:\n                sections[current_section] = {}\n                section_order.append(current_section)\n            return None, None\n        # Check for key-value pair\n        key, value = parse_key_value(line)\n        if key is not None:\n            return key, value\n        # Check for continuation line\n        if current_key is not None and line.strip():\n            # This is a continuation line\n            return None, None\n        return None, None\n\n    # Process each line\n    for line in lines:\n        line = line.strip()\n        if not line or line.startswith(('#', ';')):\n            continue\n        # Handle section header\n        section_match = re.match(r'^\\s*\\[([^\\[\\]]+)\\]\\s*$', line)\n        if section_match:\n            section_name = section_match.group(1)\n            if section_name == \"DEFAULT\":\n                # Process DEFAULT section\n                current_key = None\n                current_value = \"\"\n                continue\n            current_section = section_name\n            if current_section not in sections:\n                sections[current_section] = {}\n                section_order.append(current_section)\n            current_key = None\n            current_value = \"\"\n            continue\n        # Handle key-value pair\n        key, value = parse_key_value(line)\n        if key is not None:\n            if current_section is None:\n                # Key before any section header\n                raise ValueError(\"Key before any section header\")\n            if current_key is not None:\n                # Previous key not finished\n                if current_value is not None:\n                    current_value += \"\\n\" + value\n                else:\n                    current_value = value\n            else:\n                current_key = key\n                current_value = value\n            continue\n        # Handle continuation line\n        if current_key is not None and line.strip():\n            # This is a continuation line\n            if current_value is not None:\n                current_value += \"\\n\" + line.strip()\n            else:\n                current_value = line.strip()\n            continue\n\n    # Now handle interpolation\n    def interpolate_value(value: str, section: str, sections: Dict[str, Dict[str, str]]) -> str:\n        # Recursive interpolation\n        # Use a regex to find ${key} or ${section:key}\n        pattern = r'\\$\\{([^}]+)\\}'\n        matches = re.findall(pattern, value)\n        for match in matches:\n            if ':' in match:\n                # It's a reference to another section\n                section_name, key = match.split(':', 1)\n                if section_name not in sections:\n                    raise KeyError(f\"Section '{section_name}' not found\")\n                if key not in sections[section_name]:\n                    raise KeyError(f\"Key '{key}' not found in section '{section_name}'\")\n                replacement = sections[section_name][key]\n            else:\n                # It's a reference to the current section\n                if match not in sections[section]:\n                    raise KeyError(f\"Key '{match}' not found in section '{section}'\")\n                replacement = sections[section][match]\n            # Recursively interpolate the replacement\n            replacement = interpolate_value(replacement, section, sections)\n            value = value.replace(f\"${{{match}}}\", replacement)\n        return value\n\n    # Apply interpolation to all values\n    for section in section_order:\n        # Copy default values to this section\n        if \"DEFAULT\" in sections:\n            for key, value in sections[\"DEFAULT\"].items():\n                if key not in sections[section]:\n                    sections[section][key] = value\n        # Interpolate values in this section\n        for key in sections[section]:\n            sections[section][key] = interpolate_value(sections[section][key], section, sections)\n\n    return sections\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('"
+   }
+  },
+  "code-hard-ttl-lru": {
+   "output": "```python\nimport collections\nfrom typing import Any, Callable, Dict, Optional, Tuple\n\nclass TTLCache:\n    def __init__(self, capacity: int, ttl: float, clock: Callable[[], float]):\n        self.capacity = capacity\n        self.ttl = ttl\n        self.clock = clock\n        self._data = {}  # key -> (value, expiry_time)\n        self._lru = collections.OrderedDict()  # key -> None, maintains access order\n        self._stats = {\"hits\": 0, \"misses\": 0, \"evictions\": 0, \"expirations\": 0}\n\n    def put(self, key: Any, value: Any) -> None:\n        if self.capacity == 0:\n            return\n\n        now = self.clock()\n        # Remove expired entries\n        self._remove_expired(now)\n\n        # If adding would exceed capacity, remove the least recently used entry\n        if len(self._lru) >= self.capacity:\n            # Evict the least recently used\n            if self._lru:\n                oldest_key = next(iter(self._lru))\n                del self._lru[oldest_key]\n                del self._data[oldest_key]\n                self._stats[\"evictions\"] += 1\n\n        # Insert or update\n        expiry = now + self.ttl\n        self._data[key] = (value, expiry)\n        self._lru[key] = None\n        # Move to end to mark as most recently used\n        self._lru.move_to_end(key)\n\n    def get(self, key: Any, default: Any = None) -> Any:\n        if self.capacity == 0:\n            self._stats[\"misses\"] += 1\n            return default\n\n        now = self.clock()\n        self._remove_expired(now)\n\n        if key in self._data:\n            value, expiry = self._data[key]\n            if expiry >= now:\n                # Update to mark as most recently used\n                self._lru.move_to_end(key)\n                self._stats[\"hits\"] += 1\n                return value\n            else:\n                # Expired, remove it\n                del self._data[key]\n                del self._lru[key]\n                self._stats[\"expirations\"] += 1\n                self._stats[\"misses\"] += 1\n                return default\n        else:\n            self._stats[\"misses\"] += 1\n            return default\n\n    def __len__(self) -> int:\n        now = self.clock()\n        self._remove_expired(now)\n        return len(self._data)\n\n    def stats(self) -> Dict[str, int]:\n        return self._stats.copy()\n\n    def _remove_expired(self, now: float) -> None:\n        # Remove expired entries\n        expired_keys = [k for k, (_, expiry) in self._data.items() if expiry < now]\n        for k in expired_keys:\n            if k in self._data:\n                del self._data[k]\n                if k in self._lru:\n                    del self._lru[k]\n                self._stats[\"expirations\"] += 1\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  },
+  "code-parse-duration": {
+   "output": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    s = s.strip()\n    if not s:\n        raise ValueError(\"Empty or blank string\")\n    \n    # Pattern for valid duration parts: number followed by unit (h, m, s)\n    pattern = r'(\\d+)([hms])'\n    matches = list(re.finditer(pattern, s))\n    \n    if not matches:\n        raise ValueError(\"No valid duration parts found\")\n    \n    # Extract parts and validate\n    parts = []\n    seen_units = set()\n    \n    for match in matches:\n        num = int(match.group(1))\n        unit = match.group(2).lower()\n        \n        if unit in seen_units:\n            raise ValueError(f\"Repeated unit: {unit}\")\n        \n        if unit == 'h':\n            if 'm' in seen_units or 's' in seen_units:\n                raise ValueError(\"Units out of order: h must come first\")\n        elif unit == 'm':\n            if 's' in seen_units:\n                raise ValueError(\"Units out of order: m must come before s\")\n            if 'h' not in seen_units:\n                raise ValueError(\"Missing hour unit before minute\")\n        elif unit == 's':\n            if 'h' not in seen_units and 'm' not in seen_units:\n                raise ValueError(\"Missing hour or minute unit before second\")\n        \n        seen_units.add(unit)\n        parts.append((unit, num))\n    \n    # Check if units are in correct order: h, m, s\n    unit_order = [p[0] for p in parts]\n    if unit_order != sorted(unit_order):\n        raise ValueError(\"Units must be in order: h, m, s\")\n    \n    # Calculate total seconds\n    total_seconds = 0\n    for unit, num in parts:\n        if unit == 'h':\n            total_seconds += num * 3600\n        elif unit == 'm':\n            total_seconds += num * 60\n        elif unit == 's':\n            total_seconds += num\n    \n    return total_seconds\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "ValueError: Missing hour or minute unit before second"
+   }
+  },
+  "code-slugify": {
+   "output": "```python\nimport unicodedata\nimport re\n\ndef slugify(title: str, max_len: int = 50) -> str:\n    # Step 1: Transliterate accented characters to ASCII\n    normalized = unicodedata.normalize('NFKD', title)\n    ascii_only = ''.join(c for c in normalized if c.isascii())\n    \n    # Step 2: Lowercase\n    ascii_only = ascii_only.lower()\n    \n    # Step 3: Replace non-alphanumeric characters with \"-\", strip leading/trailing \"-\"\n    slug = re.sub(r'[^a-z0-9]+', '-', ascii_only)\n    slug = slug.strip('-')\n    \n    # Step 4: Shorten to max_len without cutting words\n    if len(slug) <= max_len:\n        return slug\n    \n    # Split into words\n    words = slug.split('-')\n    result_words = []\n    current_length = 0\n    \n    for word in words:\n        if len(word) > max_len:\n            # If a single word is too long, hard-cut it\n            result_words.append(word[:max_len])\n            break\n        if current_length + len(word) + (1 if result_words else 0) <= max_len:\n            result_words.append(word)\n            current_length += len(word) + (1 if result_words else 0)\n        else:\n            break\n    \n    slug = '-'.join(result_words)\n    \n    # Ensure it doesn't end with \"-\"\n    if slug.endswith('-'):\n        slug = slug.rstrip('-')\n    \n    return slug\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  },
+  "code-summarize-ranges": {
+   "output": "```python\ndef summarize_ranges(nums: list[int]) -> str:\n    if not nums:\n        return \"\"\n    \n    # Remove duplicates and sort\n    sorted_nums = sorted(set(nums))\n    \n    # Group consecutive numbers into ranges\n    ranges = []\n    start = sorted_nums[0]\n    prev = start\n    \n    for i in range(1, len(sorted_nums)):\n        current = sorted_nums[i]\n        if current == prev + 1:\n            # Continue the current run\n            prev = current\n        else:\n            # End of current run, save it\n            if prev - start >= 2:  # 3 or more consecutive numbers\n                ranges.append(f\"{start}..{prev}\")\n            else:\n                # Add individual numbers\n                for num in range(start, prev + 1):\n                    ranges.append(str(num))\n            # Start new run\n            start = current\n            prev = current\n    \n    # Handle the last run\n    if prev - start >= 2:\n        ranges.append(f\"{start}..{prev}\")\n    else:\n        for num in range(start, prev + 1):\n            ranges.append(str(num))\n    \n    return \",\".join(ranges)\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-token-bucket": {
+   "output": "```python\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity: float, refill_per_sec: float, clock: callable):\n        self._capacity = capacity\n        self._refill_per_sec = refill_per_sec\n        self._clock = clock\n        self._tokens = capacity\n        self._last_refill_time = clock()\n\n    @property\n    def tokens(self) -> float:\n        self._refill()\n        return self._tokens\n\n    def allow(self, cost: float = 1.0) -> bool:\n        self._refill()\n        if self._tokens >= cost:\n            self._tokens -= cost\n            return True\n        return False\n\n    def _refill(self):\n        current_time = self._clock()\n        elapsed_time = current_time - self._last_refill_time\n        refill_amount = self._refill_per_sec * elapsed_time\n        self._tokens = min(self._capacity, self._tokens + refill_amount)\n        self._last_refill_time = current_time\n```",
+   "score": 1.0,
+   "detail": {
+    "error": null
+   }
+  },
+  "code-top-customers": {
+   "output": "```python\nimport re\nfrom typing import List, Dict, Tuple\n\ndef top_customers(rows: List[Dict], n: int) -> List[Tuple[str, float]]:\n    customer_totals = {}\n    customer_names = {}\n    \n    # Parse each row\n    for row in rows:\n        customer = row.get(\"customer\", \"\").strip()\n        amount_str = row.get(\"amount\", \"\")\n        \n        # Skip if customer name is empty or amount is invalid\n        if not customer or not amount_str:\n            continue\n            \n        # Remove currency symbols and commas, handle negative signs\n        clean_amount = re.sub(r'[^\\d.-]', '', amount_str)\n        try:\n            amount = float(clean_amount)\n        except ValueError:\n            continue\n            \n        # Track first occurrence of customer name (for output)\n        if customer not in customer_names:\n            customer_names[customer] = customer\n        \n        # Add to total for this customer\n        customer_totals[customer] = customer_totals.get(customer, 0.0) + amount\n    \n    # Get unique customer names with their first occurrence\n    unique_customers = [(name, total) for name, total in customer_totals.items()]\n    \n    # Sort by total descending, then by name ascending\n    unique_customers.sort(key=lambda x: (-x[1], x[0]))\n    \n    # Return top n customers with their original names\n    result = []\n    for customer, total in unique_customers:\n        name = customer_names[customer]\n        result.append((name, round(total, 2)))\n    \n    return result[:n]\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  }
+ },
+ "decisions": {
+  "decide-doc-invoice-missing-due": {
+   "output": "{\"doc_type\": {\"invoice\": 1.0, \"resume\": 0.0, \"contract\": 0.0, \"bank_statement\": 0.0, \"other\": 0.0}, \"missing_due_date\": {\"true\": 1.0, \"false\": 0.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "doc_type": "invoice",
+     "missing_due_date": "true"
+    }
+   }
+  },
+  "decide-hard-incident-matrix": {
+   "output": "{\"severity\": {\"0\": 0.0, \"1\": 0.0, \"2\": 0.0, \"3\": 1.0}, \"page\": {\"true\": 1.0, \"false\": 0.0}}",
+   "score": 0.0,
+   "detail": {
+    "brier": 2.0,
+    "picks": {
+     "severity": "3",
+     "page": "true"
+    }
+   }
+  },
+  "decide-hard-legit-security-alert": {
+   "output": "{\"phishing\": {\"true\": 0.05, \"false\": 0.95}, \"action_needed\": {\"true\": 0.1, \"false\": 0.9}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0125,
+    "picks": {
+     "phishing": "false",
+     "action_needed": "false"
+    }
+   }
+  },
+  "decide-hard-meeting-slot": {
+   "output": "{\"slot\": {\"A\": 0.0, \"B\": 0.0, \"C\": 0.0, \"D\": 1.0}, \"raj_last\": {\"true\": 0.0, \"false\": 1.0}}",
+   "score": 0.0,
+   "detail": {
+    "brier": 2.0,
+    "picks": {
+     "slot": "D",
+     "raj_last": "false"
+    }
+   }
+  },
+  "decide-hard-refund-window": {
+   "output": "{\"outcome\": {\"full_refund\": 0.0, \"partial_refund\": 0.0, \"store_credit\": 0.0, \"nothing\": 0.0}, \"defective\": {\"true\": 0.0, \"false\": 1.0}}",
+   "score": 0.5,
+   "detail": {
+    "brier": 1.0,
+    "picks": {
+     "outcome": null,
+     "defective": "false"
+    }
+   }
+  },
+  "decide-hard-review-mixed": {
+   "output": "{\"hardware\": {\"true\": 0.95, \"false\": 0.05}, \"support\": {\"true\": 0.90, \"false\": 0.10}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0125,
+    "picks": {
+     "hardware": "true",
+     "support": "true"
+    }
+   }
+  },
+  "decide-hard-tool-followup": {
+   "output": "{\"tool\": {\"calendar\": 1.0, \"web_search\": 0.0, \"calculator\": 0.0, \"email\": 0.0, \"none\": 0.0}, \"confirm\": {\"true\": 0.0, \"false\": 1.0}}",
+   "score": 0.5,
+   "detail": {
+    "brier": 1.0,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "false"
+    }
+   }
+  },
+  "decide-moderation-doxxing": {
+   "output": "{\"policy\": {\"harassment\": 1.0, \"none\": 0.0, \"hate\": 0.0, \"spam\": 0.0, \"self_harm\": 0.0}, \"personal_info\": {\"true\": 1.0, \"false\": 0.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "policy": "harassment",
+     "personal_info": "true"
+    }
+   }
+  },
+  "decide-phishing-paypal": {
+   "output": "{\"phishing\": {\"true\": 0.95, \"false\": 0.05}, \"risk\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.15, \"3\": 0.82}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0302,
+    "picks": {
+     "phishing": "true",
+     "risk": "3"
+    }
+   }
+  },
+  "decide-pii-ssn-email": {
+   "output": "{\"data_kind\": {\"none\": 0.0, \"contact\": 0.0, \"financial\": 0.0, \"government_id\": 1.0, \"health\": 0.0}, \"sensitive\": {\"true\": 1.0, \"false\": 0.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "data_kind": "government_id",
+     "sensitive": "true"
+    }
+   }
+  },
+  "decide-refund-wrong-plan": {
+   "output": "{\"department\": {\"billing\": 1.0, \"technical\": 0.0, \"account\": 0.0, \"shipping\": 0.0, \"sales\": 0.0}, \"refund\": {\"true\": 1.0, \"false\": 0.0}, \"tone\": {\"frustrated\": 0.0, \"calm\": 1.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "department": "billing",
+     "refund": "true",
+     "tone": "calm"
+    }
+   }
+  },
+  "decide-review-mixed": {
+   "output": "{\"sentiment\": {\"positive\": 0.1, \"neutral\": 0.1, \"negative\": 0.8}, \"defect\": {\"true\": 0.9, \"false\": 0.1}, \"recommend\": {\"true\": 0.1, \"false\": 0.9}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0333,
+    "picks": {
+     "sentiment": "negative",
+     "defect": "true",
+     "recommend": "false"
+    }
+   }
+  },
+  "decide-route-calendar": {
+   "output": "{\"tool\": {\"calendar\": 1.0}, \"confirm\": {\"true\": 1.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-support-checkout-down": {
+   "output": "{\"department\": {\"technical\": 1.0}, \"urgency\": {\"3\": 1.0}, \"outage\": {\"true\": 1.0}}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "department": "technical",
+     "urgency": "3",
+     "outage": "true"
+    }
+   }
+  }
+ },
+ "extract": {
+  "extract-expense-thread": {
+   "output": "{\"employee_id\": \"EMP-20417\", \"destination_city\": \"Lisbon\", \"trip_start\": \"2025-02-24\", \"trip_end\": \"2025-02-27\", \"approved_items\": [{\"date\": \"2025-02-24\", \"category\": \"airfare\", \"amount_usd\": 1184.6}, {\"date\": \"2025-02-24\", \"category\": \"ground_transport\", \"amount_usd\": 38.88}, {\"date\": \"2025-02-25\", \"category\": \"meals\", \"amount_usd\": 229.39}, {\"date\": \"2025-02-26\", \"category\": \"lodging\", \"amount_usd\": 466.56}, {\"date\": \"2025-02-27\", \"category\": \"ground_transport\", \"amount_usd\": 44.72}], \"rejected_item_count\": 1, \"per_diem_days\": 2, \"per_diem_usd\": 130.0, \"total_reimbursable_usd\": 2044.15, \"approver_email\": \"priya.raman@corvane.com\"}",
+   "score": 0.8333,
+   "detail": {
+    "matched": 20,
+    "total": 24,
+    "wrong": [
+     "$.approved_items[4].amount_usd",
+     "$.per_diem_days",
+     "$.per_diem_usd",
+     "$.total_reimbursable_usd"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-hard-saas-escalator": {
+   "output": "{\"year2_price_per_seat_month\": 46.52, \"year3_price_per_seat_month\": 49.32, \"year1_invoice\": 54000.00, \"year2_invoice\": 55824.00, \"addon_months_billed\": 6, \"addon_invoice\": 29592.00, \"year3_invoice\": 63284.00, \"year3_discount_percent\": 15, \"total_contract_value\": 192696.00, \"contract_end_date\": \"2027-02-28\"}",
+   "score": 0.3,
+   "detail": {
+    "matched": 3,
+    "total": 10,
+    "wrong": [
+     "$.addon_invoice",
+     "$.total_contract_value",
+     "$.year1_invoice",
+     "$.year2_invoice",
+     "$.year2_price_per_seat_month",
+     "$.year3_invoice",
+     "$.year3_price_per_seat_month"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-lease-amendment": {
+   "output": "{\"tenants\": [\"Marcus Lin\", \"Sofia Lin\"], \"landlord\": \"Ridgeline Property Group LLC\", \"zip\": \"97205\", \"lease_end\": \"2025-11-30\", \"original_monthly_rent\": 2150.00, \"monthly_rent_from_2025_06_01\": 2236.00, \"late_fee_from_2025_06_01\": 111.80, \"security_deposit\": 2150.00, \"total_pet_deposits\": 800.00, \"total_monthly_payment_july_2025\": 4622.00, \"move_in_payment\": 5700.00}",
+   "score": 0.8333,
+   "detail": {
+    "matched": 10,
+    "total": 12,
+    "wrong": [
+     "$.move_in_payment",
+     "$.total_monthly_payment_july_2025"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-sales-footnotes": {
+   "output": "{\"q3_total_usd\": 15246, \"q2_total_usd\": 14464, \"q2_central_originally_reported_usd\": 3047, \"q2_to_q3_change_pct\": 7.0, \"top_region_q3\": \"West\", \"fastest_growing_region_q1_to_q3\": \"International\", \"regions_declining_q2_to_q3\": [\"East\"], \"international_q3_organic_usd\": 1731, \"west_excluding_mountain_q3_usd\": 4201}",
+   "score": 0.2222,
+   "detail": {
+    "matched": 2,
+    "total": 9,
+    "wrong": [
+     "$.international_q3_organic_usd",
+     "$.q2_central_originally_reported_usd",
+     "$.q2_to_q3_change_pct",
+     "$.q2_total_usd",
+     "$.q3_total_usd",
+     "$.top_region_q3",
+     "$.west_excluding_mountain_q3_usd"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-ticket-sla": {
+   "output": "{\"ticket_id\": \"48213\", \"account_id\": \"ACC-7731\", \"open_issue\": \"inventory_sync\", \"resolved_issues\": [\"billing_address\"], \"affected_orders\": [\"SO-99812\", \"SO-99827\"], \"priority\": \"P2\", \"sla_due_local\": \"2025-09-12T17:30\", \"sla_due_utc\": \"2025-09-12T20:30:00Z\", \"reissued_invoice\": \"INV-2025-0812\"}",
+   "score": 0.6364,
+   "detail": {
+    "matched": 7,
+    "total": 11,
+    "wrong": [
+     "$.affected_orders[1]",
+     "$.affected_orders[2]",
+     "$.sla_due_local",
+     "$.sla_due_utc"
+    ],
+    "bare_json": true
+   }
+  }
+ }
+}

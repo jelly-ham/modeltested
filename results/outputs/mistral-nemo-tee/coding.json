@@ -1,0 +1,51 @@
+{
+ "code-hard-ini-parser": {
+  "output": "```python\nimport re\nfrom typing import Dict, Any\n\ndef parse_ini(text: str) -> Dict[str, Dict[str, str]]:\n    sections: Dict[str, Dict[str, str]] = {}\n    current_section: str = 'DEFAULT'\n    current_key: str = ''\n    current_value: List[str] = []\n\n    def interpolate(value: str) -> str:\n        def repl(match: re.Match) -> str:\n            key = match.group(1)\n            if key.startswith(':'):\n                section, key = key.split(':', 1)\n                return sections[section.upper()][key.lower()]\n            else:\n                return sections[current_section][key.lower()]\n        return re.sub(r'\\${([^}]+)}', repl, value)\n\n    def add_key_value(key: str, value: str) -> None:\n        if key in sections[current_section]:\n            return\n        sections[current_section][key.lower()] = interpolate(value)\n\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith((';', '#')):\n            continue\n        match = re.match(r'\\[([^\\]]+)\\]', line)\n        if match:\n            current_section = match.group(1).upper()\n            if current_section not in sections:\n                sections[current_section] = {}\n            if current_key:\n                add_key_value(current_key, '\\n'.join(current_value))\n                current_key = ''\n                current_value = []\n            continue\n        match = re.match(r'(\\S+)\\s*(=|:)\\s*(.*)', line)\n        if not match:\n            raise ValueError(f'Malformed line: {line}')\n        key, _, value = match.groups()\n        key = key.lower()\n        if key in sections[current_section]:\n            continue\n        if current_key:\n            current_value.append(value)\n        else:\n            current_key = key\n            current_value = [value]\n    if current_key:\n        add_key_value(current_key, '\\n'.join(current_value))\n\n    for section in sections:\n        if section != 'DEFAULT':\n            for key, value in sections['DEFAULT'].items():\n                if key not in sections[section]:\n                    sections[section][key] = value\n\n    return sections\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "ValueError: Malformed line: second line"
+  }
+ },
+ "code-hard-ttl-lru": {
+  "output": "```python\nfrom collections import OrderedDict\nfrom time import perf_counter\n\nclass TTLCache:\n    def __init__(self, capacity: int, ttl: float, clock: callable):\n        self.capacity = capacity\n        self.ttl = ttl\n        self.clock = clock\n        self.cache = OrderedDict()\n        self.stats = {\"hits\": 0, \"misses\": 0, \"evictions\": 0, \"expirations\": 0}\n\n    def put(self, key, value):\n        now = self.clock()\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            self.cache[key] = (now + self.ttl, value)\n        else:\n            if self.capacity > 0:\n                self.evict_until_capacity()\n            self.cache[key] = (now + self.ttl, value)\n\n    def get(self, key, default=None):\n        now = self.clock()\n        if key in self.cache:\n            expiry, value = self.cache[key]\n            if now < expiry:\n                self.cache.move_to_end(key)\n                self.stats[\"hits\"] += 1\n                return value\n            else:\n                del self.cache[key]\n                self.stats[\"expirations\"] += 1\n        else:\n            self.stats[\"misses\"] += 1\n        return default\n\n    def __len__(self):\n        now = self.clock()\n        return sum(1 for expiry, _ in self.cache.values() if now < expiry)\n\n    def stats(self):\n        return self.stats\n\n    def evict_until_capacity(self):\n        now = self.clock()\n        while len(self.cache) > self.capacity:\n            key = next(iter(self.cache))\n            del self.cache[key]\n            self.stats[\"evictions\"] += 1\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "AssertionError"
+  }
+ },
+ "code-parse-duration": {
+  "output": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    if not s.strip():\n        raise ValueError(\"Empty/blank string\")\n\n    units = {'h': 3600, 'm': 60, 's': 1}\n    pattern = r'(\\d+)([hms])'\n\n    match = re.match(pattern, s)\n    if not match:\n        raise ValueError(\"Invalid duration format\")\n\n    total_seconds = 0\n    while match:\n        num, unit = match.groups()\n        if int(num) < 0:\n            raise ValueError(\"Negative numbers are not allowed\")\n        if unit.lower() not in units:\n            raise ValueError(f\"Unknown unit '{unit}'\")\n        total_seconds += int(num) * units[unit.lower()]\n        match = re.match(pattern, s[match.end():])\n\n    if 'h' in s.lower() and 'm' in s.lower() and 's' in s.lower():\n        raise ValueError(\"Units must appear in the order h, m, s and each at most once\")\n\n    return total_seconds\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "timeout"
+  }
+ },
+ "code-slugify": {
+  "output": "```python\nimport unicodedata\n\ndef slugify(title: str, max_len: int = 50) -> str:\n    # 1. Transliterate accented characters to ASCII and drop any other non-ASCII characters\n    title = unicodedata.normalize('NFKD', title).encode('ascii', 'ignore').decode('ascii')\n\n    # 2. Lowercase\n    title = title.lower()\n\n    # 3. Replace every run of characters other than a-z and 0-9 with a single \"-\", and strip leading/trailing \"-\"\n    title = ''.join(['-' if c.isalnum() else c for c in title]).strip('-')\n\n    # 4. If the slug is longer than max_len, shorten it without cutting a word\n    words = title.split('-')\n    if len('-'.join(words)) > max_len:\n        for i, word in enumerate(words):\n            if len('-'.join(words[:i+1])) > max_len:\n                if len(word) > max_len:\n                    word = word[:max_len]\n                break\n        title = '-'.join(words[:i+1])\n\n    # 5. The result never ends with \"-\"\n    if title.endswith('-'):\n        title = title[:-1]\n\n    return title\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "AssertionError"
+  }
+ },
+ "code-summarize-ranges": {
+  "output": "```python\ndef summarize_ranges(nums: list[int]) -> str:\n    nums = sorted(set(nums))\n    result = []\n    i = 0\n    while i < len(nums):\n        start = nums[i]\n        while i + 1 < len(nums) and nums[i] + 1 == nums[i + 1]:\n            i += 1\n        if i == len(nums) - 1 or nums[i] + 1 != nums[i + 1]:\n            result.append(str(start) if i == 0 or i == len(nums) - 1 else f\"{start}..{nums[i]}\")\n        i += 1\n    return \",\".join(result)\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "AssertionError"
+  }
+ },
+ "code-token-bucket": {
+  "output": "```python\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity: float, refill_per_sec: float, clock: callable):\n        self.capacity = capacity\n        self.refill_per_sec = refill_per_sec\n        self.clock = clock\n        self.tokens = capacity\n        self.last_refill_time = self.clock()\n\n    def allow(self, cost: float = 1) -> bool:\n        self.refill()\n        if self.tokens >= cost:\n            self.tokens -= cost\n            return True\n        return False\n\n    @property\n    def tokens(self) -> float:\n        self.refill()\n        return self._tokens\n\n    def refill(self) -> None:\n        elapsed_time = self.clock() - self.last_refill_time\n        refilled_tokens = min(elapsed_time * self.refill_per_sec, self.capacity - self._tokens)\n        self._tokens += refilled_tokens\n        self.last_refill_time = self.clock()\n\n    _tokens = property(tokens)\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "AttributeError: property 'tokens' of 'TokenBucket' object has no setter"
+  }
+ },
+ "code-top-customers": {
+  "output": "```python\nfrom decimal import Decimal, InvalidOperation\nfrom typing import List, Tuple\n\ndef top_customers(rows: List[dict], n: int) -> List[Tuple[str, float]]:\n    customers = {}\n    for row in rows:\n        name = row.get('customer', '').strip()\n        if not name:\n            continue\n        try:\n            amount = Decimal(row['amount'].replace(',', ''))\n        except InvalidOperation:\n            continue\n        if name not in customers:\n            customers[name] = 0\n        customers[name] += amount\n\n    top_customers = sorted(customers.items(), key=lambda x: (-x[1], x[0]))\n    return top_customers[:n]\n```",
+  "score": 0.0,
+  "detail": {
+   "error": "AssertionError"
+  }
+ }
+}

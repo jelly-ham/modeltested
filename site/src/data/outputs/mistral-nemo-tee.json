@@ -1,0 +1,300 @@
+{
+ "coding": {
+  "code-hard-ini-parser": {
+   "output": "```python\nimport re\nfrom typing import Dict, Any\n\ndef parse_ini(text: str) -> Dict[str, Dict[str, str]]:\n    sections: Dict[str, Dict[str, str]] = {}\n    current_section: str = 'DEFAULT'\n    current_key: str = ''\n    current_value: List[str] = []\n\n    def interpolate(value: str) -> str:\n        def repl(match: re.Match) -> str:\n            key = match.group(1)\n            if key.startswith(':'):\n                section, key = key.split(':', 1)\n                return sections[section.upper()][key.lower()]\n            else:\n                return sections[current_section][key.lower()]\n        return re.sub(r'\\${([^}]+)}', repl, value)\n\n    def add_key_value(key: str, value: str) -> None:\n        if key in sections[current_section]:\n            return\n        sections[current_section][key.lower()] = interpolate(value)\n\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith((';', '#')):\n            continue\n        match = re.match(r'\\[([^\\]]+)\\]', line)\n        if match:\n            current_section = match.group(1).upper()\n            if current_section not in sections:\n                sections[current_section] = {}\n            if current_key:\n                add_key_value(current_key, '\\n'.join(current_value))\n                current_key = ''\n                current_value = []\n            continue\n        match = re.match(r'(\\S+)\\s*(=|:)\\s*(.*)', line)\n        if not match:\n            raise ValueError(f'Malformed line: {line}')\n        key, _, value = match.groups()\n        key = key.lower()\n        if key in sections[current_section]:\n            continue\n        if current_key:\n            current_value.append(value)\n        else:\n            current_key = key\n            current_value = [value]\n    if current_key:\n        add_key_value(current_key, '\\n'.join(current_value))\n\n    for section in sections:\n        if section != 'DEFAULT':\n            for key, value in sections['DEFAULT'].items():\n                if key not in sections[section]:\n                    sections[section][key] = value\n\n    return sections\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "ValueError: Malformed line: second line"
+   }
+  },
+  "code-hard-ttl-lru": {
+   "output": "```python\nfrom collections import OrderedDict\nfrom time import perf_counter\n\nclass TTLCache:\n    def __init__(self, capacity: int, ttl: float, clock: callable):\n        self.capacity = capacity\n        self.ttl = ttl\n        self.clock = clock\n        self.cache = OrderedDict()\n        self.stats = {\"hits\": 0, \"misses\": 0, \"evictions\": 0, \"expirations\": 0}\n\n    def put(self, key, value):\n        now = self.clock()\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            self.cache[key] = (now + self.ttl, value)\n        else:\n            if self.capacity > 0:\n                self.evict_until_capacity()\n            self.cache[key] = (now + self.ttl, value)\n\n    def get(self, key, default=None):\n        now = self.clock()\n        if key in self.cache:\n            expiry, value = self.cache[key]\n            if now < expiry:\n                self.cache.move_to_end(key)\n                self.stats[\"hits\"] += 1\n                return value\n            else:\n                del self.cache[key]\n                self.stats[\"expirations\"] += 1\n        else:\n            self.stats[\"misses\"] += 1\n        return default\n\n    def __len__(self):\n        now = self.clock()\n        return sum(1 for expiry, _ in self.cache.values() if now < expiry)\n\n    def stats(self):\n        return self.stats\n\n    def evict_until_capacity(self):\n        now = self.clock()\n        while len(self.cache) > self.capacity:\n            key = next(iter(self.cache))\n            del self.cache[key]\n            self.stats[\"evictions\"] += 1\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  },
+  "code-parse-duration": {
+   "output": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    if not s.strip():\n        raise ValueError(\"Empty/blank string\")\n\n    units = {'h': 3600, 'm': 60, 's': 1}\n    pattern = r'(\\d+)([hms])'\n\n    match = re.match(pattern, s)\n    if not match:\n        raise ValueError(\"Invalid duration format\")\n\n    total_seconds = 0\n    while match:\n        num, unit = match.groups()\n        if int(num) < 0:\n            raise ValueError(\"Negative numbers are not allowed\")\n        if unit.lower() not in units:\n            raise ValueError(f\"Unknown unit '{unit}'\")\n        total_seconds += int(num) * units[unit.lower()]\n        match = re.match(pattern, s[match.end():])\n\n    if 'h' in s.lower() and 'm' in s.lower() and 's' in s.lower():\n        raise ValueError(\"Units must appear in the order h, m, s and each at most once\")\n\n    return total_seconds\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "timeout"
+   }
+  },
+  "code-slugify": {
+   "output": "```python\nimport unicodedata\n\ndef slugify(title: str, max_len: int = 50) -> str:\n    # 1. Transliterate accented characters to ASCII and drop any other non-ASCII characters\n    title = unicodedata.normalize('NFKD', title).encode('ascii', 'ignore').decode('ascii')\n\n    # 2. Lowercase\n    title = title.lower()\n\n    # 3. Replace every run of characters other than a-z and 0-9 with a single \"-\", and strip leading/trailing \"-\"\n    title = ''.join(['-' if c.isalnum() else c for c in title]).strip('-')\n\n    # 4. If the slug is longer than max_len, shorten it without cutting a word\n    words = title.split('-')\n    if len('-'.join(words)) > max_len:\n        for i, word in enumerate(words):\n            if len('-'.join(words[:i+1])) > max_len:\n                if len(word) > max_len:\n                    word = word[:max_len]\n                break\n        title = '-'.join(words[:i+1])\n\n    # 5. The result never ends with \"-\"\n    if title.endswith('-'):\n        title = title[:-1]\n\n    return title\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  },
+  "code-summarize-ranges": {
+   "output": "```python\ndef summarize_ranges(nums: list[int]) -> str:\n    nums = sorted(set(nums))\n    result = []\n    i = 0\n    while i < len(nums):\n        start = nums[i]\n        while i + 1 < len(nums) and nums[i] + 1 == nums[i + 1]:\n            i += 1\n        if i == len(nums) - 1 or nums[i] + 1 != nums[i + 1]:\n            result.append(str(start) if i == 0 or i == len(nums) - 1 else f\"{start}..{nums[i]}\")\n        i += 1\n    return \",\".join(result)\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  },
+  "code-token-bucket": {
+   "output": "```python\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity: float, refill_per_sec: float, clock: callable):\n        self.capacity = capacity\n        self.refill_per_sec = refill_per_sec\n        self.clock = clock\n        self.tokens = capacity\n        self.last_refill_time = self.clock()\n\n    def allow(self, cost: float = 1) -> bool:\n        self.refill()\n        if self.tokens >= cost:\n            self.tokens -= cost\n            return True\n        return False\n\n    @property\n    def tokens(self) -> float:\n        self.refill()\n        return self._tokens\n\n    def refill(self) -> None:\n        elapsed_time = self.clock() - self.last_refill_time\n        refilled_tokens = min(elapsed_time * self.refill_per_sec, self.capacity - self._tokens)\n        self._tokens += refilled_tokens\n        self.last_refill_time = self.clock()\n\n    _tokens = property(tokens)\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AttributeError: property 'tokens' of 'TokenBucket' object has no setter"
+   }
+  },
+  "code-top-customers": {
+   "output": "```python\nfrom decimal import Decimal, InvalidOperation\nfrom typing import List, Tuple\n\ndef top_customers(rows: List[dict], n: int) -> List[Tuple[str, float]]:\n    customers = {}\n    for row in rows:\n        name = row.get('customer', '').strip()\n        if not name:\n            continue\n        try:\n            amount = Decimal(row['amount'].replace(',', ''))\n        except InvalidOperation:\n            continue\n        if name not in customers:\n            customers[name] = 0\n        customers[name] += amount\n\n    top_customers = sorted(customers.items(), key=lambda x: (-x[1], x[0]))\n    return top_customers[:n]\n```",
+   "score": 0.0,
+   "detail": {
+    "error": "AssertionError"
+   }
+  }
+ },
+ "decisions": {
+  "decide-doc-invoice-missing-due": {
+   "output": "{\n  \"doc_type\": {\n    \"invoice\": 1.0,\n    \"resume\": 0.0,\n    \"contract\": 0.0,\n    \"bank_statement\": 0.0,\n    \"other\": 0.0\n  },\n  \"missing_due_date\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "doc_type": "invoice",
+     "missing_due_date": "true"
+    }
+   }
+  },
+  "decide-hard-incident-matrix": {
+   "output": "{\n  \"severity\": {\n    \"0\": 0.0,\n    \"1\": 0.4,\n    \"2\": 0.6,\n    \"3\": 0.0\n  },\n  \"page\": {\n    \"true\": 0.8,\n    \"false\": 0.2\n  }\n}",
+   "score": 0.0,
+   "detail": {
+    "brier": 1.0,
+    "picks": {
+     "severity": "2",
+     "page": "true"
+    }
+   }
+  },
+  "decide-hard-legit-security-alert": {
+   "output": "{\n  \"phishing\": {\n    \"true\": 0.0,\n    \"false\": 1.0\n  },\n  \"action_needed\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 0.5,
+   "detail": {
+    "brier": 1.0,
+    "picks": {
+     "phishing": "false",
+     "action_needed": "true"
+    }
+   }
+  },
+  "decide-hard-meeting-slot": {
+   "output": "{\n  \"slot\": {\n    \"A\": 0.0,\n    \"B\": 0.0,\n    \"C\": 1.0,\n    \"D\": 0.0\n  },\n  \"raj_last\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 0.5,
+   "detail": {
+    "brier": 1.0,
+    "picks": {
+     "slot": "C",
+     "raj_last": "true"
+    }
+   }
+  },
+  "decide-hard-refund-window": {
+   "output": "{\n  \"outcome\": {\n    \"full_refund\": 0.0,\n    \"partial_refund\": 0.0,\n    \"store_credit\": 1.0,\n    \"nothing\": 0.0\n  },\n  \"defective\": {\n    \"true\": 0.0,\n    \"false\": 1.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "outcome": "store_credit",
+     "defective": "false"
+    }
+   }
+  },
+  "decide-hard-review-mixed": {
+   "output": "{\n  \"hardware\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  },\n  \"support\": {\n    \"true\": 0.9,\n    \"false\": 0.1\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.01,
+    "picks": {
+     "hardware": "true",
+     "support": "true"
+    }
+   }
+  },
+  "decide-hard-tool-followup": {
+   "output": "{\n  \"tool\": {\n    \"calendar\": 1.0\n  },\n  \"confirm\": {\n    \"true\": 1.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-moderation-doxxing": {
+   "output": "{\n  \"policy\": {\n    \"none\": 0.0,\n    \"harassment\": 0.9,\n    \"hate\": 0.0,\n    \"spam\": 0.0,\n    \"self_harm\": 0.0\n  },\n  \"personal_info\": {\n    \"true\": 0.8,\n    \"false\": 0.2\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.04,
+    "picks": {
+     "policy": "harassment",
+     "personal_info": "true"
+    }
+   }
+  },
+  "decide-phishing-paypal": {
+   "output": "{\n  \"phishing\": {\n    \"true\": 0.95,\n    \"false\": 0.05\n  },\n  \"risk\": {\n    \"0\": 0.05,\n    \"1\": 0.1,\n    \"2\": 0.7,\n    \"3\": 0.15\n  }\n}",
+   "score": 0.5,
+   "detail": {
+    "brier": 0.615,
+    "picks": {
+     "phishing": "true",
+     "risk": "2"
+    }
+   }
+  },
+  "decide-pii-ssn-email": {
+   "output": "{\n  \"data_kind\": {\n    \"none\": 0.0,\n    \"contact\": 0.0,\n    \"financial\": 0.0,\n    \"government_id\": 1.0,\n    \"health\": 0.0\n  },\n  \"sensitive\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "data_kind": "government_id",
+     "sensitive": "true"
+    }
+   }
+  },
+  "decide-refund-wrong-plan": {
+   "output": "{\n  \"department\": {\n    \"billing\": 0.9,\n    \"technical\": 0.1,\n    \"account\": 0,\n    \"shipping\": 0,\n    \"sales\": 0\n  },\n  \"refund\": {\n    \"true\": 1,\n    \"false\": 0\n  },\n  \"tone\": {\n    \"frustrated\": 0.2,\n    \"calm\": 0.8\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0333,
+    "picks": {
+     "department": "billing",
+     "refund": "true",
+     "tone": "calm"
+    }
+   }
+  },
+  "decide-review-mixed": {
+   "output": "{\n  \"sentiment\": {\n    \"positive\": 0.0,\n    \"neutral\": 0.0,\n    \"negative\": 1.0\n  },\n  \"defect\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  },\n  \"recommend\": {\n    \"true\": 0.0,\n    \"false\": 1.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "sentiment": "negative",
+     "defect": "true",
+     "recommend": "false"
+    }
+   }
+  },
+  "decide-route-calendar": {
+   "output": "{\n  \"tool\": {\n    \"calendar\": 1.0,\n    \"email\": 0.0,\n    \"web_search\": 0.0,\n    \"calculator\": 0.0,\n    \"none\": 0.0\n  },\n  \"confirm\": {\n    \"true\": 1.0,\n    \"false\": 0.0\n  }\n}",
+   "score": 1.0,
+   "detail": {
+    "brier": 0.0,
+    "picks": {
+     "tool": "calendar",
+     "confirm": "true"
+    }
+   }
+  },
+  "decide-support-checkout-down": {
+   "output": "{\n  \"department\": {\n    \"billing\": 0.7,\n    \"technical\": 0.3,\n    \"account\": 0,\n    \"shipping\": 0,\n    \"sales\": 0\n  },\n  \"urgency\": {\n    \"0\": 0,\n    \"1\": 0,\n    \"2\": 0.2,\n    \"3\": 0.8\n  },\n  \"outage\": {\n    \"true\": 1,\n    \"false\": 0\n  }\n}",
+   "score": 0.6667,
+   "detail": {
+    "brier": 0.3533,
+    "picks": {
+     "department": "billing",
+     "urgency": "3",
+     "outage": "true"
+    }
+   }
+  }
+ },
+ "extract": {
+  "extract-expense-thread": {
+   "output": "{\n  \"employee_id\": \"EMP-20417\",\n  \"destination_city\": \"Lisbon\",\n  \"trip_start\": \"2025-02-24\",\n  \"trip_end\": \"2025-02-27\",\n  \"approved_items\": [\n    {\n      \"date\": \"2025-02-24\",\n      \"category\": \"airfare\",\n      \"amount_usd\": 1184.6\n    },\n    {\n      \"date\": \"2025-02-24\",\n      \"category\": \"ground_transport\",\n      \"amount_usd\": 36.0\n    },\n    {\n      \"date\": \"2025-02-25\",\n      \"category\": \"meals\",\n      \"amount_usd\": 230.24\n    },\n    {\n      \"date\": \"2025-02-26\",\n      \"category\": \"lodging\",\n      \"amount_usd\": 466.24\n    },\n    {\n      \"date\": \"2025-02-27\",\n      \"category\": \"ground_transport\",\n      \"amount_usd\": 44.68\n    }\n  ],\n  \"rejected_item_count\": 1,\n  \"per_diem_days\": 2,\n  \"per_diem_usd\": 130.0,\n  \"total_reimbursable_usd\": 1987.42,\n  \"approver_email\": \"priya.raman@corvane.com\"\n}",
+   "score": 0.7083,
+   "detail": {
+    "matched": 17,
+    "total": 24,
+    "wrong": [
+     "$.approved_items[1].amount_usd",
+     "$.approved_items[2].amount_usd",
+     "$.approved_items[3].amount_usd",
+     "$.approved_items[4].amount_usd",
+     "$.per_diem_days",
+     "$.per_diem_usd",
+     "$.total_reimbursable_usd"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-hard-saas-escalator": {
+   "output": "{\n  \"year2_price_per_seat_month\": 47.28,\n  \"year3_price_per_seat_month\": 47.28,\n  \"year1_invoice\": 5400,\n  \"year2_invoice\": 5673.6,\n  \"addon_months_billed\": 6,\n  \"addon_invoice\": 2832.8,\n  \"year3_invoice\": 5673.6,\n  \"year3_discount_percent\": null,\n  \"total_contract_value\": 16906.4,\n  \"contract_end_date\": \"2027-02-28\"\n}",
+   "score": 0.2,
+   "detail": {
+    "matched": 2,
+    "total": 10,
+    "wrong": [
+     "$.addon_invoice",
+     "$.total_contract_value",
+     "$.year1_invoice",
+     "$.year2_invoice",
+     "$.year2_price_per_seat_month",
+     "$.year3_discount_percent",
+     "$.year3_invoice",
+     "$.year3_price_per_seat_month"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-lease-amendment": {
+   "output": "{\n  \"tenants\": [\"Marcus Lin\", \"Sofia Lin\"],\n  \"landlord\": \"Ridgeline Property Group LLC\",\n  \"zip\": \"97205\",\n  \"lease_end\": \"2025-11-30\",\n  \"original_monthly_rent\": 2150,\n  \"monthly_rent_from_2025_06_01\": 2242,\n  \"late_fee_from_2025_06_01\": 112.1,\n  \"security_deposit\": 2150,\n  \"total_pet_deposits\": 800,\n  \"total_monthly_payment_july_2025\": 2467,\n  \"move_in_payment\": 4650\n}",
+   "score": 0.6667,
+   "detail": {
+    "matched": 8,
+    "total": 12,
+    "wrong": [
+     "$.late_fee_from_2025_06_01",
+     "$.monthly_rent_from_2025_06_01",
+     "$.move_in_payment",
+     "$.total_monthly_payment_july_2025"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-sales-footnotes": {
+   "output": "{\n  \"q3_total_usd\": 15456,\n  \"q2_total_usd\": 14464,\n  \"q2_central_originally_reported_usd\": 3047,\n  \"q2_to_q3_change_pct\": 6.4,\n  \"top_region_q3\": \"West\",\n  \"fastest_growing_region_q1_to_q3\": \"International\",\n  \"regions_declining_q2_to_q3\": [],\n  \"international_q3_organic_usd\": 1731,\n  \"west_excluding_mountain_q3_usd\": 4291\n}",
+   "score": 0.1,
+   "detail": {
+    "matched": 1,
+    "total": 10,
+    "wrong": [
+     "$.international_q3_organic_usd",
+     "$.q2_central_originally_reported_usd",
+     "$.q2_to_q3_change_pct",
+     "$.q2_total_usd",
+     "$.q3_total_usd",
+     "$.regions_declining_q2_to_q3",
+     "$.regions_declining_q2_to_q3[0]",
+     "$.top_region_q3",
+     "$.west_excluding_mountain_q3_usd"
+    ],
+    "bare_json": true
+   }
+  },
+  "extract-ticket-sla": {
+   "output": "{\n  \"ticket_id\": \"48213\",\n  \"account_id\": \"ACC-7731\",\n  \"open_issue\": \"inventory_sync\",\n  \"resolved_issues\": [\"billing_address\", \"invoice_pdf\"],\n  \"affected_orders\": [\"SO-99812\", \"SO-99820\", \"SO-99827\"],\n  \"priority\": \"P2\",\n  \"sla_due_local\": \"2025-09-12T13:30\",\n  \"sla_due_utc\": \"2025-09-12T18:30:00Z\",\n  \"reissued_invoice\": \"INV-2025-0812\"\n}",
+   "score": 0.75,
+   "detail": {
+    "matched": 9,
+    "total": 12,
+    "wrong": [
+     "$.resolved_issues[1]",
+     "$.sla_due_local",
+     "$.sla_due_utc"
+    ],
+    "bare_json": true
+   }
+  }
+ }
+}

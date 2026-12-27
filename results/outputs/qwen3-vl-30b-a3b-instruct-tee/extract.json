@@ -1,0 +1,81 @@
+{
+ "extract-expense-thread": {
+  "output": "{\"employee_id\": \"EMP-20417\", \"destination_city\": \"Lisbon\", \"trip_start\": \"2025-02-24\", \"trip_end\": \"2025-02-27\", \"approved_items\": [{\"date\": \"2025-02-24\", \"category\": \"airfare\", \"amount_usd\": 1184.6}, {\"date\": \"2025-02-24\", \"category\": \"ground_transport\", \"amount_usd\": 38.88}, {\"date\": \"2025-02-25\", \"category\": \"meals\", \"amount_usd\": 229.39}, {\"date\": \"2025-02-26\", \"category\": \"lodging\", \"amount_usd\": 466.56}, {\"date\": \"2025-02-27\", \"category\": \"ground_transport\", \"amount_usd\": 44.72}], \"rejected_item_count\": 1, \"per_diem_days\": 2, \"per_diem_usd\": 130.0, \"total_reimbursable_usd\": 2044.15, \"approver_email\": \"priya.raman@corvane.com\"}",
+  "score": 0.8333,
+  "detail": {
+   "matched": 20,
+   "total": 24,
+   "wrong": [
+    "$.approved_items[4].amount_usd",
+    "$.per_diem_days",
+    "$.per_diem_usd",
+    "$.total_reimbursable_usd"
+   ],
+   "bare_json": true
+  }
+ },
+ "extract-hard-saas-escalator": {
+  "output": "{\"year2_price_per_seat_month\": 46.52, \"year3_price_per_seat_month\": 49.32, \"year1_invoice\": 54000.00, \"year2_invoice\": 55824.00, \"addon_months_billed\": 6, \"addon_invoice\": 29592.00, \"year3_invoice\": 63284.00, \"year3_discount_percent\": 15, \"total_contract_value\": 192696.00, \"contract_end_date\": \"2027-02-28\"}",
+  "score": 0.3,
+  "detail": {
+   "matched": 3,
+   "total": 10,
+   "wrong": [
+    "$.addon_invoice",
+    "$.total_contract_value",
+    "$.year1_invoice",
+    "$.year2_invoice",
+    "$.year2_price_per_seat_month",
+    "$.year3_invoice",
+    "$.year3_price_per_seat_month"
+   ],
+   "bare_json": true
+  }
+ },
+ "extract-lease-amendment": {
+  "output": "{\"tenants\": [\"Marcus Lin\", \"Sofia Lin\"], \"landlord\": \"Ridgeline Property Group LLC\", \"zip\": \"97205\", \"lease_end\": \"2025-11-30\", \"original_monthly_rent\": 2150.00, \"monthly_rent_from_2025_06_01\": 2236.00, \"late_fee_from_2025_06_01\": 111.80, \"security_deposit\": 2150.00, \"total_pet_deposits\": 800.00, \"total_monthly_payment_july_2025\": 4622.00, \"move_in_payment\": 5700.00}",
+  "score": 0.8333,
+  "detail": {
+   "matched": 10,
+   "total": 12,
+   "wrong": [
+    "$.move_in_payment",
+    "$.total_monthly_payment_july_2025"
+   ],
+   "bare_json": true
+  }
+ },
+ "extract-sales-footnotes": {
+  "output": "{\"q3_total_usd\": 15246, \"q2_total_usd\": 14464, \"q2_central_originally_reported_usd\": 3047, \"q2_to_q3_change_pct\": 7.0, \"top_region_q3\": \"West\", \"fastest_growing_region_q1_to_q3\": \"International\", \"regions_declining_q2_to_q3\": [\"East\"], \"international_q3_organic_usd\": 1731, \"west_excluding_mountain_q3_usd\": 4201}",
+  "score": 0.2222,
+  "detail": {
+   "matched": 2,
+   "total": 9,
+   "wrong": [
+    "$.international_q3_organic_usd",
+    "$.q2_central_originally_reported_usd",
+    "$.q2_to_q3_change_pct",
+    "$.q2_total_usd",
+    "$.q3_total_usd",
+    "$.top_region_q3",
+    "$.west_excluding_mountain_q3_usd"
+   ],
+   "bare_json": true
+  }
+ },
+ "extract-ticket-sla": {
+  "output": "{\"ticket_id\": \"48213\", \"account_id\": \"ACC-7731\", \"open_issue\": \"inventory_sync\", \"resolved_issues\": [\"billing_address\"], \"affected_orders\": [\"SO-99812\", \"SO-99827\"], \"priority\": \"P2\", \"sla_due_local\": \"2025-09-12T17:30\", \"sla_due_utc\": \"2025-09-12T20:30:00Z\", \"reissued_invoice\": \"INV-2025-0812\"}",
+  "score": 0.6364,
+  "detail": {
+   "matched": 7,
+   "total": 11,
+   "wrong": [
+    "$.affected_orders[1]",
+    "$.affected_orders[2]",
+    "$.sla_due_local",
+    "$.sla_due_utc"
+   ],
+   "bare_json": true
+  }
+ }
+}
