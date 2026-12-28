@@ -1917,7 +1917,7 @@
     {
       "slug": "pplx-decider-flash-v1-2",
       "name": "Decider Flash V1.2",
-      "status": "auto",
+      "status": "unavailable",
       "kind": "decision",
       "openrouter_id": "perplexity/pplx-decider-flash-v1.2",
       "hf_id": null,
@@ -1926,7 +1926,10 @@
       "active_params_b": null,
       "arch": null,
       "ollama": null,
-      "added": "2026-10-17"
+      "added": "2026-10-17",
+      "previous_status": "auto",
+      "unavailable_reason": "no longer listed on OpenRouter",
+      "unavailable_since": "2026-12-28"
     },
     {
       "slug": "pplx-decider-v1-1-27b",
@@ -3599,6 +3602,8 @@
     "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored": "community variant (uncensored/abliterated/...)",
     "ReadyArt/Vesper-31B-Nocturne": "finetune of google/gemma-4-31B-it",
     "spellbreak/DeepSeek-V4.1-Flash-1214-uncensored": "community variant (uncensored/abliterated/...)",
-    "Nanbeige/Nanbeige4.3-3B": "finetune of Nanbeige/Nanbeige4.2-3B"
+    "Nanbeige/Nanbeige4.3-3B": "finetune of Nanbeige/Nanbeige4.2-3B",
+    "nokeepai/Mistral-5-Nano-95B-A7B-Unbound": "finetune of mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "mrfakename/Muse-Glimmer-1.5-30B-abliterated": "community variant (uncensored/abliterated/...)"
   }
 }

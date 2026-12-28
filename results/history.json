@@ -817,5 +817,14 @@
   "overall": 21.1,
   "rank": 79,
   "of": 87
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "gpt-oss-120b-tee",
+  "name": "gpt-oss-120b (TEE)",
+  "event": "added",
+  "overall": 96.2,
+  "rank": 5,
+  "of": 88
  }
 ]

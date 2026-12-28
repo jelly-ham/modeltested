@@ -233,6 +233,17 @@
    "mt": 32768,
    "at": "2026-12-27"
   },
+  "coding/code-search-index": {
+   "h": "3fc4c534a420",
+   "v": "priv",
+   "score": 1.0,
+   "provider": "Chutes",
+   "tok": 865,
+   "ptok": 256,
+   "cost": 0.0004632,
+   "mt": 32768,
+   "at": "2026-12-28"
+  },
   "coding/code-slugify": {
    "h": "ff09da2f4a43",
    "v": "publ",

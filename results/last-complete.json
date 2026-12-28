@@ -885,6 +885,60 @@
    "decisions": 0.09
   }
  },
+ "gpt-oss-120b-tee": {
+  "slug": "gpt-oss-120b-tee",
+  "name": "gpt-oss-120b (TEE)",
+  "org": "openai",
+  "openrouter_id": "openai/gpt-oss-120b:tee",
+  "hf_id": "openai/gpt-oss-120b",
+  "params_b": 116.83,
+  "active_params_b": null,
+  "ollama": null,
+  "license": null,
+  "added": "2026-12-27",
+  "kind": null,
+  "status": "auto",
+  "base": null,
+  "quant": null,
+  "overall": 96.2,
+  "hard": 89.8,
+  "suites": {
+   "coding": {
+    "score": 96.7,
+    "public": 100.0,
+    "private": 95.7,
+    "done": 30,
+    "total": 30
+   },
+   "decisions": {
+    "score": 96.4,
+    "public": 96.4,
+    "private": 96.4,
+    "done": 56,
+    "total": 56,
+    "calibration": 96.4,
+    "hard": 92.1
+   },
+   "extract": {
+    "score": 95.7,
+    "public": 96.1,
+    "private": 95.6,
+    "done": 24,
+    "total": 24
+   }
+  },
+  "providers": [
+   "Chutes"
+  ],
+  "truncated": {
+   "n": 0,
+   "of": 54
+  },
+  "cost": {
+   "tasks": 0.79,
+   "decisions": 0.23
+  }
+ },
  "gpt-oss-20b": {
   "slug": "gpt-oss-20b",
   "name": "gpt-oss-20b",
