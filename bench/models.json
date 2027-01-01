@@ -3393,6 +3393,7 @@
     "z-ai/glm-5.3-prime": "no open weights linked",
     "z-ai/glm-5.3:tee": "753.33B params > 130B",
     "z-ai/glm-5.4": "753.99B params > 130B",
+    "z-ai/glm-5.4:tee": "753.99B params > 130B",
     "z-ai/glm-5v-turbo": "no open weights linked"
   },
   "hf_watch": {
@@ -3610,6 +3611,11 @@
     "mrfakename/Muse-Glimmer-1.5-30B-abliterated": "community variant (uncensored/abliterated/...)",
     "nvidia/Nemotron-Labs-Cascade-3-30B-A3B": "finetune of nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
     "yanauto/Qwen4-35B-A3B-Heretic": "community variant (uncensored/abliterated/...)",
-    "Kujirachan/Muse-Glimmer-1.5-30B-GSQ-RCO-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)"
+    "Kujirachan/Muse-Glimmer-1.5-30B-GSQ-RCO-CHiPS-Abliterated": "community variant (uncensored/abliterated/...)",
+    "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2": "community variant (uncensored/abliterated/...)",
+    "Gryphe/Qwen4-35B-A3B-StyleTune": "finetune of OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "inclusionAI/Agent-Venus-35BA3B": "finetune of Qwen/Qwen4-35B-A3B",
+    "Eas00000n/RepressedMouse": "finetune of google/gemma-4-12B-it",
+    "LiquidAI/LFM3-VL-2B": "finetune of LiquidAI/LFM3-1.7B-Base"
   }
 }
